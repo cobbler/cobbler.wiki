@@ -1,4 +1,4 @@
-Learn more about Cobbler.  See how to set it up and perform tasks.   Explore advanced features that may be useful in your environment.
+Learn more about Cobbler.  See how to set it up and perform tasks.   Explore advanced features that may be useful in your environment.   We're in the process of moving documentation to github, so if a page is blank, you may find it on fedorahosted.org/cobbler
 
 ### Installation And Basics
 
