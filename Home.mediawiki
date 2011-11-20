@@ -1,7 +1,9 @@
 Welcome to the Cobbler wiki!   The documentation is in the process of being ported over to this Wiki.   Until this is done, you can find lots of content at the old [Fedora Hosted Wiki](fedorahosted.org/cobbler).  We're cleaning up the documentation as we're moving things over, so it will take some time.
 
 [[Introduction]] -- about Cobbler, Users, and More
+
 [[User Documentation]] -- learn how to do everything
+
 [[Developer Documentation]] -- how to contribute & technical internals
 
 If you need more information, join the mailing list.  Links are on the [Home Page](http://cobbler.github.com).
