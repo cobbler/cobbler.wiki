@@ -1,6 +1,6 @@
 ### Here are a few outside articles on Cobbler.  Note that information may be out of date.
 
-   * [The UK Register)(http://www.theregister.co.uk/2008/06/19/red_hat_summit_2008_cobbler/)
+   * [The UK Register](http://www.theregister.co.uk/2008/06/19/red_hat_summit_2008_cobbler/)
    * [Linux World News -- partly about Func](http://lwn.net/Articles/286496/)
    * [Enterprise Networking Planet](http://www.enterprisenetworkingplanet.com/netsysm/article.php/3773596) via [LWN](http://lwn.net/Articles/300478/)
    * [TechTarget](http://searchenterpriselinux.techtarget.com/news/article/0,289142,sid39_gci1335327,00.html Tech Target) -- some errors, gets install base size wrong
@@ -10,7 +10,7 @@
 
 Videos:
 
-   * [Red Hat Magazine](http://www.redhatmagazine.com/2009/01/07/video-spotlight-on-cobbler/]
+   * [Red Hat Magazine](http://www.redhatmagazine.com/2009/01/07/video-spotlight-on-cobbler/)
 
 Older articles in Red Hat Magazine with Cobbler content (disclaimer: mdehaan wrote these):
 
