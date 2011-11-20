@@ -37,6 +37,7 @@ While we can't tell you about all of them, your computing electrons certainly pa
 ### Using Cobbler as a Service
 
    * [Red Hat](www.redhat.com)
+   * [Ubuntu](ubuntu.com)
    * [Open Symbolic](www.opensymbolic.org)
    * [Byte Code](www.byte-code.com)
    * [Reliam](www.reliam.com)
