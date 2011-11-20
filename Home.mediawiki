@@ -1,0 +1,10 @@
+Welcome to the Cobbler wiki!
+
+About Cobbler
+  * [[Introduction]]
+
+User Documentation
+  
+Developer Documentation
+  * [[XMLRPC API]]
+
