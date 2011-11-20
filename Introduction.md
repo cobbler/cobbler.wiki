@@ -16,9 +16,9 @@ Cobbler can also optionally help with managing DHCP, DNS, and yum package mirror
 
 ### Introductory Articles
 
-  * [Release Notes] -- current version 2.2
-  * [Who Uses Cobbler]
-  * [Cobbler News & Press]
+  * [Release Notes](Release Notes)
+  * [Who Uses Cobbler](Who Uses Cobbler)
+  * [Cobbler News & Press](Cobbler News & Press)
 
 ### License Information
 
