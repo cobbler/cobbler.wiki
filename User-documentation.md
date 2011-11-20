@@ -1,5 +1,7 @@
 Learn more about Cobbler.  See how to set it up and perform tasks.   Explore advanced features that may be useful in your environment.   We're in the process of moving documentation to github, so if a page is blank, you may find it on fedorahosted.org/cobbler
 
+## Starting Out
+
 ### Installation And Basics
 
 Start here to learn about what Cobbler can do and how to set it up.
@@ -25,6 +27,8 @@ Not all command line options are mentioned in the Wiki, but they will generally 
   * [How We Model Things](How We Model Things) -- the different "object" types in cobbler and how we represent your content and systems for easy manipulation
   * [Distribution Support](Distribution Support) -- levels of support for different platforms
 
+## Core Features -- Start Here
+
 ### Physical Machine Installation
 
 One of the main features of Cobbler is help you roll out new physical machines in a fully-automated way.
@@ -43,7 +47,9 @@ Koan can be used (run on the host machines, talks to cobbler) to help automate v
   * [Koan with Isos](Koan With Isos) -- How to configure cobbler to allow for repeatable based-ISO deployment (including non-Linux VMs such as Windows) *DEPRECATED*
   * [Virtual Image Cloning](Virtual Image Cloning) -- How to create a virtual "appliance" image and deploy it on a very large number of systems repeatedly without installing. *DEPRECATED*
 
-### Kickstart Templating
+## Intermediate Features (A La Carte Usage Ok)
+
+### Kickstart Templating 
 
 One of the main features of Cobbler is a kickstart templating engine that can help users tame a sea of unruly kickstarts for automating their OS and application installations, making it possible to share Snippets of code between them, or substitute variables into kickstart files.
 
@@ -51,13 +57,13 @@ One of the main features of Cobbler is a kickstart templating engine that can he
   * [Kickstart Snippets](Kickstart Snippets) -- a cookbook of snippets for use in kickstart templates
   * [Extending Cheetah](Extending Cheetah) -- for those of you who really want to get carried away with kickstart templating (Advanced Topic!)
 
-### Package Update Mirroring Features (Optional)
+### Package Update Mirroring Features
 
 Packages are closely related to installation.   Cobbler can help you mirror updates as well, and ensure that installed systems are configured to get those updates that you mirror.  In some cases, you can also make sure systems are up to date with all of the latest packages at the end of OS installation.
 
  * [Package Management and Mirroring](Package Management and Mirroring) : using Cobbler to manage yum repositories for fun and profit 
 
-### Network Management Features (optional)
+### Network Management Features
 
 DHCP and DNS are low level network services closely related to (and needed for) installation.   Cobbler can optionally help you keep your DHCP and DNS configurations manageable.  It can also help you configure advanced network features not neccessarily supported natively in kickstart, including bonding and VLANs.  If you don't want to use these advanced options, you can just set up DHCP to point to your PXE server and not have Cobbler manage it -- which is a perfectly fine thing to do.  However, if you'd like to get out of the game of editing DHCP/DNS configuration files, this section is for you.
 
@@ -81,20 +87,20 @@ Cobbler can either be it's own (very simple) configuration management system or 
   * [Using Cobbler WIth A Configuration Management System](Using Cobbler With A Configuration Management System) Using Cobbler With A Configuration Management System] : different ways to control the mappings between cobbler and things like Puppet
   * [Func Integration](Func Integration) : even easier [http://fedorahosted.org/func Func] setup with Cobbler
 
-### Firmware Updates (optional)
+### Using Cobbler for Firmware Updates
 
 Here are some instructions for using Cobbler to push out Vendor specific firmware updates
 
   * [HP Firmware Updates](HP Firmware Updates) : using Cobbler to update firmware on HP Proliant hardware
   * [Dell Firmware Updates](Dell Firmware Updates) : using Cobbler to update Dell firmware 
 
-### Power Management (optional)
+### Using Cobbler for Power Management (Optional)
 
 Cobbler can help you control systems in diverse power management environments, including helping you out with virtual systems.
 
   * [Power Management](Power Management)
 
-### Simple Tips And Tricks
+### Simple Cobbler Tips And Tricks
 
 A few small and not-so-so small useful things that don't fit into other categories.
 
@@ -106,7 +112,9 @@ A few small and not-so-so small useful things that don't fit into other categori
   * [All About Images](All About Images): Some options for dealing with things that don't fall into the kernel+initrd model
   * [Filesystem ACLs](Filesystem ACLs): use "cobbler aclsetup" to grant cobbler usage to non-root users (instead of granting sudo access)
 
-### Advanced Section: More Tips And Tricks
+## Advanced Operations
+
+### More Tips And Tricks
 
 Sometimes a simple netboot infrastructure and a single install server is not enough.  If you have a large number of systems, a static network, or special requirements, items in this section may be for you.   If you have a simple DHCP network with one Cobbler server, you can probably ignore this section for now.
 
@@ -123,14 +131,14 @@ Sometimes a simple netboot infrastructure and a single install server is not eno
   * [Microsoft Systems Center](Microsoft Systems Center) : How to add a PXE menu item that will boot a SCCM install CD *DEPRECATED*
   * [PXE Boot Menu Passwords](PXE Boot Menu Passwords) : How to set a password on the PXE menu
 
-### Advanced Section: Cobbler Server Migrations
+### Cobbler Server Migrations
 
 If you need to move Cobbler to another machine or change where it is storing data, this section is for you.
  
   * [Relocating Your Install](Relocating Your Install) : what if I don't want cobbler data in my /var partition?
   * [Moving Your Install](Moving Your Install) : How do you go about moving your cobbler install to another box?
 
-### Advanced Section: Security Choices (for WebUI / XMLRPC )
+### Security Choices (for WebUI / XMLRPC)
 
 What sort of security controls are available for the web application and XMLRPC API consumers?
 
@@ -143,13 +151,13 @@ What sort of security controls are available for the web application and XMLRPC 
 
 See the developer documentation page for more about API integration options.
 
-### Advanced Section: Internals
+### Internals
 
   * [File System Information](File System Information) -- what lives where in a cobbler install, and where the important files are at.
 
-### Troubleshooting 
+## Troubleshooting 
 
-A list of resources to look into when encountering problems with Cobbler, virtualization, kickstart, and related IT infrasructure
+A list of resources to look into when encountering problems with Cobbler, virtualization, kickstart, and related IT infrastructure
 
   * [TroubleShooting](Troubleshooting) (basically a Cobbler FAQ)
   * [Virtualization Troubleshooting](Virtualization Troubleshooting) (specifically related to cobbler+koan and virtualization)
@@ -160,3 +168,5 @@ A list of resources to look into when encountering problems with Cobbler, virtua
   * [Kickstart mailing list](http://www.redhat.com/mailman/listinfo/kickstart-list)
   * [Kickstart mailing list custom search engine](http://www.google.com/coop/cse?cx=016811804524159694721%3A1h7btspnxtu)
   * [Cobbler mailing list custom search engine](http://www.google.com/coop/cse?cx=016811804524159694721:pfx-ny1pn3s)
+
+If you're still stuck, join the mailing list, as we have a large community of experienced admins.  See details at [cobbler.github.com](cobbler.github.com).
