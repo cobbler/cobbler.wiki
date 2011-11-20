@@ -1,10 +1,9 @@
-Welcome to the Cobbler wiki!
+Welcome to the Cobbler wiki!   Click on a section for more links.
 
-About Cobbler
-  * [[Introduction]]
+[[Introductory Info]] -- about Cobbler, Users, and More
 
-User Documentation
-  
-Developer Documentation
-  * [[XMLRPC API]]
+[[User Documentation]] -- learn how to do X
+
+[[Developer Documentation]] -- how to contribute & technical internals
+
 
