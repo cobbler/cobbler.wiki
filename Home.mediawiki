@@ -1,6 +1,6 @@
 Welcome to the Cobbler wiki!   Click on a section for more links.
 
-[[Introductory Info]] -- about Cobbler, Users, and More
+[[Introduction]] -- about Cobbler, Users, and More
 
 [[User Documentation]] -- learn how to do X
 
