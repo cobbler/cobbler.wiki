@@ -13,7 +13,7 @@ Start here to learn about what Cobbler can do and how to set it up.
 The Cobbler manpage is also an excellent resource.   Install cobbler and koan and then run the following commands to read them:
 
 > man cobbler
-> man koan
+man koan
 
 Not all command line options are mentioned in the Wiki, but they will generally be mentioned in the manpages.
 
