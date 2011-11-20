@@ -6,6 +6,6 @@ Welcome to the Cobbler wiki!   The documentation is in the process of being port
 
 [[Developer Documentation]] -- how to contribute & technical internals
 
-[List of All Wiki Topics][https://github.com/cobbler/cobbler/wiki/_pages] -- browse everything here
+[[List of All Wiki Topics][https://github.com/cobbler/cobbler/wiki/_pages]] -- browse everything here
 
 If you need more information, join the mailing list(s), using the links at [[cobbler.github.com][http://cobbler.github.com/]]
