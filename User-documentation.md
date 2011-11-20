@@ -87,13 +87,6 @@ Cobbler can either be it's own (very simple) configuration management system or 
   * [Using Cobbler WIth A Configuration Management System](Using Cobbler With A Configuration Management System) Using Cobbler With A Configuration Management System] : different ways to control the mappings between cobbler and things like Puppet
   * [Func Integration](Func Integration) : even easier [http://fedorahosted.org/func Func] setup with Cobbler
 
-### Using Cobbler for Firmware Updates
-
-Here are some instructions for using Cobbler to push out Vendor specific firmware updates
-
-  * [HP Firmware Updates](HP Firmware Updates) : using Cobbler to update firmware on HP Proliant hardware
-  * [Dell Firmware Updates](Dell Firmware Updates) : using Cobbler to update Dell firmware 
-
 ### Using Cobbler for Power Management (Optional)
 
 Cobbler can help you control systems in diverse power management environments, including helping you out with virtual systems.
@@ -114,7 +107,7 @@ A few small and not-so-so small useful things that don't fit into other categori
 
 ## Advanced Operations
 
-### More Tips And Tricks
+### Misc. Advanced Tips And Tricks
 
 Sometimes a simple netboot infrastructure and a single install server is not enough.  If you have a large number of systems, a static network, or special requirements, items in this section may be for you.   If you have a simple DHCP network with one Cobbler server, you can probably ignore this section for now.
 
@@ -130,6 +123,14 @@ Sometimes a simple netboot infrastructure and a single install server is not eno
   * [Clonezilla Integration](Clonezilla Integration) : How to use clonezilla-live with cobbler for duplicating any OS type
   * [Microsoft Systems Center](Microsoft Systems Center) : How to add a PXE menu item that will boot a SCCM install CD *DEPRECATED*
   * [PXE Boot Menu Passwords](PXE Boot Menu Passwords) : How to set a password on the PXE menu
+
+### Using Cobbler for Firmware Updates
+
+Here are some instructions for using Cobbler to push out Vendor specific firmware updates
+
+  * [HP Firmware Updates](HP Firmware Updates) : using Cobbler to update firmware on HP Proliant hardware
+  * [Dell Firmware Updates](Dell Firmware Updates) : using Cobbler to update Dell firmware 
+
 
 ### Cobbler Server Migrations
 
