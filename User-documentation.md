@@ -8,7 +8,7 @@ Start here to learn about what Cobbler can do and how to set it up.
   * [Using Cobbler Import](Using Cobbler Import) -- Guide on how to import distributions from DVD or mirrors and get going quickly 
   * (Cobbler Web Interface)[Cobbler Web Interface] -- using the Cobbler Web interface, and how to set it up
 
-== Manpage documentation ==
+### Manpage documentation
 
 The Cobbler manpage is also an excellent resource.   Install cobbler and koan and then run the following commands to read them:
 
@@ -19,7 +19,7 @@ man koan
 
 Not all command line options are mentioned in the Wiki, but they will generally be mentioned in the manpages.
 
-== If You Need More Starter Information == 
+### If You Need More Starter Information
 
   * [Introductory presentation](http://mdehaan.fedorapeople.org/presentations/cobbler/index.html)
   * [How to Setup a Network Boot Server In 10 Minutes](http://www.redhatmagazine.com/2007/08/10/cobbler-how-to-set-up-a-network-boot-server-in-10-minutes/ Red Hat Magazine Article) -- a bit dated, but good
@@ -27,7 +27,7 @@ Not all command line options are mentioned in the Wiki, but they will generally 
   * [How We Model Things](How We Model Things) -- the different "object" types in cobbler and how we represent your content and systems for easy manipulation
   * [Distribution Support](Distribution Support) -- levels of support for different platforms
 
-== Physical Machine Installation ==
+### Physical Machine Installation
 
 One of the main features of Cobbler is help you roll out new physical machines in a fully-automated way.
 
@@ -35,7 +35,7 @@ One of the main features of Cobbler is help you roll out new physical machines i
   * [Reinstallation](Reinstallation) -- how to use Koan for adding a reinstall option to grub, for when PXE is not possible
   * [Build Iso](Build Iso) - when you need to install baremetal systems in an automated way and can't use PXE and/or DHCP infrastructure, Cobbler provides alternatives
 
-== Virtualization Automation ==
+### Virtualization Automation
 
 Koan can be used (run on the host machines, talks to cobbler) to help automate virtual machine installation.   This is one of the primary functions of Cobbler -- to serve installs of not only physical machines, but also virtual ones.   Of course, you don't always need to use koan -- for example, let Cobbler manage your PXE tree, and just PXE boot from VMware.  But when you do, koan has lots of helpful options to automate the parameters in and around virtual installs.
 
@@ -45,7 +45,7 @@ Koan can be used (run on the host machines, talks to cobbler) to help automate v
   * [Koan with Isos](Koan With Isos) -- How to configure cobbler to allow for repeatable based-ISO deployment (including non-Linux VMs such as Windows) *DEPRECATED*
   * [Virtual Image Cloning](Virtual Image Cloning) -- How to create a virtual "appliance" image and deploy it on a very large number of systems repeatedly without installing. *DEPRECATED*
 
-== Kickstart Templating ==
+### Kickstart Templating
 
 One of the main features of Cobbler is a kickstart templating engine that can help users tame a sea of unruly kickstarts for automating their OS and application installations, making it possible to share Snippets of code between them, or substitute variables into kickstart files.
 
@@ -53,13 +53,13 @@ One of the main features of Cobbler is a kickstart templating engine that can he
   * [Kickstart Snippets](Kickstart Snippets) -- a cookbook of snippets for use in kickstart templates
   * [Extending Cheetah](Extending Cheetah) -- for those of you who really want to get carried away with kickstart templating (Advanced Topic!)
 
-== Package Update Mirroring Features (Optional) == 
+### Package Update Mirroring Features (Optional)
 
 Packages are closely related to installation.   Cobbler can help you mirror updates as well, and ensure that installed systems are configured to get those updates that you mirror.  In some cases, you can also make sure systems are up to date with all of the latest packages at the end of OS installation.
 
  * [Package Management and Mirroring](Package Management and Mirroring) : using Cobbler to manage yum repositories for fun and profit 
 
-== Network Management Features (optional) ==
+### Network Management Features (optional)
 
 DHCP and DNS are low level network services closely related to (and needed for) installation.   Cobbler can optionally help you keep your DHCP and DNS configurations manageable.  It can also help you configure advanced network features not neccessarily supported natively in kickstart, including bonding and VLANs.  If you don't want to use these advanced options, you can just set up DHCP to point to your PXE server and not have Cobbler manage it -- which is a perfectly fine thing to do.  However, if you'd like to get out of the game of editing DHCP/DNS configuration files, this section is for you.
 
@@ -67,7 +67,7 @@ DHCP and DNS are low level network services closely related to (and needed for) 
   * [DNS Management](DNS Management) -- cobbler can use BIND for DNS management
   * [Advanced Networking](Advanced Networking) -- Using Cobbler to deploy advanced networking configurations (bonding and VLANs are covered here)
 
-== Usage with Red Hat Enterprise Linux ==
+### Usage with Red Hat Enterprise Linux
 
 Cobbler supports many varieties of Linux, but here are some special tips for making RHEL management easier.
 
@@ -75,7 +75,7 @@ Cobbler supports many varieties of Linux, but here are some special tips for mak
   * We recommend that RHEL users configure EPEL-testing as a repository
   * Satellite 5.3 and beyond have an embedded Cobbler server, see also http://fedorahosted.org/spacewalk, but you can just use Cobbler directly and will have access to more options.
 
-== Continued Management of Installed Systems == 
+### Continued Management of Installed Systems
 
 Cobbler can either be it's own (very simple) configuration management system or can help you out to use another configuration management system (like Puppet) alongside it.
 
@@ -145,11 +145,11 @@ What sort of security controls are available for the web application and XMLRPC 
 
 See the developer documentation page for more about API integration options.
 
-## Advanced Section: Internals
+### Advanced Section: Internals
 
   * [File System Information](File System Information) -- what lives where in a cobbler install, and where the important files are at.
 
-## Troubleshooting 
+### Troubleshooting 
 
 A list of resources to look into when encountering problems with Cobbler, virtualization, kickstart, and related IT infrasructure
 
