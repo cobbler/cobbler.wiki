@@ -1,4 +1,4 @@
-documentation pending migration from fedorahosted.org/cobbler, please search that location
+
 # Summary
 
 First off, read the cobbler manpage for all the settings you can
