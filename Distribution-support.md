@@ -1,33 +1,9 @@
-1.  1.  [Debian and Ubuntu](#DebianandUbuntu)
-    2.  [SuSE](#SuSE)
-        1.  1.  [SLES9 Support](#SLES9Support)
-
-        2. 
-
-    3.  [VMWare ESX/ESXi](#VMWareESXESXi)
-    4.  [FreeBSD](#FreeBSD)
-        1.  1.  [Stuff to do once](#Stufftodoonce)
-            2.  [Stuff to do every supported release](#Stufftodoeverysupportedrelease)
-            3.  [Stuff to do in Cobbler](#StufftodoinCobbler)
-
-        2. 
-
-    5.  [Where the Cobbler server can be installed](#WheretheCobblerservercanbeinstalled)
-    6.  [Reinstallation, Virtualization, and Koan in general](#ReinstallationVirtualizationandKoaningeneral)
-    7.  [Images](#Images)
-
-
 Cobbler was originally written to support Fedora, Red Hat, and
 derivative distributions such as CentOS or Scientific Linux.
-However, Cobbler can work for managing other environments,
-including mixed environments, with some limitations. Many users use
-Cobbler to PXE mixed environments using existing support for
-creating distributions that are either debian or suse based, for
-instance.
-
-Commands like "repo add" or "import" won't work for these distros,
-but "distro add" does work if you want to PXE them. Koan does not
-work.
+Cobbler now works for managing other environments,
+including mixed environments, occasionally with some limitations. 
+Debian and SuSE support is quite strong, with patches coming
+in from developers working on those distributions as well.  
 
 ## Debian and Ubuntu
 
@@ -48,7 +24,7 @@ though the templating works the same.
 SuSE repos can be managed with yum, so that works as with the Red
 Hat based distributions.
 
-Unlike Red Hat, [SuSe?](/cobbler/wiki/SuSe) (SLES) keeps its bootup
+Unlike Red Hat, SuSE (SLES) keeps its bootup
 files in a much different directory. For SLES 10, they are located
 here where "arch" is i386 or x86\_64:
 
@@ -119,7 +95,7 @@ You will also want to append the following kernel arg with
         /SLES9/CD1      /SLES9/CD1
         /CORE9/CD1      /CORE9/CD1
 
--   This is how mine looks
+-   So this basically looks like:
 
     dr-xr-xr-x 3  501 games 4096 Mar  9 17:01 boot
     lrwxrwxrwx 1  501 games   17 Mar 10 14:39 content -> suse9/CD1/content
@@ -285,13 +261,8 @@ CentOS.
 
 ## Reinstallation, Virtualization, and Koan in general
 
-koan works fine on Fedora, Red Hat Enterprise Linux, or CentOS, but
-is not intended to work on other platforms.
+koan works fine on Fedora, Red Hat Enterprise Linux, or CentOS.
+It is intended to work on other (Linux) platforms as well, when it does not,
+please file a bug report or send us a patch!
 
-## Images
-
-You may also be interested in
-[AllAboutImages](/cobbler/wiki/AllAboutImages) which talks about
-how to do things with non-Linux OS's, including offering up a
-Windows client solution.
 
