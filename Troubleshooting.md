@@ -6,7 +6,7 @@ Cobbler that are not really problems, but are things folks just ask
 questions about frequently...
 
 See also
-[VirtualizationTroubleshooting](/cobbler/wiki/VirtualizationTroubleshooting)
+[Virtualization Troubleshooting](Virtualization Troubleshooting)
 for virtualization specific questions.
 
 # General
@@ -37,20 +37,15 @@ copy it. Thankfully "man cobbler" gives plenty of good examples for
 each command, "cobbler import" and "cobbler repo add" and gives
 example URLs and syntaxes for both.
 
-See also [UsingCobblerImport](/cobbler/wiki/UsingCobblerImport) and
-[ManageYumRepos](/cobbler/wiki/ManageYumRepos) for further
+See also [Using Cobbler Import](Using Cobbler Import) and
+[Manage Yum Repos](Manage Yum Repos) for further
 information.
-
-## Why don't I see this Xen distribution in my PXE menu
-
-This is answered at
-[VirtualizationTroubleshooting](/cobbler/wiki/VirtualizationTroubleshooting)
 
 ## Why do the kickstart files in /etc/cobbler look strange?
 
 These are not actually kickstart files, they are kickstart file
 templates. See
-[KickstartTemplating](/cobbler/wiki/KickstartTemplating) for more
+[Kickstart Templating](Kickstart Templating) for more
 information.
 
 ## How can I validate that my kickstarts are right before installing?
@@ -64,12 +59,12 @@ the Cobbler templating engine doesn't eat them. This is not too
 hard, use "cobbler profile getks" and "cobbler system getks" to
 make sure everything renders correctly. Also \#raw ... \#endraw in
 Cheetah can be useful. More is documented on the
-[KickstartTemplating](/cobbler/wiki/KickstartTemplating) page.
+[Kickstart Templating](Kickstart Templating) page.
 
 ## My kickstart file has problems
 
 If it's not related to Cobbler's
-[KickstartTemplating](/cobbler/wiki/KickstartTemplating) engine,
+[Kickstart Templating](Kickstart Templating) engine,
 and it's more of "how do I do this in pre/post", kickstart-list is
 excellent.
 
