@@ -62,7 +62,7 @@ You have an IBM Bladecenter:
 ## Data Entry
 
 Tip: to make life easier, you can use
-[cobbler find + xargs](https://fedorahosted.org/cobbler/wiki/CommandLineSearch)
+cobbler find + xargs [CommandLineSearch](Command Line Search)
 to batch populate the settings for lots of systems.
 
 ## Defaults
