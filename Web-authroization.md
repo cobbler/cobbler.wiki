@@ -64,17 +64,17 @@ The file /etc/cobbler/users.conf is there to configure alternative authenticatio
 
 Here's a sample file defining a few users and groups:
 
-   [admins]
-   admin = ""
-   cobbler = ""
-   mdehaan = ""
+    [admins]
+    admin = ""
+    cobbler = ""
+    mdehaan = ""
 
-   [superlab]
-   obiwan = ""
-   luke = ""
+    [superlab]
+    obiwan = ""
+    luke = ""
 
-   [basement]
-   darth = ""
+    [basement]
+    darth = ""
 
 
 Note that how this file is used depends entirely on what you have in /etc/cobbler/modules.conf (as described above in "Module Choices").   After changing modules.conf, cobblerd must be restarted in order for the changes to take effect.
