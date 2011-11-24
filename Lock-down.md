@@ -20,7 +20,7 @@ fine, but don't share passwords among the users. Logging goes to
 /var/log/cobbler/\*.log and can be used to see what user does
 what.
 
-For [Customizable Security](Customizable Security),
+For [Customizable Security](Security Overview),
 choose authz\_ownership, as this will allow users to only edit
 things that they create unless you declare certain users to be
 admins. You should then define groups for users in
