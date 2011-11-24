@@ -1,12 +1,3 @@
-#### Table of Contents
-
-1.  [History](/cobbler/wiki/AnaMon#History)
-2.  [What is Anamon?](/cobbler/wiki/AnaMon#WhatisAnamon)
-3.  [How To Enable?](/cobbler/wiki/AnaMon#HowToEnable)
-    1.  [Older Distributions](/cobbler/wiki/AnaMon#OlderDistributions)
-
-4.  [Where Is Information Saved?](/cobbler/wiki/AnaMon#WhereIsInformationSaved)
-
 This page details the **Ana**conda **Mon**itoring service available
 in cobbler.
 
