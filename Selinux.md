@@ -1,4 +1,4 @@
-### SElinux specific settings for F14 to keep in mind
+### SElinux settings
 
 While many users with SELinux distributions opt to turn SELinux off (as does mdehaan because it's a huge pain), you may wish to keep it on.  For Fedora 14 you might want to amend the selinux policy settings:
 
