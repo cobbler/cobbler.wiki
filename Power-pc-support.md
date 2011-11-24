@@ -1,18 +1,3 @@
-#### Table of Contents
-
-1.  [Introduction](/cobbler/wiki/PowerPc#Introduction)
-2.  [Setup](/cobbler/wiki/PowerPc#Setup)
-3.  [System-based configuration](/cobbler/wiki/PowerPc#System-basedconfiguration)
-4.  [Profile-based configuration](/cobbler/wiki/PowerPc#Profile-basedconfiguration)
-5.  [Troubleshooting](/cobbler/wiki/PowerPc#Troubleshooting)
-    1.  [OpenFirmware Ping test](/cobbler/wiki/PowerPc#OpenFirmwarePingtest)
-    2.  [Confirm Cobbler Settings](/cobbler/wiki/PowerPc#ConfirmCobblerSettings)
-    3.  [Confirm Cobbler Configuration Files](/cobbler/wiki/PowerPc#ConfirmCobblerConfigurationFiles)
-    4.  [Confirm Permissions](/cobbler/wiki/PowerPc#ConfirmPermissions)
-    5.  [Latest yaboot?](/cobbler/wiki/PowerPc#Latestyaboot)
-
-6.  [References](/cobbler/wiki/PowerPc#References)
-
 # Introduction
 
 Cobbler includes support for provisioning Linux on PowerPC systems.
