@@ -77,9 +77,9 @@ DHCP and DNS are low level network services closely related to (and needed for) 
 
 Cobbler supports many varieties of Linux, but here are some special tips for making RHEL management easier.
 
-  * [Tips for RHN][Tips For RHN] :  Ways to make cobbler/RHN/RHEL life even easier
+  * [Tips for RHN](Tips For RHN) :  Ways to make cobbler/RHN/RHEL life even easier
   * We recommend that RHEL users configure EPEL-testing as a repository
-  * Satellite 5.3 and beyond have an embedded Cobbler server, see also http://fedorahosted.org/spacewalk, but you can just use Cobbler directly and will have access to more options.
+  * Satellite 5.3 and beyond have an embedded (older) Cobbler server, see also http://fedorahosted.org/spacewalk, but we recommend that you just use Cobbler directly and will have access to more options.
 
 ### Continued Management of Installed Systems
 
