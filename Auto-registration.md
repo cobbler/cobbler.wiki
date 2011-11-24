@@ -11,7 +11,7 @@ profile that did nothing more than serve up a mostly blank
 kickstart, set up a post install trigger to email your admin, and
 then all turned on machines would register automagically, and then
 you could reassign them to other profiles using the cobbler command
-line tools. (See [CobblerTriggers](/cobbler/wiki/CobblerTriggers))
+line tools. (See [Triggers](Triggers))
 
 There are then quite a few ways in which you might want to use
 this.
@@ -35,7 +35,7 @@ A tool called "cobbler-register" is installed as part of the koan
 package.
 
 There is also a
-[Kickstart Snippet](/cobbler/wiki/KickstartSnippets) that is in
+[Kickstart Snippets](Kickstart Snippets) that is in
 every default kickstart that says "if this feature is enabled in
 the settings file, and this is a profile based install, register
 this system automatically in %post to create a system record for
@@ -58,5 +58,5 @@ used if available.
 This registration script will populate all physical interfaces
 found, including IP, MAC, and netmask info. The user may wish to
 fill in additional information later by a script or using
-[CobblerWebInterface](/cobbler/wiki/CobblerWebInterface) or the
+web interface or the
 command line -- not everything can be autodetected.
