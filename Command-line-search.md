@@ -3,7 +3,7 @@
 Command line search can be used to ask questions about your cobbler
 configuration, rather than just having to run "cobbler list" or
 "cobbler report" and scanning through the results. (The
-[CobblerWebInterface](/cobbler/wiki/CobblerWebInterface) also
+[Cobbler Web Interface](Cobbler Web Interface) also
 supports search/filtering, for those that want to use it, though
 that is not documented on this page)
 
