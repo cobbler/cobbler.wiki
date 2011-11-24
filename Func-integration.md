@@ -30,8 +30,8 @@ is set up
 ## How This Is Implemented
 
 This is all powered by cobbler's
-[KickstartTemplating](/cobbler/wiki/KickstartTemplating) and
-[KickstartSnippets](/cobbler/wiki/KickstartSnippets) feature, with
+[Kickstart Templating](Kickstart Templating) and
+[Kickstart Snippets](Kickstart Snippets) feature, with
 two snippets that ship stock in /var/lib/cobbler/snippets
 
     %packages
@@ -117,7 +117,7 @@ Of course in the above you would want to substitute '4' for '5' if
 neccessary and also 'i386' for 'x86\_64' if neccessary. You will
 probably want to mirror multiples of the above. Cobbler doesn't
 care, just go ahead and do it. If you have space concerns, as
-discussed on [ManageYumRepos](/cobbler/wiki/ManageYumRepos) you can
+discussed on [Manage Yum Repos](Manage Yum Repos) you can
 use the --rpm-list parameter to do partial yum mirroring.
 
 Once you do this, you will need to make sure your EL profiles (for
