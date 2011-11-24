@@ -4,12 +4,11 @@ Do you want to authenticate users using Cobbler's Web UI against
 Kerberos? If so, this is for you.
 
 You may also be interested in authenticating against LDAP instead
--- see [CobblerWithLdap](/cobbler/wiki/CobblerWithLdap) -- though
-if you have Kerberos you probably want to use Kerberos.
+-- see [LDAP](Ldap) -- though if you have Kerberos you probably want to use Kerberos.
 
 We assume you've already got the WebUI up and running and just want
 to kerberize it ... if not, see
-[CobblerWebUi](/cobbler/wiki/CobblerWebUi) first, then come back
+[Cobbler web interface](Cobbler web interface) first, then come back
 here.
 
 ## Bonus
@@ -29,7 +28,7 @@ Edit /etc/cobbler/modules.conf:
     module = authz_allowall
 
 Note that you may want to change the authorization later, see
-[CustomizableAuthorization](/cobbler/wiki/CustomizableAuthorization)
+[Web Authorization](Web Authorization)
 for more info.
 
 ## A Note About Security
@@ -120,8 +119,7 @@ you want, the idea is just that we are delegating Kerberos
 authentication bits to Apache, and Apache will do the hard work for
 us.
 
-Also note that the above information lacks
-[KeyTab?](/cobbler/wiki/KeyTab) and Service Principal info for
+Also note that the above information lacks KeyTab and Service Principal info for
 usage with the GSS API (so you don't have to type passwords in). If
 you want to enable that, do so following whatever kerberos
 documentation you like -- Cobbler is just deferring to Apache for
@@ -144,11 +142,8 @@ use just the short form.
 
 ## Customizations
 
-You may be interested in
-[CustomizableAuthorization](/cobbler/wiki/CustomizableAuthorization)
-and
-[AuthorizationWithOwnership](/cobbler/wiki/AuthorizationWithOwnership)
-to further control things. For instance you can decide to let in
+You may be interested in the [Web Authorization](Web Authorization)
+section to further control things. For instance you can decide to let in
 the users above, but only allow certain users to access certain
 things. The authorization module can be used independent of your
 choice of authentication modes.
