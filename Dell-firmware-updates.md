@@ -1,7 +1,7 @@
 Dell firmware update images are based on Fedora's livecd-creator
 (part of the livecd-tools package), so you can download the
 firmware update image, follow the instructions at
-[HowToPxeAnyLiveCd](/cobbler/wiki/HowToPxeAnyLiveCd) and use
+[How To Boot Live CDs](How To Boot Live CDs) and use
 Cobbler to deploy the image using PXE after converting it with
 livecd-iso-to-pxeboot (see instructions). This avoids having to
 take media around to the various machines.
