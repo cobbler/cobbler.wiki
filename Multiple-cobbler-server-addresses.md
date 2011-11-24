@@ -18,8 +18,4 @@ cobbler settings file.
 This parameter can also be used to support multiple cobbler servers
 from a centrally managed configuration (though cobbler replicate is
 better suited to the task, see
-[ReplicateMaster](/cobbler/wiki/ReplicateMaster) for information)
-
-(The advent of Cobbler network objects (in development for 2.0) and
-better network modelling should make this option less important.)
-
+[Replication](Replication) for information)
