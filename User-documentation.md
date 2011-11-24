@@ -28,6 +28,7 @@ Not all command line options are mentioned in the Wiki, but they will generally 
 One of the main features of Cobbler is help you roll out new physical machines in a fully-automated way.
 
   * Basic PXE setup is described in [Using Cobbler Import](Using Cobbler Import)
+  * [Manage Yum And Apt Repos](Manage Yum Repos) -- how to use cobbler to mirror updates as well as just do installs
   * [Reinstallation](Reinstallation) -- how to use Koan for adding a reinstall option to grub, for when PXE is not possible
   * [Build Iso](Build Iso) - when you need to install baremetal systems in an automated way and can't use PXE and/or DHCP infrastructure, Cobbler provides alternatives
 
