@@ -5,7 +5,7 @@ some of which are problems, and some of which are things about
 Cobbler that are not really problems, but are things folks just ask
 questions about frequently... all related to virtualization.
 
-See also [TroubleShooting](/cobbler/wiki/TroubleShooting) for
+See also [TroubleShooting](TroubleShooting) for
 general items
 
 ## Why don't I see this Xen distribution in my PXE menu
@@ -19,7 +19,7 @@ impossible to PXE boot them on physical hardware.
 
 If you want to install virtual guests, read "man koan" for details
 and also
-[KoanInstallVirtualGuests](/cobbler/wiki/KoanInstallVirtualGuests)
+[Installing Virtual Guests](Installing Virtual Guests)
 
 If you want to install a physical host, use the standard
 distribution, the one without "xen" in the name. Instead, in the
