@@ -1,7 +1,7 @@
 ## Locking Down Cobbler
 
 If you want to enable the
-[CobblerWebInterface](/cobbler/wiki/CobblerWebInterface) for a lot
+[Cobbler web interface](Cobbler web interface) for a lot
 of users, and don't trust all of them to know what they are doing
 all of the time, here are some tips on some good configuration
 practices to allow for configuring a server that is hard for
@@ -11,16 +11,16 @@ as defined by you and your site specific policy.
 ## /etc/cobbler/modules.conf
 
 For
-[CustomizableAuthentication](/cobbler/wiki/CustomizableAuthentication),
+[Web Authentication](Web Authentication),
 choose authn\_kerberos or authn\_ldap if you don't have Kerberos.
-See [CobblerWithKerberos](/cobbler/wiki/CobblerWithKerberos) and
-[CobblerWithLdap](/cobbler/wiki/CobblerWithLdap) for details on how
+See [Kerberos](Kerberos) and
+[LDAP](Ldap) for details on how
 to set those up. Failing that, using the authn\_digest is perfectly
 fine, but don't share passwords among the users. Logging goes to
 /var/log/cobbler/\*.log and can be used to see what user does
 what.
 
-For [CustomizableSecurity](/cobbler/wiki/CustomizableSecurity),
+For [Customizable Security](Customizable Security),
 choose authz\_ownership, as this will allow users to only edit
 things that they create unless you declare certain users to be
 admins. You should then define groups for users in
@@ -41,7 +41,7 @@ Also, if applicable, unblock DHCP!
 
 While it may be tempting to disable cobblerd, don't... cobbler uses
 cobblerd to generate dynamic content such as
-[KickstartTemplates?](/cobbler/wiki/KickstartTemplates) and this
+[Kickstart Templates](Kickstart Templates) and this
 will mean nothing will work. Koan additionally communicates with
 cobblerd.
 
