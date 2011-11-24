@@ -99,8 +99,7 @@ All template files are generated dynamically on the fly. All you
 have to do is edit the template or change a --ks-meta variable or
 some other variable in cobbler and the templates will be rendered
 dynamically the next time they are requested. How this works is
-covered in more depth under the developer documentation -- see
-[ModPythonDetails](/cobbler/wiki/ModPythonDetails).
+covered in more depth under the developer documentation section.
 
 ## Running Scripts
 
