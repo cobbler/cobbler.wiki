@@ -30,4 +30,3 @@ for a multi-site setup, mounting read only is ok there.
 ALSO NOTE: /var/lib/cobbler can not live on NFS, as this interferes
 with locking ("flock") cobbler does around it's storage files.
 
-on
