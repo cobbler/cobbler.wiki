@@ -1,14 +1,6 @@
-## About
-
-
-
-1.  1.  [About](#About)
-    2.  [User Shared Functions](#UserSharedFunctions)
-
-
-As mentioned at
-[KickstartTemplating](/cobbler/wiki/KickstartTemplating), Cobbler
-uses Cheetah for it's templating system.
+As mentioned at [KickstartTemplating](/cobbler/wiki/KickstartTemplating), Cobbler
+uses Cheetah for it's templating system.  (It also wants to support other choices
+and may in the future support others).
 
 It is possible to add new functions to the templating engine, much
 like [KickstartSnippets](/cobbler/wiki/KickstartSnippets), that
