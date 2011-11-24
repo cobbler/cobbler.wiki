@@ -6,15 +6,9 @@ logging, integration with apps like Puppet or cfengine, set up SSH
 keys, tieing in with a DNS server configuration script, or for some
 other purpose.
 
-Cobbler Triggers can be scripts written in the
-[CobblerApi](/cobbler/wiki/CobblerApi) but do not have to be. They
-can either be executable programs that live in
-/var/lib/cobbler/triggers (and subdirectories thereof) or Python
-scripts in /usr/lib/python2.X/site-packages/cobbler/modules. The
-modules are preferred because they are faster and have access to
-Cobbler's native Python API handle, while the script triggers have
-to open up a new Python API handle and can therefore be exceedingly
-slow.
+Cobbler Triggers should be Python modules written using the low-level
+Python API for maximum speed, but could also be simple executable shell
+scripts.
 
 As a general rule, if you need access to Cobbler's object data from
 a trigger, you need to write the trigger as a module. Also never
@@ -141,8 +135,7 @@ with a few steps to update our ssh\_known\_hosts file):
 
 ## See Also
 
-[CobblerApi](/cobbler/wiki/CobblerApi)
+post by Ithiriel:
 
-And this post by Ithiriel:
 [Writing Install Triggers](http://www.ithiriel.com/content/2010/03/29/writing-install-triggers-cobbler)
 
