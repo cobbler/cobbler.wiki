@@ -29,7 +29,7 @@ The authentication setting determines what external source users
 are checked against to see if their passwords are valid.
 
 See
-[Authentication](Authentication).
+[Authentication](Web Authentication).
 
 The default setting is to deny XMLRPC access, so all users wanting
 remote/web access will need to pick their authentication mode.
@@ -41,7 +41,7 @@ passed authentication stages, what resources they have access to in
 Cobbler.
 
 See
-[Authorization](Authorization).
+[Authorization](Web Authorization).
 
 The default is to authorize all users that have cleared the
 authentication stage.
