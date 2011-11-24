@@ -89,7 +89,7 @@ You have to install the vconfig package for this to work.
 # Kickstart Notes
 
 Three different networking
-[KickstartSnippets](/cobbler/wiki/KickstartSnippets) must be
+[Kickstart Snippets](Kickstart Snippets) must be
 present in your kickstart files for this to work:
 
 pre\_install\_network\_config
