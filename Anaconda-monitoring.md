@@ -1,5 +1,6 @@
 This page details the **Ana**conda **Mon**itoring service available
-in cobbler.
+in cobbler.  As the Anaconda monitor is rather distribution specific,
+support for it is considered deprecated at this time.
 
 ## History
 
