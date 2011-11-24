@@ -1,4 +1,4 @@
-= Cobbler web interface =
+### Cobbler web interface
 
 With the WebUI, you can:
    * View all of the cobbler objects and the settings
@@ -17,7 +17,7 @@ So basically, the WUI is extremely helpful, but for basic bootstrapping you'll n
 
 Who logs in and what they can access is up to you.  See the [Authorization](Authorization) and [Authentication](Authentication) if you're very curious, but most people will want the default options.
 
-== Basic Setup ==
+### Basic Setup
 
 1.  You must have installed the cobbler-web package
 
@@ -75,7 +75,7 @@ You can enable this module by editing /etc/httpd/conf.d/wsgi.conf and un-comment
     /var/log/httpd/error_log
     /var/log/cobbler/cobblerd.log
 
-== Rewrite Rule ==
+### Rewrite Rule
 
 If you would like to force access to the WebUI through https, you can use the following rewrite rule (for instance, at the bottom of ssl.conf):
 
@@ -87,6 +87,6 @@ If you would like to force access to the WebUI through https, you can use the fo
        </LocationMatch>
     </VirtualHost>
 
-== You're Done ==
+### You're Done
 
 Play around with the Web UI and you should find it to be very self explanatory.  The WebUI contains tooltips and explanations for nearly every field you can edit and is intended to be fairly self explanatory.  For things that are not, it contains links to additional documentation -- including the Cobbler manpage documentation in HTML format.
