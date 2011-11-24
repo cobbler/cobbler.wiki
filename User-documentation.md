@@ -9,6 +9,8 @@ Start here to learn about what Cobbler can do and how to set it up.
   * [Download Instructions](Download Instructions) -- Download instructions for RPMs and DEB files, and how to set up yum to be able to get Cobbler updates.
   * [Using Cobbler Import](Using Cobbler Import) -- Guide on how to import distributions from DVD or mirrors and get going quickly 
   * (Cobbler Web Interface)[Cobbler Web Interface] -- using the Cobbler Web interface, and how to set it up
+  * [How We Model Things](How We Model Things) -- the different "object" types in cobbler and how we represent your content and systems for easy manipulation
+  * [Distribution Support](Distribution Support) -- levels of support for different platforms
 
 ### Manpage documentation
 
@@ -18,16 +20,6 @@ The Cobbler manpage is also an excellent resource.   Install cobbler and koan an
     man koan
 
 Not all command line options are mentioned in the Wiki, but they will generally be mentioned in the manpages.
-
-### Older presentations
-
-The Wiki is the preferred form of documenting Cobbler, here's some older content that may be useful, however:
-
-  * [Introductory presentation](http://mdehaan.fedorapeople.org/presentations/cobbler/index.html)
-  * [How to Setup a Network Boot Server In 10 Minutes](http://www.redhatmagazine.com/2007/08/10/cobbler-how-to-set-up-a-network-boot-server-in-10-minutes/ Red Hat Magazine Article) -- a bit dated, but good
-  * [Flash-based CLI demo, no sound](http://mdehaan.fedorapeople.org/screencasts/cobbler.htm screencast)
-  * [How We Model Things](How We Model Things) -- the different "object" types in cobbler and how we represent your content and systems for easy manipulation
-  * [Distribution Support](Distribution Support) -- levels of support for different platforms
 
 ## Core Features -- Start Here
 
