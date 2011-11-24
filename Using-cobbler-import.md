@@ -37,28 +37,11 @@ is thankfully pretty easy to do.
 
 You're done. Really.
 
-### SElinux specific settings for F14 to keep in mind
+### SELinux Notes
 
-For Fedora 14 you might want to amend the selinux policy settings.
+   For users running with SELinux enabled, particularly on Fedora 14 and later, see [SELinux](SELinux) for additional setup.
 
-       /usr/sbin/semanage fcontext -a -t public_content_rw_t "/var/lib/tftpboot/.*"
-       /usr/sbin/semanage fcontext -a -t public_content_rw_t "/var/www/cobbler/images/.*"
-       restorecon -R -v "/var/lib/tftpboot/"
-       restorecon -R -v "/var/www/cobbler/images.*"
-       # Enables cobbler to read/write public_content_rw_t
-       setsebool cobbler_anon_write on
-       # Enable httpd to connect to cobblerd (optional, depending on if web interface is installed)
-       # Notice: If you enable httpd_can_network_connect_cobbler and you should switch httpd_can_network_connect off
-       setsebool httpd_can_network_connect off
-       setsebool httpd_can_network_connect_cobbler on
-       #Enabled cobbler to use rsync etc.. (optional)
-       setsebool cobbler_can_network_connect on
-       #Enable cobbler to use CIFS based filesystems (optional)
-       setsebool cobbler_use_cifs on
-       # Enable cobbler to use NFS based filesystems (optional)
-       setsebool cobbler_use_nfs on
-       # Double check your choices
-       getsebool -a|grep cobbler
+### Continuing On
 
 **Important: Once you enabled the SElinux booleans and checked that they work for you, make them permanent by using setsebool -P option on/off!!**  
 **This will save your booleans on reboot.**
