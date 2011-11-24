@@ -8,30 +8,31 @@ below.
 
 The latest source code (it's all Python) is available through git
 
--   [http://git.fedorahosted.org/git/cobbler/](http://git.fedorahosted.org/git/cobbler/)
+-   [http://github.com/cobbler/cobbler)
 
 Potential contributors should read
-[here](/cobbler/wiki/PatchProcess).
+[here](Patch Process).
 
 ## Source RPMs
 
 If you would like to grab new content and do not want to wait for
 it to hit the mirrors, source RPMS and tarballs are available
-online at:
+online from Scott Henson:
 
 -   [http://people.fedoraproject.org/\~shenson/cobbler/](http://people.fedoraproject.org/~shenson/cobbler/)
+
+However, you can also download the source and "make install" or build a package from it.
+This project does regular releases but is focused on upstream development.
 
 ## Installing
 
 Install instructions vary slightly by distribution:
 
-### Installing For Fedora Users
+### Installing from RPM For Fedora Users
 
         yum install cobbler # on the boot server
-        yum install koan # on target systems 
-
-Note: For Cobbler 2.0 and later, cobbler-web will be a separate
-package. Before 2.0, it is part of cobbler.
+        yum install cobbler-web # on the boot server (optional)
+        yum install koan # on target systems (optional)
 
 ### Installing For RHEL and CentOS Users
 
@@ -59,6 +60,7 @@ installed.
 
 A description of how to enable EPEL on your machine is available
 here:
+
 [http://fedoraproject.org/wiki/EPEL\#How\_can\_I\_use\_these\_extra\_packages.3F](http://fedoraproject.org/wiki/EPEL#How_can_I_use_these_extra_packages.3F)
 
 Following the list of available repos:
