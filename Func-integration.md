@@ -78,7 +78,7 @@ available to your systems -- they are not part of the main install
 "tree".
 
 Thankfully Cobbler makes this very simple -- see
-[ManageYumRepos](/cobbler/wiki/ManageYumRepos) for details
+[Manage Yum Repos](Manage Yum Repos) for details
 
 ### for Fedora
 
