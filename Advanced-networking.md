@@ -1,4 +1,3 @@
-
 # Summary
 
 First off, read the cobbler manpage for all the settings you can
@@ -47,8 +46,8 @@ specify a list of name servers to assign to the systems.
 
 ## Dns and Dhcp Management
 
-See [ManageDns](/cobbler/wiki/ManageDns) and
-[ManageDhcp](/cobbler/wiki/ManageDhcp) for how cobbler can help
+See [ManageDns](Dns Management) and
+[ManageDhcp](Dhcp Management) for how cobbler can help
 control your DHCP and DNS servers.
 
 # NIC bonding
