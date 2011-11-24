@@ -12,4 +12,4 @@ profile to 'xenbr1'.
 You can filter the profile list by sticking a "grep" commmand in
 there as a pipe before the xargs.
 
-See also [CommandLineSearch](/cobbler/wiki/CommandLineSearch)
+See also [Command Line Search](Command Line Search)
