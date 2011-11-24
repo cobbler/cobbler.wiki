@@ -19,7 +19,7 @@ In general, the major release numbers of Cobbler and koan should match, but it's
     koan --server=cobbler.example.org --virt --profile=foo
 
 
-### Example of installing a VM using a system record ==
+### Example of installing a VM using a system record
 
 
    koan --server=cobbler.example.org --virt --system=foo 
