@@ -78,13 +78,13 @@ keep an active installation.
 ## Load Balancing
 
 Similar to the HA / Disaster Recovery case, consider using a
-[CobblerTrigger](/cobbler/wiki/CobblerTrigger) to notify the other
+[CobblerTrigger](Triggers) to notify the other
 server to pull new metadata when commands are issued.
 
 ## Multiple Geographies
 
 Several remote servers pull from the master, either triggered by a
-[CobblerTrigger](/cobbler/wiki/CobblerTrigger) on the central
+[CobblerTrigger](Triggers) on the central
 server, or otherwise on daily cron. This allows for establishing
 install mirrors that are closer and therefore faster and less
 bandwidth hungry. The admin can choose whether or not system
@@ -93,9 +93,4 @@ centrally provide the distributions and profiles and keep the
 system records on each seperate cobbler server, however, there is
 nothing to say all records can't be kept centrally as well. (Choose
 one or the other, don't do a mixture of both.)
-
-## See Also
-
-Picture of the above concepts:
-[https://fedorahosted.org/cobbler/attachment/wiki/ChartsAndGraphs/replication.png](https://fedorahosted.org/cobbler/attachment/wiki/ChartsAndGraphs/replication.png)
 
