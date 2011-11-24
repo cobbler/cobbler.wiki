@@ -5,7 +5,7 @@
 Cobbler can optionally help configure a DHCP setup, to make sure
 that specific systems (specified by MAC address) get assigned to
 specific IP addresses. This is also very useful when paired with
-[ManageDns](/cobbler/wiki/ManageDns) as a second step. This feature
+[ManageDns](Dns Management) as a second step. This feature
 is a good fit if you are controlling DHCP for a lab/datacenter and
 do not require outside DHCP, and want to run DHCP from the same
 server where you are running Cobbler.
@@ -125,19 +125,19 @@ dhcpd.
 
 Lots of users will deploy with DHCP for PXE purposes and then use
 the Anaconda installer to configure static networking. For this,
-you do not have to use the [ManageDhcp](/cobbler/wiki/ManageDhcp)
+you do not have to use the [Dhcp Management](Dhcp Management)
 feature, all you need to do is make sure your DHCP network config
 provides a dynamic range, and then configure the interfaces on each
 system object appropriately, making sure the MACs are all entered
 in and the interfaces are flagged as static. Cobbler's default
-[KickstartSnippets](/cobbler/wiki/KickstartSnippets) will handle
+[Kickstart Snippets](Kickstart Snippets) will handle
 the rest.
 
 ## If You Don't Have Any DHCP
 
 If you don't have any DHCP at all, you can't PXE, and you can
 ignore this feature, but you can still take advantage of
-[BuildIso](/cobbler/wiki/BuildIso) for bare metal installations.
+[Build Iso](Build Iso) for bare metal installations.
 This is also good for installing machines on different networks
 that might not have a next-server configured.
 
