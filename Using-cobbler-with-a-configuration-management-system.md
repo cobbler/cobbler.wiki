@@ -3,7 +3,7 @@
 While Cobbler has it's own simple configuration management system
 for templating config files and such built into the core of Cobbler
 (see
-[BuiltinConfigManagement](/cobbler/wiki/BuiltinConfigManagement)),
+[Built in Configuration Management](Built in configuration management),
 if you need a full configuration management framework, cobbler can
 also help you manage that framework and integrate it in with your
 install environment.
@@ -62,9 +62,7 @@ your DNS, which you don't have to be doing).
 
 ## External Nodes
 
-More documentation on Puppet External Nodes:
-
-[http://reductivelabs.com/trac/puppet/wiki/ExternalNodes](http://reductivelabs.com/trac/puppet/wiki/ExternalNodes)
+For more documentation on Puppet's external nodes feature, see docs.puppetlabs.com
 
 Cobbler provides one, so configure puppet to use
 /usr/bin/cobbler-ext-nodes:
@@ -139,6 +137,10 @@ The configuration is as follows.
 The output for network information will be in the form of a pseudo
 data structure that allows puppet to split it apart and create the
 network interfaces on the node being managed.
+
+## Chef support
+
+Documentation to be added
 
 ## Conclusion
 
