@@ -4,7 +4,7 @@ configuration files is intended. Deleting directories will result
 in very loud alarms. Please do not ask for help if you decide to
 delete core directories or move them around.
 
-See [RelocatingYourInstall](/cobbler/wiki/RelocatingYourInstall) if
+See [Relocating Your Install](Relocating Your Install) if
 you have space problems.
 
 ## /var/log/cobbler
@@ -107,12 +107,12 @@ cobbler.conf -- cobbler's most important config file. Very self
 explanatory with comments, in YAML format. modules.conf --
 auxilliary config file. controls cobbler security, and what
 DHCP/DNS engine is attached, see
-[CobblerModule](/cobbler/wiki/CobblerModule) for developer-level
+[Modules](Modules) for developer-level
 details, and also
-[CustomizableSecurity](/cobbler/wiki/CustomizableSecurity). Config
+[Security Overview](Security Overview). Config
 Parser format. users.digest -- if using the digest authorization
 module, here's where your web app username/passwords live, see
-[CobblerWebInterface](/cobbler/wiki/CobblerWebInterface) for more
+[Cobbler Web Interface](Cobbler Web Interface) for more
 info.
 
 ## /etc/cobbler/power
@@ -144,5 +144,5 @@ The source code to cobbler lives here.
 
 This is a directory where modules can be dropped to extend cobbler
 without modifying the core. See
-[CobblerModule](/cobbler/wiki/CobblerModule).
+[Modules](Modules).
 
