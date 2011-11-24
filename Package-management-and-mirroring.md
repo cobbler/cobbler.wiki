@@ -118,7 +118,7 @@ Starting, we can also do apt mirroring (see
 
 This is useful with Debian distributions (those that have
 --breed=debian in the distro object), see
-[SupportForOtherDistros](/cobbler/wiki/SupportForOtherDistros)
+[Distribution Support](Distribution Support]
 
 ### Saving Space
 
@@ -135,7 +135,7 @@ This requires that you have first installed the package
 The above steps have set up your cobbler server as a full fledged
 mirror, not just for install trees (which are imported using
 "cobbler import" not reposync -- read
-[UsingCobblerImport](/cobbler/wiki/UsingCobblerImport)), but also
+[Using cobbler import](/cobbler/wiki/UsingCobblerImport)), but also
 for future package installs and updates with yum.
 
 Installation content during anaconda and afterwards will be pulled
