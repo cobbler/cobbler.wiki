@@ -54,7 +54,7 @@ the host) otherwise things will install with qemu and appear to be
 very slow.
 
 See also
-[KoanInstallVirtualGuests](/cobbler/wiki/KoanInstallVirtualGuests)
+[Installing Virtual Guests](Installing Virtual Guests)
 
 ## What Is This Strange Message From Xen?
 
