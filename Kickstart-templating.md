@@ -1,37 +1,6 @@
-## About
-
-
-
-1.  1.  [About](#About)
-    2.  [Down The Rabbit Hole](#DownTheRabbitHole)
-    3.  [First off](#Firstoff)
-    4.  [Hierarchy](#Hierarchy)
-    5.  [Basic Variable substitution](#BasicVariablesubstitution)
-    6.  [Snippets](#Snippets)
-    7.  [Escaping](#Escaping)
-    8.  [Built In Variables](#BuiltInVariables)
-        1.  [What variables can I use?](#WhatvariablescanIuse)
-
-    9.  [Checking For Variables That Might Not Exist](#CheckingForVariablesThatMightNotExist)
-    10. [Networking](#Networking)
-    11. [Built-in functions and extensibility](#Built-infunctionsandextensibility)
-    12. [Raw Escaping](#RawEscaping)
-        1.  [Raw escaping and Snippets](#RawescapingandSnippets)
-
-    13. [Conditionals](#Conditionals)
-    14. ["Stanza" Support](#StanzaSupport)
-    15. [Validation](#Validation)
-    16. [Looking at results](#Lookingatresults)
-    17. [Calling Python Code](#CallingPythonCode)
-    18. [Comments](#Comments)
-    19. [Other Resources](#OtherResources)
-
-
 Kickstarts automate Red Hat and Fedora based Linux installations.
 This document also pertains to templating as it relates to other
-distributions, which also have similar answer files. See
-[SupportForOtherDistros](/cobbler/wiki/SupportForOtherDistros) if
-you need that information.
+distributions, which also have similar answer files. 
 
 With any distribution if you are repeatedly installing a lot of
 different configurations, you can get into a scenario where you
@@ -139,7 +108,7 @@ If you find yourself reusing a lot of pieces of code between
 several different kickstart templates, cobbler snippets are for
 you.
 
-Read more at [KickstartSnippets](/cobbler/wiki/KickstartSnippets)
+Read more at [Kickstart Snippets](/cobbler/wiki/KickstartSnippets)
 
 That page also includes some user contributed snippet examples --
 some of which make some heavy use of the Cheetah template engine.
