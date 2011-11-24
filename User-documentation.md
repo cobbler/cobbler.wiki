@@ -19,7 +19,9 @@ The Cobbler manpage is also an excellent resource.   Install cobbler and koan an
 
 Not all command line options are mentioned in the Wiki, but they will generally be mentioned in the manpages.
 
-### If You Need More Starter Information
+### Older presentations
+
+The Wiki is the preferred form of documenting Cobbler, here's some older content that may be useful, however:
 
   * [Introductory presentation](http://mdehaan.fedorapeople.org/presentations/cobbler/index.html)
   * [How to Setup a Network Boot Server In 10 Minutes](http://www.redhatmagazine.com/2007/08/10/cobbler-how-to-set-up-a-network-boot-server-in-10-minutes/ Red Hat Magazine Article) -- a bit dated, but good
