@@ -46,8 +46,6 @@ Koan can be used (run on the host machines, talks to cobbler) to help automate v
   * [Installing Virtual Guests](Installing Virtual Guests)-- an overview of how to do virtualization installs with koan+cobbler, start here
   * [Virtual Networking Setup](Virtual Networking Setup) -- virtual networking setup for use with koan
   * [VMWare](VMware) -- how to use Koan with VMware instead of Xen or qemu/KVM
-  * [Koan with Isos](Koan With Isos) -- How to configure cobbler to allow for repeatable based-ISO deployment (including non-Linux VMs such as Windows) *DEPRECATED*
-  * [Virtual Image Cloning](Virtual Image Cloning) -- How to create a virtual "appliance" image and deploy it on a very large number of systems repeatedly without installing. *DEPRECATED*
 
 ## Intermediate Features (A La Carte Usage Ok)
 
