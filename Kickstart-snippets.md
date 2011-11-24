@@ -1,28 +1,3 @@
-# About Snippets
-
-
-
-1.  [About Snippets](#AboutSnippets)
-    1.  [Advanced Snippets](#AdvancedSnippets)
-    2.  [Subdirectories](#Subdirectories)
-    3.  [Variable Snippet Names](#VariableSnippetNames)
-    4.  [Cobbler SNIPPETs versus Cheetah \#include](#CobblerSNIPPETsversusCheetahinclude)
-    5.  [Scoping issues](#Scopingissues)
-    6.  [Recursive or Nested Snippets](#RecursiveorNestedSnippets)
-    7.  [Kickstart Snippet Cookbook](#KickstartSnippetCookbook)
-        1.  [Adding an SSH key to authorized keys](#AddinganSSHkeytoauthorizedkeys)
-        2.  [Disk Configuration](#DiskConfiguration)
-        3.  [Another partitioning example](#Anotherpartitioningexample)
-        4.  [Package Selection by hostname](#PackageSelectionbyhostname)
-        5.  [Package Selection by profile name](#PackageSelectionbyprofilename)
-        6.  [Root Password Generation](#RootPasswordGeneration)
-        7.  [VMWare Detection](#VMWareDetection)
-        8.  [RHEL Installation Keys](#RHELInstallationKeys)
-        9.  [Configure Timezone Based on Hostname](#ConfigureTimezoneBasedonHostname)
-        10. [Install HP Proliant Support Pack (PSP)](#InstallHPProliantSupportPackPSP)
-
-
-
 Kickstart Snippets are a way of reusing common blocks of code
 between kickstarts (though this also works on other files than
 kickstart templates, but that's a sidenote). For instance, the
