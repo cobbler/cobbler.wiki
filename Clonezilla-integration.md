@@ -1,5 +1,3 @@
-### Wiki File: ClonezillaIntegration | Mon Nov 21 19:20:22 EST 2011 | DReagan auto-convert via 'pandoc'
-
 
 ## Clonezilla live integration
 
