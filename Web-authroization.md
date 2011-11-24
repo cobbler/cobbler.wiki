@@ -12,8 +12,10 @@ Authentication choices are set in /etc/cobbler/modules.conf.   This document cov
 
 ### Allow All ###
 
-   [authorization]
-   module = authz_allowall
+Example:
+
+    [authorization]
+    module = authz_allowall
 
 This module permits any user who has passed through authorization successfully to do anything they need to do, regardless of username.  This is a valid choice if you have
 a limited amount of trusted admins and are authenticating against a source that only has those accounts.  For instance, if you are using the digest authentication module this
@@ -21,8 +23,10 @@ may be a good choice.  If you are authenticating against an entire companies's L
 
 ### Config File
 
-   [authorization]
-   module = authz_configfile
+Example:
+
+    [authorization]
+    module = authz_configfile
 
 This uses the simple file /etc/cobbler/users.conf to provide a list of what users can access the server.  The format is described below in a seperate section.  There are no
 semantics given to groups and any listed user can access cobbler to make any changes requested.  Users not in this file do not have access.  An example use of this setting
@@ -31,9 +35,10 @@ in your whitelist from being able to make changes
 
 ### Ownership
 
-   [authorization]
-   module = authz_ownership
+Example:
 
+    [authorization]
+    module = authz_ownership
 
 This is similar to authz_configfile but now enforces group dynamics.  Each file in the users file (format described below) belongs to a group.  
 
@@ -44,7 +49,7 @@ If a user is an a group named "admin" or "admins" they will be able to edit any 
 
 Here's an example of storing ownership details in Cobbler:
 
-    cobbler system edit --name=system-name --owner=dbagroup,pete,mac,jack
+     cobbler system edit --name=system-name --owner=dbagroup,pete,mac,jack
 
 This policy is rather detailed, so see more at AuthorizationWithOwnership for the full details on how this works.
 
