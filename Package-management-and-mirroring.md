@@ -29,7 +29,7 @@ commands work for all varieties of RHEL, Fedora, or Centos.
 
 First, follow the setup for a DVD import here using the Fedora 12
 install media. See
-[UsingCobblerImport](/cobbler/wiki/UsingCobblerImport).
+[Using Cobbler Import](Using cobbler import).
 
 Once the import is complete, we'll add the mirrors...
 
@@ -112,7 +112,7 @@ problems.
 ### Also Apt
 
 Starting, we can also do apt mirroring (see
-[SupportForOtherDistros](/cobbler/wiki/SupportForOtherDistros) ).
+[Distribution Support](Distribution Support) ).
 
     cobbler repo add --name=foo --mirror=http://url --breed=apt --arch=i386
 
