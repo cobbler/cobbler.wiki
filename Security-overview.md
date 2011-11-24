@@ -1,6 +1,6 @@
 ## Why Customizable Security?
 
-See also [CobblerWebInterface](/cobbler/wiki/CobblerWebInterface).
+See also [Cobbler Web Interface](Cobbler web interface).
 
 When manipulating cobbler remotely, either through the Web UI or
 the XMLRPC interface, different classes of users want different
@@ -29,7 +29,7 @@ The authentication setting determines what external source users
 are checked against to see if their passwords are valid.
 
 See
-[CustomizableAuthentication](/cobbler/wiki/CustomizableAuthentication).
+[Authentication](Authentication).
 
 The default setting is to deny XMLRPC access, so all users wanting
 remote/web access will need to pick their authentication mode.
@@ -41,7 +41,7 @@ passed authentication stages, what resources they have access to in
 Cobbler.
 
 See
-[CustomizableAuthorization](/cobbler/wiki/CustomizableAuthorization).
+[Authorization](Authorization).
 
 The default is to authorize all users that have cleared the
 authentication stage.
