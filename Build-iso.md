@@ -19,10 +19,9 @@ with the following:
     # cobbler buildiso --systems="system1,system2,system3"
     # cobbler buildiso --profles="profile1,profile2,profile3"
 
-If you need to remotely install Cobbler to specific system records
-based on mac addresses, you will likely want the
-[CobblerLiveCd](/cobbler/wiki/CobblerLiveCd) instead (which is in
-the process of (or in queue for) being resurrected, having been
-unsupported for some time), though this solution is easier to
-build, takes up less space, and is more likely to support a wider
-variety of storage hardware.
+If you need to install into a lab (or other environment) that does not have network
+access to the cobbler server, you can also copy a full distribution tree plus profile
+and system records onto a disk image:
+
+   # cobbler buildiso --standalone --distro="distro1"
+
