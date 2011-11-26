@@ -32,5 +32,5 @@ XMLRPC API is used to interact with cobbler via the cobblerd daemon.  In additio
 Learn how various aspects of Cobbler work in finer detail than most may want to know...
 
    * [URL scheme](URL scheme) -- what URLs do what
-   * [File System Info](File System Info) -- what files are where and why
+   * [File System Information](File System Information) -- what files are where and why
    * [Debugging Tips](Debugging Tips) -- debugging tips
