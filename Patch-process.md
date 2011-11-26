@@ -37,18 +37,15 @@ backport them to release branches if we want to do an incremental release.
 ## Standards
 
 We're not overly picky, but please follow the usual python PEP8 standards
-when you can.
+within reason.   
 
--   under\_scores, not [CamelCase](/cobbler/wiki/CamelCase)
--   spaces, not tabs
+-   always use under\_scores, not camelCase
+-   always spaces, not tabs
 -   avoid one line if statements
--   keep things simple -- make sure everyone can read and
-    understand your code -- avoid "magic" such as very
-    complex list comprehensions.   The audience for Cobbler
-    includes folks with a wide range of programming skills and
+-   keep things simple -- make sure everyone can read and     understand your code -- avoid "magic" such as very
+    complex list comprehensions.   The audience for Cobbler     includes folks with a wide range of programming skills and
     this is not the place to show off
--   use modules that are available in EPEL or the base OS,
-    otherwise they have to be packaged with the app
+-   use modules that are available in EPEL or the base OS, therwise they have to be packaged with the app, which usually runs afoul of distribution packaging guidelines
 -   at least for now we have to support Python 2.3 for Cobbler and
     Python 2.2 for koan, so stay away from metaclasses and fancy stuff
     :).  (We should discuss dropping support for these soon)
