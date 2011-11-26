@@ -14,7 +14,7 @@ Start here to learn about what Cobbler can do and how to set it up.
 
 ### Manpage documentation
 
-The Cobbler manpage is also an excellent resource.   Install cobbler and koan and then run the following commands to read them:
+The Cobbler manpage is an excellent resource and may actually cover some things that may not be listed here.   Install cobbler and koan and then run the following commands to read them:
 
     man cobbler
     man koan
