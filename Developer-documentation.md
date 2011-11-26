@@ -27,10 +27,6 @@ XMLRPC API is used to interact with cobbler via the cobblerd daemon.  In additio
    * [Triggers](Triggers) -- triggers, do X when cobbler does Y
    * [Modules](Modules) -- extend Cobbler authentication, authorization, or serialization via plugins
 
-# How Various Things Work 
+# Debugging
 
-Learn how various aspects of Cobbler work in finer detail than most may want to know...
-
-   * [URL scheme](URL scheme) -- what URLs do what
-   * [File System Information](File System Information) -- what files are where and why
-   * [Debugging Tips](Debugging Tips) -- debugging tips
+   * [epdb](http://michaeldehaan.net/2011/07/08/better-remote-python-debugging/)
