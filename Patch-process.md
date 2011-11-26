@@ -10,7 +10,7 @@ to github.com/cobbler/cobbler to "fork" the project.
 Create a new branch named after the feature you are working on.
 
 Do the work on your local machine and push to your personal github
-branch.
+branch (e.g. github.com/yourname/cobbler)
 
 Then use the "submit pull request" feature of github to request that
 the official repo pull in your changes.  Be sure to include a full
@@ -22,7 +22,10 @@ If the patch needs more work, we'll let you know in the comments.
 
 Do not mix work on different features in different pull requests/branches if at
 all possible as this makes it difficult to take only some of the work at
-one time.
+one time, and to quickly slurp in some changes why others get hammered out.
+
+Once we merge in your pull request, you can remove the branch from your repo if you
+like.   
 
 ## Branches
 
@@ -50,7 +53,7 @@ when you can.
     Python 2.2 for koan, so stay away from metaclasses and fancy stuff
     :).  (We should discuss dropping support for these soon)
 
-You're also highly encouraged to hang out in \#cobbler and
+You're also welcome to hang out in \#cobbler and
 \#cobbler-devel on irc.freenode.net, as there are folks around to
 answer questions, etc.
 
