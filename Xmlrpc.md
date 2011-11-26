@@ -16,7 +16,7 @@ You should use the XMLRPC API for Cobbler if:
 ## Requirements
 
 To use Cobbler's XMLRPC API, first you must set up
-[CustomizableSecurity](/cobbler/wiki/CustomizableSecurity) and
+[Security](Security Overview) and
 ensure both Apache and cobblerd are running on your cobbler server.
 If you are using the authn\_spacewalk module, set
 redhat\_management\_permissive: 1 in /etc/cobbler/settings.
@@ -52,7 +52,7 @@ get a new token.
 ## A Note About Errors And Remote Faults
 
 Problems during operations will be relayed as XMLRPC remote faults
-(remote [CobblerExceptions?](/cobbler/wiki/CobblerExceptions))
+(remote CobblerExceptions)
 rather than return codes. This prevents calling applications from
 doing tedious return code checking.
 
@@ -86,8 +86,7 @@ easier to just search for what you want directly.
     print server.find_distro({"name":"F*"})
 
 The above example returns all distributions starting with "F" and
-is good for all object types. It works just like the search listed
-on the [CobblerApi](/cobbler/wiki/CobblerApi) page, and any field
+is good for all object types.  Any field
 type can be searched. This also works for all object types, for
 instance, systems:
 
@@ -133,9 +132,7 @@ Note that while we can search by any criteria, the
 "get\_\*\_handle" functions require a name to be passed in.
 
 Once we have that handle we can use it to make all sorts of
-changes, just like we can do with the
-[CobblerApi](/cobbler/wiki/CobblerApi), though it works a little
-differently:
+changes:
 
     server.modify_profile(handle, "comment", "I changed the comment field to declare my appreciation of Llamas", token)
 
@@ -209,11 +206,6 @@ Power management actions can be accessed over XMLRPC:
     server.power_system(system_handle,power="off",token)
     server.power_system(system_handle,power="reboot",token)
 
-## Using the Deployment API
-
-The deployment API under [CobblerApi](/cobbler/wiki/CobblerApi) is
-fairly new, so it's not fully plumbed up yet. Coming soon.
-
 ## Reading and Updating Kickstarts and Kickstart Snippets
 
 It is possible to modify the contents of kickstart files and
@@ -234,9 +226,7 @@ To issue a cobbler sync command:
 
 Various long running operations cannot be done by XMLRPC yet, until
 cobblerd has a built in task engine, which is on the list of things
-to add. These operations can be done by the
-[CobblerApi](/cobbler/wiki/CobblerApi) however, or by simply
-shelling out to cobbler when needed for those operations.
+to add. 
 
 ## Bonus Example: Using Perl to connect to the xmlrpc
 
@@ -271,9 +261,8 @@ switch:
 ## Further Reference
 
 The cobbler web application (part of Cobbler pre-2.0, or in the
-cobbler-web package for 2.0 and later) is implemented in the
-Cobbler [XmlRpc?](/cobbler/wiki/XmlRpc) API and serves as an
-excellent code reference.
+cobbler-web package for 2.0 and later) is implemented in XMLRPC API and 
+can serve as a code reference.
 
 From a "master" source checkout, look at web/cobbler\_web/views.py
 for code examples.
@@ -299,8 +288,3 @@ As a sidenote, Cobbler XMLRPC uses a seperate logfile,
 /var/log/cobbler/cobblerd.log, than the standard CLI operations
 (cobbler.log). Remote exceptions are logged here for you to read,
 and can be helpful for debugging.
-
-## See Also
-
-[CobblerApi](/cobbler/wiki/CobblerApi)
-
