@@ -27,6 +27,8 @@ one time, and to quickly slurp in some changes why others get hammered out.
 Once we merge in your pull request, you can remove the branch from your repo if you
 like.   
 
+If not already there, please add yourself to the AUTHORS file in the root of the checkout.
+
 ## Branches
 
 Cobbler has a development branch called "master"
