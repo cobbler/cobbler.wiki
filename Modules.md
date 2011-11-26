@@ -5,12 +5,12 @@ Cobbler users.
 
 These features include storage of data (serialization),
 authorization, and authentication. Over time, this list of module
-types will grow to support more options.
+types will grow to support more options.  [Triggers](Triggers) are
+basically modules.
 
 ## See Also
 
--   [AlternativeSerializers](/cobbler/wiki/AlternativeSerializers)
--   [CustomizableSecurity](/cobbler/wiki/CustomizableSecurity)
+-   [Security](Security Overview)
 -   the cobbler command line itself (it's implemented in cobbler
     modules so it's easy to add new commands)
 
@@ -22,7 +22,7 @@ apppropriate part of /etc/cobbler/modules.conf, reference the name
 of your module so cobbler knows that you want to activate the
 module.
 
-([CobblerTriggers](/cobbler/wiki/CobblerTriggers) that are python
+([Triggers](Triggers) that are python
 modules, as well as CLI python modules don't need to be listed in
 this file, they are auto-loaded)
 
@@ -32,7 +32,7 @@ An example from the serializers is:
     settings = serializer_catalog
 
 The format of /etc/cobbler/modules.conf is that of Python's
-[ConfigParser?](/cobbler/wiki/ConfigParser) module.
+ConfigParser module.
 
         A setup file consists of sections, lead by a "[section]" header,
         and followed by "name: value" entries, with continuations and such in
