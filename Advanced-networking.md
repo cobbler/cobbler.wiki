@@ -59,12 +59,9 @@ to one logical interface, for redundancy and/or performance.
 You can set up a bond, to join interfaces eth0 and eth1 to a
 failover (active-backup) interface bond0 as follows:
 
-    cobbler system edit --name=foo2.bar.local --interface=eth0
---mac=AA:BB:CC:DD:EE:F0 --bonding=slave --bonding-master=bond0  
-    cobbler system edit --name=foo2.bar.local --interface=eth1
---mac=AA:BB:CC:DD:EE:F1 --bonding=slave --bonding-master=bond0  
-    cobbler system edit --name=foo2.bar.local --interface=bond0
---bonding=master --bonding-opts="miimon=100 mode=1"
+    cobbler system edit --name=foo2.bar.local --interface=eth0 --mac=AA:BB:CC:DD:EE:F0 --bonding=slave --bonding-master=bond0  
+    cobbler system edit --name=foo2.bar.local --interface=eth1 --mac=AA:BB:CC:DD:EE:F1 --bonding=slave --bonding-master=bond0  
+    cobbler system edit --name=foo2.bar.local --interface=bond0 --bonding=master --bonding-opts="miimon=100 mode=1"
 
 # Static routes
 
@@ -77,12 +74,9 @@ You can now add VLAN tags to interfaces from Cobbler. In this case
 we have two VLANs on eth0: 10 and 20. The default VLAN (untagged
 traffic) is not used:
 
-    cobbler system edit --name=foo3.bar.local --interface=eth0
---mac=AA:BB:CC:DD:EE:F0 --static=1  
-    cobbler system edit --name=foo3.bar.local --interface=eth0.10
---static=1 --ip=10.0.10.5 --subnet=255.255.255.0  
-    cobbler system edit --name=foo3.bar.local --interface=eth0.20
---static=1 --ip=10.0.20.5 --subnet=255.255.255.0
+    cobbler system edit --name=foo3.bar.local --interface=eth0 --mac=AA:BB:CC:DD:EE:F0 --static=1  
+    cobbler system edit --name=foo3.bar.local --interface=eth0.10 --static=1 --ip=10.0.10.5 --subnet=255.255.255.0  
+    cobbler system edit --name=foo3.bar.local --interface=eth0.20 --static=1 --ip=10.0.20.5 --subnet=255.255.255.0
 
 You have to install the vconfig package for this to work.
 
