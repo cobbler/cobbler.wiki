@@ -1,5 +1,7 @@
 ### Live CDs
 
+Note: this page refers to Linux-style Live CDs.  For information on how to boot a DOS-style live CD check out the [All About Images](https://github.com/cobbler/cobbler/wiki/All-About-Images) page.
+
 Live CD's can be used for a variety of tasks.  They might update firmware, run diagnostics, assist with cloning systems, or just serve up a desktop environment.
 
 ### With Cobbler
