@@ -1,17 +1,19 @@
 ### Cobbler web interface
 
 With the WebUI, you can:
-   * View all of the cobbler objects and the settings
-   * Add a system, distro, profile, or system
-   * Delete any of the same
-   * Run the equivalent of a "cobbler sync"
-   * Edit kickstart files (if in /etc/cobbler or /var/lib/cobbler/kickstarts)
+
+  * View all of the cobbler objects and the settings
+  * Add a system, distro, profile, or system
+  * Delete any of the same
+  * Run the equivalent of a "cobbler sync"
+  * Edit kickstart files (if in /etc/cobbler or /var/lib/cobbler/kickstarts)
 
 You can't (yet):
-   * Auto-Import media
-   * Auto-Import a rsync mirror of install trees
-   * Do a "cobbler reposync" to mirror or update yum content
-   * Do a "cobbler validateks" (yet?)
+
+  * Auto-Import media
+  * Auto-Import a rsync mirror of install trees
+  * Do a "cobbler reposync" to mirror or update yum content
+  * Do a "cobbler validateks" (yet?)
 
 So basically, the WUI is extremely helpful, but for basic bootstrapping you'll need the CLI.  And maybe occasionally for rare command sequences.
 
