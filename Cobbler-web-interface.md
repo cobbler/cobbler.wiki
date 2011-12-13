@@ -67,7 +67,7 @@ It's set up!  Now visit the following URL and log in with the password you provi
 Should you ever need to debug things, see the following log files:
 
     /var/log/httpd/error_log  
-    /var/log/cobbler/cobblerd.log
+    /var/log/cobbler/cobbler.log
 
 ### Further setup
 
