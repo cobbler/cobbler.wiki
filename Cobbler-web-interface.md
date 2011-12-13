@@ -31,19 +31,9 @@ Who logs in and what they can access is up to you.  See the [Authorization](Auth
     [authorization]  
     module = authz_allowall
 
-3. Change your default password!   
+3. Change the password for the 'cobbler' username:
 
-Cobbler authenticates all Web UI logins through `cobblerd`, which uses a configurable authentication mechanism.  In modules.conf above, you've chosen to use the authn_configfile module, which uses digest files, so you'll want to edit the digest file that module uses to set up your users.  
-
-Add remote users by running the following:
-
-    htdigest /etc/cobbler/users.digest "Cobbler" $username
-
-You will want to run this for the $username cobbler to replace the default username, or otherwise add a new account
-and delete the "cobbler" line from the file.
-
-You're using authz_allowall for authorization, which means any user with a username/password has full control over cobbler actions. For more details, see CustomizableSecurity.  Most likely those settings are fine for starters.
-
+      htdigest /etc/cobbler/users.digest "Cobbler" cobbler
 
 4.  If this is not a new install, your Apache configuration for Cobbler might not be current. 
 
@@ -54,28 +44,42 @@ You're using authz_allowall for authorization, which means any user with a usern
     /sbin/service cobblerd restart  
     /sbin/service httpd restart
 
-6. If using SELinux, you may also need to set the following if you don't have it configured as such already:
+6. If using SELinux, you may also need to set the following if you don't have it configured as such already, so that the WebUI can connect with the CobblerXmlrpc to make everything work:
 
     setsebool -P httpd_can_network_connect true
 
-This is so that the WebUI can connect with the CobblerXmlrpc to make everything work.
 
-7. Cobbler 2.2.x has a requirement for mod_wsgi which when installed via EPEL will be disabled by default. If you try to start httpd you will see the following:
+### Basic setup (2.2.x and higher)
+
+In addition to the steps above, cobbler 2.2.x has a requirement for mod_wsgi which when installed via EPEL will be disabled by default. If you try to start httpd you will see the following:
 
     Invalid command 'WSGIScriptAliasMatch', perhaps misspelled or defined by a module not included in the server configuration
 
 You can enable this module by editing /etc/httpd/conf.d/wsgi.conf and un-commenting the "LoadModule wsgi_module modules/mod_wsgi.so" line.
 
+### Next steps
 
-8.  It's set up!  Now visit the following URL and log in with the password you provided above.
+
+It's set up!  Now visit the following URL and log in with the password you provided above.
 
     https://bootserver.example.com/cobbler/web
 
+Should you ever need to debug things, see the following log files:
 
-9.  Should you ever need to debug things, see the following log files:
-
-    /var/log/httpd/error_log
+    /var/log/httpd/error_log  
     /var/log/cobbler/cobblerd.log
+
+### Further setup
+
+Cobbler authenticates all Web UI logins through `cobblerd`, which uses a configurable authentication mechanism.  In modules.conf above, you've chosen to use the authn_configfile module, which uses digest files, so you'll want to edit the digest file that module uses to set up your users.  
+
+Add remote users by running the following:
+
+    htdigest /etc/cobbler/users.digest "Cobbler" <username>
+
+You will want to run this for the username cobbler to replace the default username, or otherwise add a new account and delete the "cobbler" line from the file.
+
+You're using authz_allowall for authorization, which means any user with a username/password has full control over cobbler actions. For more details, see CustomizableSecurity.  Most likely those settings are fine for starters.
 
 ### Rewrite Rule
 
