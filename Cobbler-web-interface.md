@@ -25,10 +25,10 @@ Who logs in and what they can access is up to you.  See the [Authorization](Auth
 
 2.  Your `/etc/cobbler/modules.conf` should look something like this:
 
-    [authentication]
+    [authentication]  
     module = authn_configfile
 
-    [authorization]
+    [authorization]  
     module = authz_allowall
 
 3. Change your default password!   
@@ -51,7 +51,7 @@ You're using authz_allowall for authorization, which means any user with a usern
 
 5.  Now restart Apache and Cobblerd
 
-    /sbin/service cobblerd restart
+    /sbin/service cobblerd restart  
     /sbin/service httpd restart
 
 6. If using SELinux, you may also need to set the following if you don't have it configured as such already:
