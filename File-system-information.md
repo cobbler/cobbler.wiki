@@ -103,14 +103,9 @@ can be dropped into subdirectories of this directory. See
 
 ### /etc/cobbler/
 
-cobbler.conf -- cobbler's most important config file. Very self
-explanatory with comments, in YAML format. modules.conf --
-auxilliary config file. controls cobbler security, and what
-DHCP/DNS engine is attached, see
-[Modules](Modules) for developer-level
-details, and also
-[Security Overview](Security Overview). Config
-Parser format. users.digest -- if using the digest authorization
+  * cobbler.conf -- cobbler's most important config file. Self-explanatory with comments, in YAML format.
+  * modules.conf --auxilliary config file. controls cobbler security, and whatDHCP/DNS engine is attached, see [Modules](Modules) for developer-level details, and also [Security Overview](Security Overview). Config Parser format.
+  * users.digest -- if using the digest authorization
 module, here's where your web app username/passwords live, see
 [Cobbler Web Interface](Cobbler Web Interface) for more
 info.
