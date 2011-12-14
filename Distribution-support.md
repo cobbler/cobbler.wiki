@@ -44,71 +44,71 @@ You will also want to append the following kernel arg with
 
 #### SLES9 Support
 
--   SLES9 needs special attention because of the way the CDs are
-    packaged. Following this method it should work for your environment
-        * Create directory and copy SLES9 and SLES9 SP4 CD's as following:
-         # Make directories in installation dir
-         
-         - mkdir -p SLES9/CD1
-         - mkdir -p CORE9/CD1
-         - mkdir -p CORE9/CD2
-         - mkdir -p CORE9/CD3
-         - mkdir -p SLES9_SP4/CD1
-         - mkdir -p SLES9_SP4/CD2
-         
-         # copy media using rsync
-         # example: rsync -avz --progress /mnt/iso1/ /var/www/cobbler/ks_mirror/SLES9-x86/SLES9/CD1/
-        
-         - SLES-9-i386-RC5-CD1.iso - SLES9/CD1  
-         - SLES-9-i386-RC5-CD2.iso - CORE9/CD1
-         - SLES-9-i386-RC5-CD3.iso - CORE9/CD2
-         - SLES-9-i386-RC5-CD4.iso - CORE9/CD3
-         - SLES-9-i386-RC5-CD5.iso - CORE9/CD4  (src cd, not needed)
-         - SLES-9-i386-RC5-CD6.iso - CORE9/CD5  (src cd, not needed)
-         - SLES-9-SP4-CD-i386-GM-CD1.iso - SLES9_SP4/CD1
-         - SLES-9-SP4-CD-i386-GM-CD1.iso - SLES9_SP4/CD2
-         - SLES-9-SP4-CD-i386-GM-CD1.iso - SLES9_SP4/CD3 (src cd, not needed)
-        
-        * Make links to the root of installation directory:
-         - ln -s SLES9/CD1/content content
-         - ln -s SLES9/CD1/control.xml control.xml
-         - ln -s SLES9/CD1/media.1 media.1
-         - ln -s SLES9_SP4/CD1/driverupdate driverupdate
-         - ln -s SLES9_SP4/CD1/linux linux
-         - ln -s SLES9/CD1/boot boot
-        
-        * Copy the updated kernel/initrd from SP4 directory (if you don't do this network cards will not be detected)
-         - cp SLES9_SP4/CD1/boot/linux boot/
-         - cp SLES9_SP4/CD1/boot/initrd boot/
-        
-        * Create directory "yast" and the following files into it:
-        Those are tabs between entries
-         - create instorder file:
-        
-        /SLES9_SP4/CD1                      
-        /SLES9/CD1                      
-        /CORE9/CD1
-        
-         - create order file:
-        
-        /SLES9_SP4/CD1  /SLES9_SP4/CD1
-        /SLES9/CD1      /SLES9/CD1
-        /CORE9/CD1      /CORE9/CD1
+SLES9 needs special attention because of the way the CDs are packaged. Following this method it should work for your environment:
 
--   So this basically looks like:
+    * Create directory and copy SLES9 and SLES9 SP4 CD's as following:
+     # Make directories in installation dir
+         
+     - mkdir -p SLES9/CD1
+     - mkdir -p CORE9/CD1
+     - mkdir -p CORE9/CD2
+     - mkdir -p CORE9/CD3
+     - mkdir -p SLES9_SP4/CD1
+     - mkdir -p SLES9_SP4/CD2
+         
+     # copy media using rsync
+     # example: rsync -avz --progress /mnt/iso1/ /var/www/cobbler/ks_mirror/SLES9-x86/SLES9/CD1/
+        
+     - SLES-9-i386-RC5-CD1.iso - SLES9/CD1  
+     - SLES-9-i386-RC5-CD2.iso - CORE9/CD1
+     - SLES-9-i386-RC5-CD3.iso - CORE9/CD2
+     - SLES-9-i386-RC5-CD4.iso - CORE9/CD3
+     - SLES-9-i386-RC5-CD5.iso - CORE9/CD4  (src cd, not needed)
+     - SLES-9-i386-RC5-CD6.iso - CORE9/CD5  (src cd, not needed)
+     - SLES-9-SP4-CD-i386-GM-CD1.iso - SLES9_SP4/CD1
+     - SLES-9-SP4-CD-i386-GM-CD1.iso - SLES9_SP4/CD2
+     - SLES-9-SP4-CD-i386-GM-CD1.iso - SLES9_SP4/CD3 (src cd, not needed)
+        
+     * Make links to the root of installation directory:
+     - ln -s SLES9/CD1/content content
+     - ln -s SLES9/CD1/control.xml control.xml
+     - ln -s SLES9/CD1/media.1 media.1
+     - ln -s SLES9_SP4/CD1/driverupdate driverupdate
+     - ln -s SLES9_SP4/CD1/linux linux
+     - ln -s SLES9/CD1/boot boot
+        
+     * Copy the updated kernel/initrd from SP4 directory (if you don't do this network cards will not be detected)
+     - cp SLES9_SP4/CD1/boot/linux boot/
+     - cp SLES9_SP4/CD1/boot/initrd boot/
+        
+     * Create directory "yast" and the following files into it:
+     Those are tabs between entries
+     - create instorder file:
+        
+     /SLES9_SP4/CD1                      
+     /SLES9/CD1                      
+     /CORE9/CD1
+        
+    - create order file:
+    
+    /SLES9_SP4/CD1  /SLES9_SP4/CD1
+    /SLES9/CD1      /SLES9/CD1
+    /CORE9/CD1      /CORE9/CD1
 
-    dr-xr-xr-x 3  501 games 4096 Mar  9 17:01 boot
-    lrwxrwxrwx 1  501 games   17 Mar 10 14:39 content -> suse9/CD1/content
-    lrwxrwxrwx 1  501 games   21 Mar 10 14:39 control.xml -> suse9/CD1/control.xml
-    drwxr-xr-x 6  501 games 4096 Mar  9 16:28 core9
-    lrwxrwxrwx 1  501 games   25 Mar 10 14:41 driverupdate -> suse9sp4/CD1/driverupdate
-    lrwxrwxrwx 1  501 games   18 Mar 10 14:41 linux -> suse9sp4/CD1/linux
-    lrwxrwxrwx 1  501 games   18 Mar 10 14:41 media.1 -> suse9/CD1/media.1/
-    drwxr-xr-x 3  501 games 4096 Mar  9 16:28 suse9
-    drwxr-xr-x 4  501 games 4096 Mar  9 16:33 suse9sp4
-    drwxr-xr-x 2 root root  4096 Mar 10 16:59 yast
-    [root@cobbler SLES9-i386-SP4]# ls yast
-    instorder  order
+So this basically looks like:
+
+    dr-xr-xr-x 3  501 games 4096 Mar  9 17:01 boot  
+    lrwxrwxrwx 1  501 games   17 Mar 10 14:39 content -> suse9/CD1/content  
+    lrwxrwxrwx 1  501 games   21 Mar 10 14:39 control.xml -> suse9/CD1/control.xml  
+    drwxr-xr-x 6  501 games 4096 Mar  9 16:28 core9  
+    lrwxrwxrwx 1  501 games   25 Mar 10 14:41 driverupdate -> suse9sp4/CD1/driverupdate  
+    lrwxrwxrwx 1  501 games   18 Mar 10 14:41 linux -> suse9sp4/CD1/linux  
+    lrwxrwxrwx 1  501 games   18 Mar 10 14:41 media.1 -> suse9/CD1/media.1/  
+    drwxr-xr-x 3  501 games 4096 Mar  9 16:28 suse9  
+    drwxr-xr-x 4  501 games 4096 Mar  9 16:33 suse9sp4  
+    drwxr-xr-x 2 root root  4096 Mar 10 16:59 yast  
+    [root@cobbler SLES9-i386-SP4]# ls yast  
+    instorder  order  
 
 ## VMWare ESX/ESXi
 
