@@ -36,7 +36,9 @@ This shifts set up from install time to constant (real time).
 However, you are welcome to install as much in kickstart as you
 like.
 
-## Keeping Class Mappings In Cobbler
+## Puppet support
+
+### Keeping Class Mappings In Cobbler
 
 First, we assign management classes to distro, profile, or system
 objects.
@@ -52,7 +54,7 @@ cobbler. To play it safe you probably want to use the FQDN here
 (which is also what you want if you were using Cobbler to manage
 your DNS, which you don't have to be doing).
 
-## External Nodes
+### External Nodes
 
 For more documentation on Puppet's external nodes feature, see docs.puppetlabs.com
 
@@ -110,7 +112,7 @@ You can also add more classes by editing the following fields in
     mgmt_parameters:
        from_cobbler: 1
 
-## Alternate External Nodes Script
+### Alternate External Nodes Script
 
 Attached at puppet\_node.py is an alternate external node script
 that fills in the nodes with items from a manifests repository (at
