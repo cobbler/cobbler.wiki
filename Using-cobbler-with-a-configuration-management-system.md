@@ -1,31 +1,23 @@
 ## Choose Your Own Adventure
 
-While Cobbler has it's own simple configuration management system
-for templating config files and such built into the core of Cobbler
-(see
-[Built in Configuration Management](Built in configuration management),
-if you need a full configuration management framework, cobbler can
+Cobbler has its own simple configuration management system
+for templating config files and such built into its core: see
+[Built in Configuration Management](Built in configuration management).
+But if you need a full configuration management framework, cobbler can
 also help you manage that framework and integrate it in with your
 install environment.
 
 ## About This Topic
 
-Provisioning is half the battle. You likely will want a way to
-manage machines when they are up as well. This page initially talks
-about linking cobbler with puppet -- though maybe you already use
-another configuration management system like cfengine or bcfg2.
-Cobbler doesn't force you to chose a particular one (or use one at
-all), though it helps if you do some things to link cobbler's
-profiles with the "profiles" of the configuration management
-system. This, in general, makes management of both a lot easier.
+Provisioning is just one part of the battle of system management. You will probably also want a way to manage machines when they are up, using a configuration management system such as puppet, cfengine, bcfg2, Chef, etc.
 
-The examples below deal with Puppet, though we can extend Cobbler
-to work with other systems -- just let us know what you'd like to
-see. Right now it just handles integration with Puppet.
+Cobbler doesn't force you to chose a particular one (or to use one at all), though it helps if you do some things to link cobbler's profiles with the "profiles" of the configuration management system. This, in general, makes management of both a lot easier.
+
+Currently cobbler has better support for puppet than for other configuration management systems. The examples below deal with Puppet, though we can extend Cobbler to work with other systems -- just let us know what you'd like to see.
 
 ## Basic Bootstrapping
 
-[David has a walkthrough for kickstart here](http://watzmann.net/blog/2006/12/kickstarting-into-puppet.html).
+[David Lutterkort has a walkthrough for kickstart here](http://watzmann.net/blog/2006/12/kickstarting-into-puppet.html).
 
 (I would add that cobbler can, if you want, also mirror the extras
 repository and configure the remote systems to use those
@@ -139,6 +131,14 @@ data structure that allows puppet to split it apart and create the
 network interfaces on the node being managed.
 
 ## Chef support
+
+Documentation to be added
+
+## cfengine support
+
+Documentation to be added
+
+## bcfg2 support
 
 Documentation to be added
 
