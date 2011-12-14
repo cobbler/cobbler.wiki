@@ -20,22 +20,22 @@ to use the web interface.  This is the default setting in Cobbler for new instal
 
 This option uses a simple digest file to hold username and password information.  This is a great option if you do not have a Kerberos or LDAP server to authenticate against and just want something simple.
 
-Add additional remote users by running the following:
+Be sure to change your default password for the "cobbler" user as soon as you set this up:
+
+    htdigest /etc/cobbler/users.digest "Cobbler" cobbler
+   
+You can add additional users:
 
     htdigest /etc/cobbler/users.digest "Cobbler" $username
 
-Be sure to change your default password for the "cobbler" user as soon as you set this up.
-
-   htdigest /etc/cobbler/users.digest "Cobbler" cobbler
-   
-You can also choose to just add a new account and delete the "cobbler" line from the file.
+You can also choose to delete the "cobbler" user from the file.
 
 ### Defer to Apache / Kerberos
 
-   [authentication]
-   module = authn_passthru
+    [authentication]
+    module = authn_passthru
 
-This option lets Apache do the authorization and Cobbler will defer to what it decides.  This is how Cobbler implements Kerberos support.  See CobblerWithKerberos for details.
+This option lets Apache do the authentication and Cobbler will defer to what it decides.  This is how Cobbler implements Kerberos support.  See CobblerWithKerberos for details.
 This could be modified to do things other than Kerberos if so desired.
 
 ### LDAP
