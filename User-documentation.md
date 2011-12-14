@@ -74,10 +74,10 @@ Cobbler supports many varieties of Linux, but here are some special tips for mak
 
 ### Continued Management of Installed Systems
 
-Cobbler can either be it's own (very simple) configuration management system or can help you out to use another configuration management system (like Puppet) alongside it.
+Cobbler can either be its own (very simple) configuration management system or can help you out to use another configuration management system (like Puppet) alongside it.
 
   * [Built-in Configuration Management](Built In Configuration Management) : using cobbler as a lightweight configuration management system
-  * [Using Cobbler WIth A Configuration Management System](Using Cobbler With A Configuration Management System) Using Cobbler With A Configuration Management System] : different ways to control the mappings between cobbler and things like Puppet
+  * [Using Cobbler With A Configuration Management System](Using Cobbler With A Configuration Management System) : different ways to control the mappings between cobbler and things like Puppet
   * [Func Integration](Func Integration) : even easier [http://fedorahosted.org/func Func] setup with Cobbler
 
 ### Using Cobbler for Power Management (Optional)
