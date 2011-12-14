@@ -6,8 +6,6 @@ Note that this applies to the [Cobbler Web Interface](Cobbler web interface) and
 
 Authorization choices are set in `/etc/cobbler/modules.conf`, whose options are as follows:
 
-## Module Choices
-
 ### Allow All ###
 
 Example:
@@ -50,6 +48,8 @@ Here's an example of storing ownership details in Cobbler:
      cobbler system edit --name=system-name --owner=dbagroup,pete,mac,jack
 
 This policy is rather detailed, so see more at AuthorizationWithOwnership for the full details on how this works.
+
+## Other authorization controls
 
 ### User Supplied Module 
 
