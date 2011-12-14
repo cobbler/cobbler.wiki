@@ -1,15 +1,7 @@
-## Choose Your Own Adventure
-
-Cobbler has its own simple configuration management system
-for templating config files and such built into its core: see
+Provisioning systems with cobbler is just one part of the battle of system management. Cobbler has its own simple configuration management system for templating config files and such built into its core: see
 [Built in Configuration Management](Built in configuration management).
-But if you need a full configuration management framework, cobbler can
-also help you manage that framework and integrate it in with your
-install environment.
 
-## About This Topic
-
-Provisioning is just one part of the battle of system management. You will probably also want a way to manage machines when they are up, using a configuration management system such as puppet, cfengine, bcfg2, Chef, etc.
+But you will probably also want a way to manage machines when they are up, using a configuration management system such as puppet, cfengine, bcfg2, Chef, etc.  Cobbler can help you manage that framework and integrate it into your install environment.
 
 Cobbler doesn't force you to chose a particular one (or to use one at all), though it helps if you do some things to link cobbler's profiles with the "profiles" of the configuration management system. This, in general, makes management of both a lot easier.
 
