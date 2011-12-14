@@ -1,12 +1,10 @@
 ### Customizable Authorization 
 
-This article describes how to limit access of users to specific aspects of Cobbler, or to wall off validated users (via some external authentication mechanism) from access to Cobbler.
+Authorization happens after users have been [authenticated](Web Authentication) and controls who is then allowed, or not allowed, to perform certain specific operations in cobbler.
 
-For information on authentication, the first step in the security process, see [Web Authentication](Web Authentication).  Authorization happens once users are authenticated and controls who, once allowed in, can do what to what.
+Note that this applies to the [Cobbler Web Interface](Cobbler web interface) and [XMLRPC](XmlRpc) only -- the local cobbler instance can be modified with the command line tool "cobbler" as the root user, regardless of authorization policy.
 
-(Note that this applies to the [Cobbler Web Interface](Cobbler web interface) and [XMLRPC](XmlRpc) only -- the local cobbler instance can be modified with the command line tool "cobbler" as the root user, regardless of authorization policy.)
-
-Authentication choices are set in /etc/cobbler/modules.conf.   This document covers the various choices that ship with cobbler and points to further information.
+Authentication choices are set in `/etc/cobbler/modules.conf`.   This document covers the various choices that ship with cobbler and points to further information.
 
 ## Module Choices
 
@@ -28,7 +26,7 @@ Example:
     [authorization]
     module = authz_configfile
 
-This uses the simple file /etc/cobbler/users.conf to provide a list of what users can access the server.  The format is described below in a seperate section.  There are no
+This uses the simple file `/etc/cobbler/users.conf` to provide a list of what users can access the server.  The format is described below in a separate section.  There are no
 semantics given to groups and any listed user can access cobbler to make any changes requested.  Users not in this file do not have access.  An example use of this setting
 would be if you wanted to authenticate admins against Kerberos (see CobblerWithKerberos) but kerberos contained other passwords and you wanted to completely deprive users
 in your whitelist from being able to make changes
@@ -65,7 +63,7 @@ you think others may want to use for policy, sharing is greatly appreciated!
 
 ### File Format
 
-The file /etc/cobbler/users.conf is there to configure alternative authentication modes for modules like authz_ownership and authz_configfile.  In the default cobbler configuration (authz_allowall), this file is IGNORED, as is indicated by the comments in the file. 
+The file `/etc/cobbler/users.conf` is there to configure alternative authentication modes for modules like authz_ownership and authz_configfile.  In the default cobbler configuration (authz_allowall), this file is IGNORED, as is indicated by the comments in the file. 
 
 Here's a sample file defining a few users and groups:
 
@@ -82,7 +80,7 @@ Here's a sample file defining a few users and groups:
     darth = ""
 
 
-Note that how this file is used depends entirely on what you have in /etc/cobbler/modules.conf (as described above in "Module Choices").   After changing modules.conf, cobblerd must be restarted in order for the changes to take effect.
+Note that how this file is used depends entirely on what you have in `/etc/cobbler/modules.conf` (as described above in "Module Choices").   After changing this file, cobblerd must be restarted in order for the changes to take effect.
 
 You'll note the values have the "equals quote quote" after them.  These values are currently required, but ignored.  Basically they are reserved
 for later use.
