@@ -17,7 +17,7 @@ You can't (yet):
 
 So basically, the WUI is extremely helpful, but for basic bootstrapping you'll need the CLI.  And maybe occasionally for rare command sequences.
 
-Who logs in and what they can access is up to you.  See the [Authorization](Authorization) and [Authentication](Authentication) if you're very curious, but most people will want the default options.
+Who logs in and what they can access is up to you.  See the [Web Authentication](Web Authentication) and [Web Authorization](Web Authorization) if you're very curious, but most people will want the default options.
 
 ### Basic Setup
 
