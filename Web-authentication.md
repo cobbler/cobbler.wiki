@@ -1,8 +1,8 @@
 ### Authentication
 
-Authorization controls who has access to your cobbler server, what they can do is covered by "Authorization", which is a second step (see [Web Authorization](Web Authroization)).   This is governed by a setting in /etc/cobbler/modules.conf.
+Authentication controls who has access to your cobbler server. Controlling the details of what they can subsequently do is covered by a second step, [Web Authorization](Web Authroization).
 
-This page will document the various options to explain what each of them does.
+Authentication is governed by a setting in `/etc/cobbler/modules.conf`, whose options are as follows:
 
 ### Deny All (Default) 
 
@@ -51,20 +51,20 @@ relying on Apache.
     [authentication]
     module = authn_spacewalk
 
-This module allows http://fedorahosted.org/spacewalk to use it's own specific authorization scheme to log into Cobbler, since Cobbler is a software service used by Spacewalk.
+This module allows http://fedorahosted.org/spacewalk to use its own specific authorization scheme to log into Cobbler, since Cobbler is a software service used by Spacewalk.
 
-There are settings in /etc/cobbler/settings to configure this, for instance redhat_management_permissive if set to 1 will enable users with admin rights in Spacewalk (or RHN Satellite Server) to access Cobbler web using the same username/password combinations.  
+There are settings in `/etc/cobbler/settings` to configure this, for instance redhat_management_permissive if set to 1 will enable users with admin rights in Spacewalk (or RHN Satellite Server) to access Cobbler web using the same username/password combinations.  
 
-This module requires that the address of the Spacewalk/Satellite server is configured in /etc/cobbler/settings (redhat_management_server)
+This module requires that the address of the Spacewalk/Satellite server is configured in `/etc/cobbler/settings` (redhat_management_server)
 
 ### Testing
 
-   [authentication]
-   module = authn_testing
+    [authentication]
+    module = authn_testing
 
 This is for development/debug only and should never be used in production systems.  The user "testing/testing" is always let in, and no other combinations are accepted.
 
 ### User Supplied
 
 See CobblerModule and copy the signature of any existing cobbler authentication module to write your own that conforms to your organization's specific security requirements.
-Then just reference that module name in /etc/cobbler/modules.conf, restart cobblerd, and you're good to go.
+Then just reference that module name in `/etc/cobbler/modules.conf`, restart cobblerd, and you're good to go.
