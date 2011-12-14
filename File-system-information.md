@@ -1,5 +1,5 @@
 A typical cobbler install looks something as follows. Note that in
-general cobbler manages it's own directories. Editing templates and
+general cobbler manages its own directories. Editing templates and
 configuration files is intended. Deleting directories will result
 in very loud alarms. Please do not ask for help if you decide to
 delete core directories or move them around.
