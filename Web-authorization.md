@@ -4,7 +4,7 @@ Authorization happens after users have been [authenticated](Web Authentication) 
 
 Note that this applies to the [Cobbler Web Interface](Cobbler web interface) and [XMLRPC](XmlRpc) only -- the local cobbler instance can be modified with the command line tool "cobbler" as the root user, regardless of authorization policy.
 
-Authentication choices are set in `/etc/cobbler/modules.conf`.   This document covers the various choices that ship with cobbler and points to further information.
+Authorization choices are set in `/etc/cobbler/modules.conf`, whose options are as follows:
 
 ## Module Choices
 
