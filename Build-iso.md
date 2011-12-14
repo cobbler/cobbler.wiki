@@ -23,5 +23,5 @@ If you need to install into a lab (or other environment) that does not have netw
 access to the cobbler server, you can also copy a full distribution tree plus profile
 and system records onto a disk image:
 
-   # cobbler buildiso --standalone --distro="distro1"
+    # cobbler buildiso --standalone --distro="distro1"
 
