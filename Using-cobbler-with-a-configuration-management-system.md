@@ -3,7 +3,7 @@ Provisioning systems with cobbler is just one part of the battle of system manag
 
 But you will probably also want a way to manage machines when they are up, using a CMS such as puppet, cfengine, bcfg2, Chef, etc.  Cobbler can help you manage that framework and integrate it into your install environment.
 
-Note that there are two independent "variables" here: the possible client operating systems and the possibles CMSes.  We don't attempt to cover all details of all combinations; rather we illustrate the principles and give a small number of illustrative examples of particular OS/CMS combinations. Currently cobbler has better support for Puppet than for other CMSes so the current examples deal with Puppet.
+Note that there are two independent "variables" here: the possible client operating systems and the possible CMSes.  We don't attempt to cover all details of all combinations; rather we illustrate the principles and give a small number of illustrative examples of particular OS/CMS combinations. Currently cobbler has better support for Redhat-based OSes and for Puppet so the current examples deal with this combination.
 
 Cobbler doesn't force you to chose a particular CMS (or to use one at all), though it helps if you do some things to link cobbler's profiles with the "profiles" of the CMS. This, in general, makes management of both a lot easier.
 
@@ -18,9 +18,7 @@ A typical computer has a lifecycle something like:
 * ongoing configuration and maintenance
 * decommissioning
 
-Typically installation happens once (but see below).  Likewise, the initial configuration happens once, usually shortly after installation.  By contrast ongoing configuration evolves over an extended period, perhaps of several years.
-
-Sometimes part of that ongoing configuration make involve re-installing an OS from scratch.  We can regard this as repeating the installation phase.
+Typically installation happens once.  Likewise, the initial configuration happens once, usually shortly after installation.  By contrast ongoing configuration evolves over an extended period, perhaps of several years.  Sometimes part of that ongoing configuration may involve re-installing an OS from scratch.  We can regard this as repeating the earlier phase.
 
 We need not consider decommissioning here.
 
@@ -28,12 +26,12 @@ Installation clearly belongs (in our context) to Cobbler.  In a complementary ma
 
 Some sites consider their initial configuration as the final phase of installation: in our context, that would put it at the back end of Cobbler.
 
-But it is worth giving consideration to regarding it as the first step of ongoing configuration: in our context that would put it as part of the CMS.
+But it is worth considering initial configuration as the first step of ongoing configuration: in our context that would put it as part of the CMS.
 
 In both cases we need to consider getting cobbler to install and automatically invoke the CMS software.
 
 David Lutterkort has a [walkthrough for kickstart] (http://watzmann.net/blog/2006/12/kickstarting-into-puppet.html).
-While his example is written for Puppet, the principles are useful for other CMSes.
+While his example is written for Redhat (Fedora) and Puppet, the principles are useful for other OS/CMS combinations.
 
 ### Local package repositories
 
