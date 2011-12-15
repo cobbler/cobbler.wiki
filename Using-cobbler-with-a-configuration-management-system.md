@@ -58,7 +58,7 @@ Then (illustrating a Redhat/Puppet combination) set up the kickstart file to say
     %post
     /sbin/chkconfig --add puppet
     
-The detail may need to be more substantial, requiring some other associated local packages, files and configuration.  You may wish to manage this through Cobbler [snippets](Snippets).
+The detail may need to be more substantial, requiring some other associated local packages, files and configuration.  You may wish to manage this through [Kickstart snippets](Kickstart Snippets).
 
 David Lutterkort has a [walkthrough for kickstart] (http://watzmann.net/blog/2006/12/kickstarting-into-puppet.html).
 While his example is written for Redhat (Fedora) and Puppet, the principles are useful for other OS/CMS combinations.
