@@ -24,14 +24,9 @@ We need not consider decommissioning here.
 
 Installation clearly belongs (in our context) to Cobbler.  In a complementary manner, ongoing configuration clearly belongs to the CMS.  But what about initial configuration?
 
-Some sites consider their initial configuration as the final phase of installation: in our context, that would put it at the back end of Cobbler.
+Some sites consider their initial configuration as the final phase of installation: in our context, that would put it at the back end of Cobbler, and potentially add significant configuration-based complication to the installation-based Cobbler set-up. 
 
-But it is worth considering initial configuration as the first step of ongoing configuration: in our context that would put it as part of the CMS.
-
-In both cases we need to consider getting cobbler to install and automatically invoke the CMS software.
-
-David Lutterkort has a [walkthrough for kickstart] (http://watzmann.net/blog/2006/12/kickstarting-into-puppet.html).
-While his example is written for Redhat (Fedora) and Puppet, the principles are useful for other OS/CMS combinations.
+But it is worth considering initial configuration as the first step of ongoing configuration: in our context that would put it as part of the CMS, and keep the Cobbler set-up simple and uncluttered.
 
 ### Local package repositories
 
@@ -46,6 +41,25 @@ In particular consider having the packages for your chosen CMS in one of the lat
 ### Package management
 
 Some sites set up Cobbler always to deploy just a minimal subset of packages, then use the CMS to install many others in a large-scale fashion.  Other sites may set up Cobbler to deploy tailored sets of packages to different types of machines, then use the CMS to do relatively small-scale fine-tuning of that.
+
+## General scheme
+
+We need to consider getting Cobbler to install and automatically invoke the CMS software.
+
+Using the Redhat/Puppet combination, the general principle is to get the kickstart file to say something like:
+
+    %packages
+    puppet
+
+    %post
+    /sbin/chkconfig --add puppet
+    
+The detail may need to be more substantial, requiring some other associated local packages, files and configuration.  You may wish to manage this through Cobbler [snippets](Snippets).
+
+David Lutterkort has a [walkthrough for kickstart] (http://watzmann.net/blog/2006/12/kickstarting-into-puppet.html).
+While his example is written for Redhat (Fedora) and Puppet, the principles are useful for other OS/CMS combinations.
+
+
 
 ## Puppet support
 
