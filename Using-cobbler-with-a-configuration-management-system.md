@@ -3,29 +3,51 @@ Provisioning systems with cobbler is just one part of the battle of system manag
 
 But you will probably also want a way to manage machines when they are up, using a CMS such as puppet, cfengine, bcfg2, Chef, etc.  Cobbler can help you manage that framework and integrate it into your install environment.
 
+Note that there are two independent "variables" here: the possible client operating systems and the possibles CMSes.  We don't attempt to cover all details of all combinations; rather we illustrate the principles and give a small number of illustrative examples of particular OS/CMS combinations. Currently cobbler has better support for Puppet than for other CMSes so the current examples deal with Puppet.
+
 Cobbler doesn't force you to chose a particular CMS (or to use one at all), though it helps if you do some things to link cobbler's profiles with the "profiles" of the CMS. This, in general, makes management of both a lot easier.
 
-Currently cobbler has better support for puppet than for other CMSes. The examples below deal with Puppet, though we can extend Cobbler to work with other systems -- just let us know what you'd like to see.
+## Background considerations
 
-## Basic Bootstrapping
+### Machine lifecyle
 
-[David Lutterkort has a walkthrough for kickstart here](http://watzmann.net/blog/2006/12/kickstarting-into-puppet.html).
+A typical computer has a lifecycle something like:
 
-(I would add that cobbler can, if you want, also mirror the extras
-repository and configure the remote systems to use those
-repositories. This is a good thing if you are going to be using
-your CMS to install packages -- a local mirror
-for a lot of machines will ease your network bandwidth and make
-things faster. So, you might want to let cobbler handle the repo
-line in the linked example.)
+* installation
+* initial configuration
+* ongoing configuration and maintenance
+* decommissioning
 
-## Packages
+Typically installation happens once (but see below).  Likewise, the initial configuration happens once, usually shortly after installation.  By contrast ongoing configuration evolves over an extended period, perhaps of several years.
 
-You'll probably want to deploy a rather minimal package set if you
-are using a CMS and then use the CMS to describe what packages should be installed.
-This shifts set up from install time to constant (real time).
-However, you are welcome to install as much in kickstart as you
-like.
+Sometimes part of that ongoing configuration make involve re-installing an OS from scratch.  We can regard this as repeating the installation phase.
+
+We need not consider decommissioning here.
+
+Installation clearly belongs (in our context) to Cobbler.  In a complementary manner, ongoing configuration clearly belongs to the CMS.  But what about initial configuration?
+
+Some sites consider their initial configuration as the final phase of installation: in our context, that would put it at the back end of Cobbler.
+
+But it is worth giving consideration to regarding it as the first step of ongoing configuration: in our context that would put it as part of the CMS.
+
+In both cases we need to consider getting cobbler to install and automatically invoke the CMS software.
+
+David Lutterkort has a [walkthrough for kickstart] (http://watzmann.net/blog/2006/12/kickstarting-into-puppet.html).
+While his example is written for Puppet, the principles are useful for other CMSes.
+
+### Local package repositories
+
+Give consideration to:
+
+* local mirrors of OS repositories
+* local repository of local packages
+* local repository of pick-and-choose external packages
+
+In particular consider having the packages for your chosen CMS in one of the latter.
+
+### Package management
+
+Some sites set up Cobbler always to deploy just a minimal subset of packages, then use the CMS to install many others in a large-scale fashion.  Other sites may set up Cobbler to deploy tailored sets of packages to different types of machines, then use the CMS to do relatively small-scale fine-tuning of that.
 
 ## Puppet support
 
