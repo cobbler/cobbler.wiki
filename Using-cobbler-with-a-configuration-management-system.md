@@ -63,9 +63,9 @@ The detail may need to be more substantial, requiring some other associated loca
 David Lutterkort has a [walkthrough for kickstart] (http://watzmann.net/blog/2006/12/kickstarting-into-puppet.html).
 While his example is written for Redhat (Fedora) and Puppet, the principles are useful for other OS/CMS combinations.
 
-
-
 ## Puppet support
+
+This example is relatively advanced, involving Cobbler "mgmt-classes" to control different types of initial configuration. But if instead you opt to put most of the initial configuration into the Puppet CMS rather than here, then things could be simpler.
 
 ### Keeping Class Mappings In Cobbler
 
