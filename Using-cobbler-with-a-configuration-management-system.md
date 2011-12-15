@@ -46,7 +46,11 @@ Some sites set up Cobbler always to deploy just a minimal subset of packages, th
 
 We need to consider getting Cobbler to install and automatically invoke the CMS software.
 
-Using the Redhat/Puppet combination, the general principle is to get the kickstart file to say something like:
+Set up Cobbler to include a package repository that contains your chosen CMS:
+
+    cobbler repo add ...
+
+Then (illustrating a Redhat/Puppet combination) set up the kickstart file to say something like:
 
     %packages
     puppet
