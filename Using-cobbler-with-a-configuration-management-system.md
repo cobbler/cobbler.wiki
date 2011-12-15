@@ -1,11 +1,11 @@
-Provisioning systems with cobbler is just one part of the battle of system management. Cobbler has its own simple configuration management system for templating config files and such built into its core: see
+Provisioning systems with cobbler is just one part of the battle of system management. Cobbler has its own simple configuration management system (CMS) for templating config files and such built into its core: see
 [Built in Configuration Management](Built in configuration management).
 
-But you will probably also want a way to manage machines when they are up, using a configuration management system such as puppet, cfengine, bcfg2, Chef, etc.  Cobbler can help you manage that framework and integrate it into your install environment.
+But you will probably also want a way to manage machines when they are up, using a CMS such as puppet, cfengine, bcfg2, Chef, etc.  Cobbler can help you manage that framework and integrate it into your install environment.
 
-Cobbler doesn't force you to chose a particular one (or to use one at all), though it helps if you do some things to link cobbler's profiles with the "profiles" of the configuration management system. This, in general, makes management of both a lot easier.
+Cobbler doesn't force you to chose a particular CMS (or to use one at all), though it helps if you do some things to link cobbler's profiles with the "profiles" of the CMS. This, in general, makes management of both a lot easier.
 
-Currently cobbler has better support for puppet than for other configuration management systems. The examples below deal with Puppet, though we can extend Cobbler to work with other systems -- just let us know what you'd like to see.
+Currently cobbler has better support for puppet than for other CMSes. The examples below deal with Puppet, though we can extend Cobbler to work with other systems -- just let us know what you'd like to see.
 
 ## Basic Bootstrapping
 
@@ -14,7 +14,7 @@ Currently cobbler has better support for puppet than for other configuration man
 (I would add that cobbler can, if you want, also mirror the extras
 repository and configure the remote systems to use those
 repositories. This is a good thing if you are going to be using
-your config management tool to install packages -- a local mirror
+your CMS to install packages -- a local mirror
 for a lot of machines will ease your network bandwidth and make
 things faster. So, you might want to let cobbler handle the repo
 line in the linked example.)
@@ -22,8 +22,7 @@ line in the linked example.)
 ## Packages
 
 You'll probably want to deploy a rather minimal package set if you
-are using a config management system and then use the config
-management system to describe what packages should be installed.
+are using a CMS and then use the CMS to describe what packages should be installed.
 This shifts set up from install time to constant (real time).
 However, you are welcome to install as much in kickstart as you
 like.
@@ -139,7 +138,7 @@ Documentation to be added
 ## Conclusion
 
 Hopefully this should get you started in linking up your
-provisioning configuration with your config management
+provisioning configuration with your CMS
 implementation. The examples provided are for Puppet, but we can
 (in the future) presumably extend --mgmt-classes to work with other
 tools ... just let us know what you are interested in, or perhaps
