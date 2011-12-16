@@ -1,4 +1,4 @@
-# About Replication
+# Replication
 
     cobbler replicate --help
 
