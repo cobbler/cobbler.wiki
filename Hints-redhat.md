@@ -45,3 +45,4 @@ When you have finished, on the Cobbler server nullify the rescue:
 
     cobbler system edit --name=sick-machine --kopts=''
     cobbler system edit --name=sick-machine --netboot-enabled=false
+    cobbler sync
