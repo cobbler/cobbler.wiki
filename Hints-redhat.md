@@ -19,7 +19,7 @@ The example below illustrates RHEL 5.6.  The detail may vary for other Redhat-li
 
 ### Procedure
 
-As stated above: _verify this from periodically, outside emergency times, in a non-production environment._
+As stated above: _verify this periodically, outside emergency times, in a non-production environment._
 
 On the Cobbler server:
 
@@ -37,7 +37,7 @@ At the client "sick-machine", start a normal deployment-style network boot.  Dur
 * Usual back-to-black: `running anaconda` and a couple of related lines.
 * Blue screen with header bar `Rescue` and options "Continue", "Read-Only", "Skip".
 
-In particular, if the second `Sending request for IP...` screen fails to say `rescue mode`, it is strongly recommended that you immediately abort the process to avoid the risk of overwriting the machine.
+In particular, if the second `Sending request for IP...` screen fails to say `Rescue Mode`, it is strongly recommended that you immediately abort the process to avoid the risk of overwriting the machine.
 
 At this point you select whichever option is appropriate for your rescue and follow the Redhat rescue procedures.  (The detail is independent of, and beyond the scope of, this Cobbler procedure.)
 
