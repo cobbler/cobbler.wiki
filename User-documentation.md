@@ -64,6 +64,10 @@ DHCP and DNS are low level network services closely related to (and needed for) 
   * [DNS Management](DNS Management) -- cobbler can use BIND for DNS management
   * [Advanced Networking](Advanced Networking) -- Using Cobbler to deploy advanced networking configurations (bonding and VLANs are covered here)
 
+### Usage with Redhat-based systems
+
+* [Hints and tips for Redhat](Hints-redhat) :  rescue-mode etc.
+
 ### Usage with Red Hat Enterprise Linux
 
 Cobbler supports many varieties of Linux, but here are some special tips for making RHEL management easier.
