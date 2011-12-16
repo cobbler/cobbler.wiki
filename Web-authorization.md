@@ -27,7 +27,7 @@ Example:
 This uses the simple file `/etc/cobbler/users.conf` to provide a list of what users can access the server.  The format is described below in a separate section.  There are no
 semantics given to groups and any listed user can access cobbler to make any changes requested.  Users not in this file do not have access.  An example use of this setting
 would be if you wanted to [authenticate admins against Kerberos](Kerberos) but kerberos contained other passwords and you wanted to allow only users
-present in your whitelist from being able to make changes.
+present in your whitelist to be able to make changes.
 
 ### Ownership
 
