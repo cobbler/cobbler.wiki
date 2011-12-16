@@ -1,11 +1,11 @@
-# Introduction
+# Power PC support
 
 Cobbler includes support for provisioning Linux on PowerPC systems.
 This document will address how cobbler PowerPC support differs from
 cobbler support for more common architectures, including i386 and
 x86\_64.
 
-# Setup
+## Setup
 
 Support for network booting PowerPC systems is much like support
 for network booting x86 systems using PXE. However, since PXE is
@@ -54,7 +54,7 @@ Your system is now configured to boot off of the device with alias
 device fail, your system will fallback to the next device listed in
 the **boot-device** Open Firmware settings.
 
-# System-based configuration
+## System-based configuration
 
 To begin, you need to first configure a Cobbler server. Cobbler can
 be run on any Linux system accessible by the your PowerPC system,
@@ -94,7 +94,7 @@ following commands demonstrate adding additional MAC addresses:
 Note: Providing a MAC address is required for proper network boot
 support using yaboot.
 
-# Profile-based configuration
+## Profile-based configuration
 
 Profile-based network installations using yaboot are not available
 at this time. OpenFirmware is only able to load a bootloader into
@@ -104,9 +104,9 @@ Additionally, yaboot requires specific device locations in order to
 properly boot. At this time there is no *local* boot target as
 there are in PXE configuration files.
 
-# Troubleshooting
+## Troubleshooting
 
-## OpenFirmware Ping test
+### OpenFirmware Ping test
 
 If available, some PowerPC systems offer a management interface
 available from the boot menu or accessible from OpenFirmware
@@ -176,7 +176,7 @@ To perform the ping test:
 The results of this test will confirm whether your network settings
 are functioning properly.
 
-## Confirm Cobbler Settings
+### Confirm Cobbler Settings
 
 Is your system configured to netboot? Confirm this by using the
 following command:
@@ -184,7 +184,7 @@ following command:
     # cobbler system report --name ibm-505-lp1 | grep netboot 
     netboot enabled?      : True
 
-## Confirm Cobbler Configuration Files
+### Confirm Cobbler Configuration Files
 
 Cobbler stores network boot information for each MAC address
 associated with a system. When a PowerPC system is configured for
@@ -208,7 +208,7 @@ each MAC address. A sample configuration is noted below:
     /var/lib/tftpboot/etc/01-00-0d-60-b9-6b-c8
     /var/lib/tftpboot/ppc/01-00-0d-60-b9-6b-c8
 
-## Confirm Permissions
+### Confirm Permissions
 
 Be sure that SELinux file context's and file permissions are
 correct. SELinux file context information can be reset according to
@@ -221,7 +221,7 @@ log file `/var/log/messages` and the SELinux audit log
 `/var/log/audit/audit.log` while attempting to netboot your
 system.
 
-## Latest yaboot?
+### Latest yaboot?
 
 Network boot support requires a fairly recent yaboot. The yaboot
 included in cobbler-1.4.x may not support booting recent Fedora
@@ -230,8 +230,8 @@ latest yaboot binary. The latest yaboot binary is available from
 Fedora rawhide at
 [http://download.fedoraproject.org/pub/fedora/linux/development/ppc/os/ppc/chrp/yaboot](http://download.fedoraproject.org/pub/fedora/linux/development/ppc/os/ppc/chrp/yaboot).
 
-# References
+## References
 
-\* Additional OpenFirmware information available at
+* Additional OpenFirmware information available at
 [http://oss.gonicus.de/openpower/index.php/OpenFirmware](http://oss.gonicus.de/openpower/index.php/OpenFirmware)
 
