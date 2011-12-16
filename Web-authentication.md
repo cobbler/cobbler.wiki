@@ -35,16 +35,14 @@ You can also choose to delete the "cobbler" user from the file.
     [authentication]
     module = authn_passthru
 
-This option lets Apache do the authentication and Cobbler will defer to what it decides.  This is how Cobbler implements Kerberos support.  See CobblerWithKerberos for details.
-This could be modified to do things other than Kerberos if so desired.
+This option lets Apache do the authentication and Cobbler will defer to what it decides.  This is how Cobbler implements [Kerberos](Kerberos) support. This could be modified to use other mechanisms if so desired.
 
 ### LDAP
 
     [authentication]
     module = authn_ldap
 
-This option authenticates against LDAP using parameters from /etc/cobbler/settings.  See CobblerWithLdap for more       information.  This is a direct connection to LDAP without
-relying on Apache.
+This option authenticates against [LDAP](LDAP) using parameters from /etc/cobbler/settings. This is a direct connection to LDAP without relying on Apache.
 
 ### Spacewalk
 
@@ -66,5 +64,5 @@ This is for development/debug only and should never be used in production system
 
 ### User Supplied
 
-See CobblerModule and copy the signature of any existing cobbler authentication module to write your own that conforms to your organization's specific security requirements.
+Copy the signature of any existing cobbler authentication [module](Modules) to write your own that conforms to your organization's specific security requirements.
 Then just reference that module name in `/etc/cobbler/modules.conf`, restart cobblerd, and you're good to go.
