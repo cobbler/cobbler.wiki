@@ -32,7 +32,7 @@ As always, don't forget that "cobbler sync".
 At the client "sick-machine", start a normal deployment-style network boot.  During this you should eventually see:
 
 * Usual blue screen: `Loading SCSI driver`.  There may be a couple of similar screens.
-* Usual blue screen: `Sending request for IP information for eth0...`.
+* Usual blue screen: `Sending request for IP information for eth0...`.  (The exact value of that "eth0" is dependent on your machine.)
 * Usual blue screen: repeat of above, but this time the header bar at the top should have `Rescue Mode` appended.
 * Usual back-to-black: `running anaconda` and a couple of related lines.
 * Blue screen with header bar `Rescue` and options "Continue", "Read-Only", "Skip".
