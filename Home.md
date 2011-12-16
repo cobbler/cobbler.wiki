@@ -1,6 +1,8 @@
 Welcome to the Cobbler wiki!  
 
-[[Introduction]] -- about Cobbler, a list of some major Cobbler users, and more
+[[Introduction|http://cobbler.github.com]] -- about Cobbler, a list of some major Cobbler users, and more
+
+[[Who Uses Cobbler]] -- a list of some Cobbler users
 
 [[User Documentation]] -- learn how to do everything
 
