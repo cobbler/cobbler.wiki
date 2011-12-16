@@ -4,22 +4,16 @@ Authorization happens after users have been [authenticated](Web Authentication) 
 
 Note that this applies to the [Cobbler Web Interface](Cobbler web interface) and [XMLRPC](XmlRpc) only -- the local cobbler instance can be modified with the command line tool "cobbler" as the root user, regardless of authorization policy.
 
-Authorization choices are set in `/etc/cobbler/modules.conf`, whose options are as follows:
+Authorization choices are set in the `[authorization]` section of `/etc/cobbler/modules.conf`, whose options are as follows:
 
 ### Allow All ###
-
-Example:
 
     [authorization]
     module = authz_allowall
 
-This module permits any user who has passed through authorization successfully to do anything they need to do, regardless of username.  This is a valid choice if you have
-a limited amount of trusted admins and are authenticating against a source that only has those accounts.  For instance, if you are using the digest authentication module this
-may be a good choice.  If you are authenticating against an entire company's LDAP server or Kerberos server, however, this is NOT a good choice.
+This module permits any user who has passed through authorization successfully to do anything they need to do, regardless of username.  This is a valid choice if you are authenticating against a source that only contains trusted accounts, such as the digest authentication module.  But if you are authenticating against an entire company's LDAP server or Kerberos server, however, this would be a poor choice.
 
 ### Config File
-
-Example:
 
     [authorization]
     module = authz_configfile
@@ -31,8 +25,6 @@ present in your whitelist to be able to make changes.
 
 ### Ownership
 
-Example:
-
     [authorization]
     module = authz_ownership
 
@@ -41,7 +33,7 @@ This is similar to authz_configfile but now enforces group dynamics.  Each file 
 The module keeps users from modifying distributions, profiles, or system records that they do not have access to.  This is a good choice if you are using cobbler in a large
 company, have multiple levels of administrators, or want to grant access to users to control specific systems.
 
-If a user is an a group named "admin" or "admins" they will be able to edit any object regardless of the ownership information stored on that object in Cobbler.
+If a user is in a group named "admin" or "admins" they will be able to edit any object regardless of the ownership information stored on that object in Cobbler.
 
 Here's an example of storing ownership details in Cobbler:
 
