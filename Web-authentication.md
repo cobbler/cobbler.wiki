@@ -1,6 +1,6 @@
 ### Authentication
 
-Authentication controls who has access to your cobbler server. Controlling the details of what they can subsequently do is covered by a second step, [Web Authorization](Web Authroization).
+Authentication controls who has access to your cobbler server. Controlling the details of what they can subsequently do is covered by a second step, [Web Authorization](Web Authorization).
 
 Authentication is governed by a setting in `/etc/cobbler/modules.conf`, whose options are as follows:
 
