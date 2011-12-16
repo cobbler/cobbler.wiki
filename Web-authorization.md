@@ -15,7 +15,7 @@ Example:
 
 This module permits any user who has passed through authorization successfully to do anything they need to do, regardless of username.  This is a valid choice if you have
 a limited amount of trusted admins and are authenticating against a source that only has those accounts.  For instance, if you are using the digest authentication module this
-may be a good choice.  If you are authenticating against an entire companies's LDAP server or Kerberos server, however, this is NOT a good choice.
+may be a good choice.  If you are authenticating against an entire company's LDAP server or Kerberos server, however, this is NOT a good choice.
 
 ### Config File
 
@@ -26,8 +26,8 @@ Example:
 
 This uses the simple file `/etc/cobbler/users.conf` to provide a list of what users can access the server.  The format is described below in a separate section.  There are no
 semantics given to groups and any listed user can access cobbler to make any changes requested.  Users not in this file do not have access.  An example use of this setting
-would be if you wanted to authenticate admins against Kerberos (see CobblerWithKerberos) but kerberos contained other passwords and you wanted to completely deprive users
-in your whitelist from being able to make changes
+would be if you wanted to [authenticate admins against Kerberos](Kerberos) but kerberos contained other passwords and you wanted to completely deprive users
+in your whitelist from being able to make changes.
 
 ### Ownership
 
