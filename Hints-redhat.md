@@ -12,10 +12,10 @@ The example below illustrates RHEL 5.6.  The detail may vary for other Redhat-li
 
 ### Assumptions
 
-* Your target machine's Cobbler network deployment is supported by exactly one DHCP server.
+* Your target machine's Cobbler network deployment is supported by exactly one active DHCP server.
 * Your deployed machines are already present in Cobbler for their earlier deployment purposes.
-* The machine's `kopts` setting field is usually null.
-* The machine's `netboot-enabled` setting is false outside deployment time.
+* A deployed machine's `kopts` setting field is usually null.
+* A deployed machine's `netboot-enabled` setting is false outside deployment time.
 
 ### Procedure
 
