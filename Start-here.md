@@ -533,35 +533,17 @@ The following commands are usable regardless of how you are using cobbler.
 "report" gives detailed configuration info. "list" just lists the names of items in the configuration.
 Run these commands to check how you have cobbler configured.
 
-    cobbler list
+    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} list
 
-    cobbler distro|profile|system|repo|image|mgmtclass|package|file list
-
-    cobbler report
-
-    cobbler distro|profile|system|repo|image|mgmtclass|package|file report --name=[object-name]
+    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} report --name=[object-name]
 
 Alternatively, you could look at the configuration files in /var/lib/cobbler to see the same information.  
 
 ## Deleting Configuration Entries
 
-If you want to remove a specific object, use the remove command with the name that was used to add it.
+To remove a specific object, use the remove command with the object-name that was used to add it.
 
-   cobbler distro remove --name=string
-
-   cobbler profile remove --name=string
-
-   cobbler system remove --name=string
-
-   cobbler repo remove --name=string
-
-   cobbler image remove --name=string
-
-   cobbler mgmtclass remove --name=string
-
-   cobbler package remove --name=string
-
-   cobbler file remove --name=string
+    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} remove --name=[object-name]
 
 ## Editing 
 
@@ -569,19 +551,19 @@ If you want to change a particular setting without doing an "add" again, use the
 the same name you gave when you added the item.  Anything supplied in the parameter list will overwrite
 the settings in the existing object, preserving settings not mentioned.
 
-    cobbler distro|profile|system|repo|image|mgmtclass|package|file edit --name=string [parameterlist]
+    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} edit --name=string [parameterlist]
 
 ## Copying
 
 Objects can also be copied:
 
-    cobbler distro|profile|system|repo|image|mgmtclass|package|file copy --name=oldname --newname=newname
+    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} copy --name=oldname --newname=newname
 
 ## Renaming
 
 Objects can also be renamed, as long as other objects don't reference them.
 
-    cobbler distro|profile|system|repo|image|mgmtclass|package|file rename --name=oldname --newname=newname
+    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} rename --name=oldname --newname=newname
 
 ## Replicating
 
@@ -591,7 +573,7 @@ synced.
 
 This feature is intended for load-balancing, disaster-recovery, backup, or multiple geography support.
 
-   cobbler replicate --master=cobbler.example.org [--distros=pattern] [--profiles=pattern] [--systems=pattern] [--repos-pattern] [--images=pattern] [--prune] [--omit-data]
+    cobbler replicate --master=cobbler.example.org [--distros=pattern] [--profiles=pattern] [--systems=pattern] [--repos-pattern] [--images=pattern] [--prune] [--omit-data]
 
 Cobbler can replicate data from a central server.  
 
