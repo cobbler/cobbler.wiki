@@ -652,11 +652,11 @@ If using cobbler to manage a DHCP and/or DNS server (see the advanced section of
 
 The sync process can also be kicked off from the web interface.
 
-## Extended Example Section
+## Extended Examples
 
 This should make all of the above make more sense, by showing real world examples:
 
-## Import Examples
+### Import Examples
 
 Import is a very useful command that makes starting out with cobbler very quick and easy.
 
@@ -692,7 +692,7 @@ Import knows how to autodetect the architecture of what is being imported, thoug
     cobbler sync
 
 
-## Non-Import Tutorial Workflow
+### Non-Import Tutorial Workflow
 
 The following example uses a local kernel and initrd file (already downloaded), and 
 shows how profiles would be created using two different kickstarts -- one for a web server
@@ -714,7 +714,7 @@ configuration and one for a database server.  Then, a machine is assigned to eac
 
     cobbler report
 
-## Repository Mirroring Workflow
+### Repository Mirroring Workflow
 
 The following example shows how to set up a repo mirror for two repositories, and create a profile
 that will auto install those repository configurations on provisioned systems using that profile.
@@ -731,7 +731,7 @@ that will auto install those repository configurations on provisioned systems us
 
     cobbler profile add --name=p1 --distro=existing_distro_name --kickstart=/etc/cobbler/kickstart_fc6.ks --repos="fc6i386updates fc6i386extras
 
-## Virtualization Examples
+### Virtualization Examples
 
 For Virt, be sure the distro uses the correct kernel (if paravirt) and follow similar steps as above, adding additional parameters as desired:
 
