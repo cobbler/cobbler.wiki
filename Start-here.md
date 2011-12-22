@@ -93,14 +93,16 @@ This first step is to add a distribution record, a "distro", to the cobbler conf
 
 To import a distro from a DVD, mount the DVD to some mountpoint, say `/mnt`; your server's OS may do this automatically for you.  To import from an iso file image, do a loopback mount from the file onto a mountpoint, such as `mount -o loop /path/to/image.iso /mnt`. Then choose a name for the distro and ask cobbler to import it:
 
-    cobbler import --path=/mnt --name=string \
+    cobbler import --name=string --path=/mnt \
       [--arch={x86|x86_64|ia64}] [--available-as=server:resource]
 
-`path`: The mounted DVD, mirror, ISO, etc. for the OS being installed.
+`--name`: A string naming the distribution; this should be something like "rhel4".
 
-`arch`:  See description of "distro". Although import knows how to autodetect the architecture of what is being imported, explicitly specifying the architecture is recommended.
+`--path`: The mounted DVD, mirror, ISO, etc. for the OS that is to be installed.
 
-`available-as`: ???
+`--arch`:  See description under "cobbler distro". Although import knows how to autodetect the architecture of what is being imported, explicitly specifying the architecture is recommended.
+
+`--available-as`: ???
 
 ### cobbler distro
 
@@ -110,14 +112,13 @@ To be explicit about a distro use the command:
       [--kopts=string] [--kopts-post=string] [--ksmeta=string] \
       [--arch={x86|x86_64|ia64|...}] [--breed={redhat|debian|suse}] [--template-files=string]
 
-`name`: A string identifying the distribution, this should be something like "rhel4".
+`--name`: A string naming the distribution, this should be something like "rhel4".
     
-`kernel`: An absolute filesystem path to a kernel image.
+`--kernel`: An absolute filesystem path to a kernel image.
     
-`initrd`: An absolute filesystem path to a initrd image.
+`--initrd`: An absolute filesystem path to a initrd image.
    
-`kopts`: Sets kernel command-line arguments that the distro, and profiles/systems dependent
-on it, will use during installation.  To remove a kernel argument that may be added by a higher cobbler object
+`--kopts`: Sets kernel command-line arguments that the distro, and profiles/systems dependent on it, will use on the client during its installation.  To remove a kernel argument that may be added by a higher cobbler object
 (or in the global settings), you can prefix it with a "!".
 
     Example: --kopts="foo=bar baz=3 asdf !gulp"
@@ -125,34 +126,32 @@ on it, will use during installation.  To remove a kernel argument that may be ad
 This example passes the arguments "foo=bar baz=3 asdf" but will make sure "gulp" is not passed even
 if it was inherited from a level higher up in the cobbler configuration.
 
-`kopts-post`: Like --kopts, but governs kernel options on the OS that is ultimately installed.  The syntax is exactly the same.  This requires some special snippets to be found in your [Kickstart
+`--kopts-post`: Like --kopts, but governs kernel options on the OS that is ultimately installed.  The syntax is exactly the same.  This requires some special snippets to be found in your [Kickstart
 template](kickstart templating) in order for this to work.
 
     Example: --kopts-post="noapic"
 
-`arch`: Sets the architecture for the PXE bootloader. It also controls how koan's --replace-self
-option operates. The default setting, 'standard', will use pxelinux.  'x86' and 'x86_64' effectively do the same thing as standard. 'ia64' will use elilo; 'ppc' and 'ppc64' will use yaboot.  's390x' is not PXEable, but koan supports it for reinstalls.
-
-`ksmeta`: This is an advanced feature that sets kickstart variables to substitute, thus enabling kickstart files to be treated as templates.  Templates are powered using Cheetah and are described further along in this manpage as well as on the Cobbler Wiki.
+`--ksmeta`: This is an advanced feature that sets kickstart variables to substitute, thus enabling kickstart files to be treated as templates.  See also [Kickstart template](kickstart templating)
 
     Example: --ksmeta="foo=bar baz=3 asdf"
 
-See the section on "Kickstart Templating" for further information.
+`--arch`: Sets the architecture for the PXE bootloader. It also controls how koan's --replace-self
+option operates. The default setting, 'standard', will use pxelinux.  'x86' and 'x86_64' effectively do the same thing as standard. 'ia64' will use elilo; 'ppc' and 'ppc64' will use yaboot.  's390x' is not PXEable, but koan supports it for reinstalls.
 
-`breed`: Controls how various physical and virtual parameters, including kernel arguments for automatic installation, are to be treated.  Defaults to "redhat", which is a suitable value for Fedora and CentOS as well.  It means anything redhat based.
+`--breed`: Controls how various physical and virtual parameters, including kernel arguments for automatic installation, are to be treated.  Defaults to "redhat", which is a suitable value for Redhat-based OSes such as CentOS and Scientific Linux.
 
 There is limited experimental support for specifying "debian", "ubuntu", or "suse", which treats the kickstart file as a different format and changes the kernel
 arguments appropriately.   Support for other types of distributions is possible in the future.  See the Wiki for the latest information about support for these distributions.
 
 The file used for the answer file, regardless of the breed setting, is the value used for --kickstart when creating the profile.  In other words, if another distro calls their answer file something other than a "kickstart", the kickstart parameter still governs where that answer file is. 
 
-`os-version`: Generally this field can be ignored.   It is intended to alter some hardware setup for virtualized instances when provisioning guests with koan.  The valid options for --os-version vary depending on what is specified for --breed.  If you specify an invalid option, the error message will contain a list of valid os versions that can be used.  If you do not know the os version or it does not appear in the list, omitting this argument or using "other" should be perfectly fine.  Largely this is needed to support older distributions in virtualized settings, such as "rhel2.1", one of the OS choices if the breed is set to "redhat".  If you do not encounter any problems with virtualized instances, this option can be safely ignored.
+`--os-version`: Generally this field can be ignored.   It is intended to alter some hardware setup for virtualized instances when provisioning guests with koan.  The valid options for --os-version vary depending on what is specified for --breed.  If you specify an invalid option, the error message will contain a list of valid os versions that can be used.  If you do not know the os version or it does not appear in the list, omitting this argument or using "other" should be perfectly fine.  Largely this is needed to support older distributions in virtualized settings, such as "rhel2.1", one of the OS choices if the breed is set to "redhat".  If you do not encounter any problems with virtualized instances, this option can be safely ignored.
 
-`owners`: Users with small sites and a limited number of admins can probably ignore this option.  All cobbler objects (distros, profiles, systems, and repos) can take a --owners parameter to specify what cobbler users can edit particular objects.  This only applies to the Cobbler WebUI and XMLRPC interface, not the "cobbler" command line tool run from the shell.  Furthermore, this is only respected by the "authz_ownership" module which must be enabled in /etc/cobbler/modules.conf.  The value for --owners is a space seperated list of users and groups as specified in /etc/cobbler/users.conf.  For more information see the users.conf file as well as the Cobbler Wiki.  In the default Cobbler configuration, this value is completely ignored, as is users.conf. 
+`--owners`: Users with small sites and a limited number of admins can probably ignore this option.  All cobbler objects (distros, profiles, systems, and repos) can take a --owners parameter to specify what cobbler users can edit particular objects.  This only applies to the Cobbler WebUI and XMLRPC interface, not the "cobbler" command line tool run from the shell.  Furthermore, this is only respected by the "authz_ownership" module which must be enabled in `/etc/cobbler/modules.conf`.  The value for `--owners` is a space seperated list of users and groups as specified in `/etc/cobbler/users.conf`.  For more information see the users.conf file as well as the Cobbler Wiki.  In the default Cobbler configuration, this value is completely ignored, as is users.conf. 
 
-`template-files`: This feature allows cobbler to be used as a configuration management system.  The argument is a space delimited string of key=value pairs. Each key is the path to a template file, each value is the path to install the file on the system.  This is described in further detail on the Cobbler Wiki and is implemented using special code in the post install.  Koan also can retrieve these files from a cobbler server on demand, effectively allowing cobbler to function as a lightweight templated configuration management system.
+`--template-files`: This feature allows cobbler to be used as a configuration management system.  The argument is a space delimited string of key=value pairs. Each key is the path to a template file, each value is the path to install the file on the system.  This is described in further detail on the Cobbler Wiki and is implemented using special code in the post install.  Koan also can retrieve these files from a cobbler server on demand, effectively allowing cobbler to function as a lightweight templated configuration management system.
 
-`redhat-management-key`: If you're using Red Hat Network, Red Hat Satellite Server, or Spacewalk, you can store your authentication keys here and Cobbler can add the neccessary authentication code to your kickstart where the snippet named "redhat_register" is included.  Read more about setup in /etc/cobbler/settings.
+`--redhat-management-key`: If you're using Red Hat Network, Red Hat Satellite Server, or Spacewalk, you can store your authentication keys here and Cobbler can add the necessary authentication code to your kickstart where the snippet named "redhat_register" is included.  Read more about setup in `/etc/cobbler/settings`.
 
 ## Adding Profiles
 
