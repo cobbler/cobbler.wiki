@@ -12,6 +12,7 @@ Start here to learn about what Cobbler can do and how to set it up.
   * [Cobbler Web Interface](Cobbler Web Interface) -- using the Cobbler Web interface, and how to set it up
   * [How We Model Things](How We Model Things) -- the different "object" types in cobbler and how we represent your content and systems for easy manipulation
   * [Distribution Support](Distribution Support) -- levels of support for different platforms
+  * [Advanced Topics](Advanced Topics) -- an overview of various advanced features that may be covered elsewhere in the Wiki in greater depth.  A vestige of the old manpage docs.
 
 ### Manpage documentation
 
