@@ -108,7 +108,7 @@ To be explicit about a distro use the command:
 
     cobbler distro add --name=string --kernel=path --initrd=path \
       [--kopts=string] [--kopts-post=string] [--ksmeta=string] \
-      [--arch=x86|x86_64|ia64] [--breed=redhat|debian|suse] [--template-files=string]
+      [--arch={x86|x86_64|ia64|...}] [--breed={redhat|debian|suse}] [--template-files=string]
 
 `name`: A string identifying the distribution, this should be something like "rhel4".
     
@@ -116,7 +116,7 @@ To be explicit about a distro use the command:
     
 `initrd`: An absolute filesystem path to a initrd image.
    
-`kopts`: Sets kernel command-line arguments that the distro, and profiles/systems dependant
+`kopts`: Sets kernel command-line arguments that the distro, and profiles/systems dependent
 on it, will use during installation.  To remove a kernel argument that may be added by a higher cobbler object
 (or in the global settings), you can prefix it with a "!".
 
@@ -130,9 +130,8 @@ template](kickstart templating) in order for this to work.
 
     Example: --kopts-post="noapic"
 
-`arch`: Sets the architecture for the PXE bootloader and also controls how koan's --replace-self
-option will operate. The default setting ('standard') will use pxelinux.   Set to 'ia64' to use elilo.
-'ppc' and 'ppc64' use yaboot.  's390x' is not PXEable, but koan supports it for reinstalls. 'x86' and 'x86_64' effectively do the same thing as standard.
+`arch`: Sets the architecture for the PXE bootloader. It also controls how koan's --replace-self
+option operates. The default setting, 'standard', will use pxelinux.  'x86' and 'x86_64' effectively do the same thing as standard. 'ia64' will use elilo; 'ppc' and 'ppc64' will use yaboot.  's390x' is not PXEable, but koan supports it for reinstalls.
 
 `ksmeta`: This is an advanced feature that sets kickstart variables to substitute, thus enabling kickstart files to be treated as templates.  Templates are powered using Cheetah and are described further along in this manpage as well as on the Cobbler Wiki.
 
