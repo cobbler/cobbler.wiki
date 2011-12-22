@@ -1,32 +1,30 @@
-This document has been created from the original cobbler manpage and is in the process of being split into a few subtopics.  If you do not find the info you want here, check out the pages index of the Wiki, or the rest of the "User Documentation" page.
+_This document has been created from the original cobbler manpage and is in the process of being split into a few subtopics.  If you do not find the info you want here, check out the pages index of the Wiki, or the rest of the [User Documentation](User Documentation) page._
 
-### SYNOPSIS
+Cobbler manages provisioning of operating systems (OSes) from a central server onto multiple client machines.  Although originally developed for Redhat-based Linux OSes, both as client and server, it is being expanded to support other client OSes.
 
-All command-line commands basically look like this:
+A significant advantage of cobbler is that it glues together many disjoint technologies and concepts and abstracts the user from the need to understand them.   It allows the systems administrator to concentrate more on what needs to be done, and less on how it is done.
+
+Cobbler uses a tiered concept of Distributions, Profiles, Systems, and (optionally) Images and Repositories:
+
+* Distributions contain information about what kernel and initrd are used, plus metadata (required kernel parameters, etc).
+
+* Profiles associate a Distribution with a kickstart file and optionally customize the metadata further.
+
+* Systems associate a MAC, IP, and other networking details with a profile and optionally customize the metadata further.
+
+* Repositories contain yum mirror information.  Using cobbler to mirror repositories is an optional feature, though provisioning and package management share a lot in common.
+
+* Images are a catch-all concept for things that do not play nicely in the "distribution" category.  Most users will not need these records initially and these are described later in the document.
+
+### Command-line and web interface
+
+The `cobbler` command is run on the cobbler server and looks like:
 
     cobbler command [subcommand] [--arg1=value1] [--arg2=value2]
 
-### Basic Knowledge
+The cobbler command line tool is required for initial configuration in configuring cobbler, in particular "cobbler check" and "cobbler import", and the repo mirroring features.
 
-Cobbler manages provisioning using a tiered concept of Distributions, Profiles, Systems, and (optionally) Images and Repositories.
-
-Distributions contain information about what kernel and initrd are used, plus metadata (required kernel parameters, etc).
-
-Profiles associate a Distribution with a kickstart file and optionally customize the metadata further.
-
-Systems associate a MAC, IP, and other networking details with a profile and optionally customize the metadata further.
-
-Repositories contain yum mirror information.  Using cobbler to mirror repositories is an optional feature, though provisioning and package management share a lot in common.
-
-Images are a catch-all concept for things that do not play nicely in the "distribution" category.  Most users will not need these records initially and these are described later in the document.
-
-The main advantage of cobbler is that it glues together many disjoint technologies and concepts and abstracts the user from the need to understand them.   It allows the systems administrator to concentrate on what he needs to do, and not how it is done. 
-
-This manpage will focus on the cobbler command line tool for use in configuring cobbler.  There is also mention
-of the Cobbler WebUI which is usable for day-to-day operation of Cobbler once installed/configured.  Docs on
-the API and XMLRPC components are available online at http://fedorahosted.org/cobbler.
-
-Most users will be interested in the Web UI and should set it up, though the command line is needed for initial configuration -- in particular "cobbler check" and "cobbler import", as well as the repo mirroring features.  All of these are described later in the documentation.
+There is also a [Cobbler web interface](Cobbler web interface) which can be used for subsequent day-to-day operation of Cobbler.  Docs on the API and XMLRPC components are available online at http://fedorahosted.org/cobbler.
 
 ### Do you know kickstart?
 
@@ -34,7 +32,7 @@ For help in building kickstarts, try using the "system-config-kickstart" tool, o
 
 ### Start with Config Files and "cobbler check"
 
-After installing, run "cobbler check" to verify that cobbler's ecosystem is configured correctly.   Cobbler check will direct you on how to modify it's config files using a text editor.
+After installing, run "cobbler check" to verify that cobbler's ecosystem is configured correctly.   Cobbler check will direct you on how to modify its config files using a text editor.
 
 Any problems detected should be corrected, with the potential exception of DHCP related warnings where you will need to use your judgement as to whether they apply to your environment.  Run "cobbler sync" after making any changes to the configuration files to ensure those changes are applied to the environment.
 
