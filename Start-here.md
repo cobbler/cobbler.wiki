@@ -26,10 +26,6 @@ The cobbler command line tool is required for initial configuration in configuri
 
 There is also a [Cobbler web interface](Cobbler web interface) which can be used for subsequent day-to-day operation of Cobbler.  Docs on the API and XMLRPC components are available online at http://fedorahosted.org/cobbler.
 
-### Do you know kickstart?
-
-For help in building kickstarts, try using the "system-config-kickstart" tool, or install a new system and look at the /root/anaconda-ks.cfg file left over from the installer.  General kickstart questions can also be asked at kickstart-list@redhat.com.  Cobbler ships some kickstart templates in /etc/cobbler that may also prove helpful.  Cobbler does not aim to support all your questions about kickstarts.  Debian/Ubuntu actually use preseeds, and SuSE useds AutoYaST XML files.  Cobbler supports all of these equally and just views them as templates, but currently the kickstart support is more evolved, as some command line features (like network configuration) rely on kickstart templating.
-
 ### Start with Config Files and "cobbler check"
 
 After installing, run "cobbler check" to verify that cobbler's ecosystem is configured correctly.   Cobbler check will direct you on how to modify its config files using a text editor.
@@ -204,6 +200,10 @@ Example:  If profile A has a --virt-file-size of 5 and B does not specify a size
 server-override
 
 This parameter should be useful only in select circumstances.  If machines are on a subnet that cannot access the cobbler server using the name/IP as configured in the cobbler settings file, use this parameter to override that server name.   See also --dhcp-tag for configuring the next server and DHCP informmation of the system if you are also using Cobbler to help manage your DHCP configuration.
+
+### Do you know kickstart?
+
+For help in building kickstarts, try using the "system-config-kickstart" tool, or install a new system and look at the /root/anaconda-ks.cfg file left over from the installer.  General kickstart questions can also be asked at kickstart-list@redhat.com.  Cobbler ships some kickstart templates in /etc/cobbler that may also prove helpful.  Cobbler does not aim to support all your questions about kickstarts.  Debian/Ubuntu actually use preseeds, and SuSE useds AutoYaST XML files.  Cobbler supports all of these equally and just views them as templates, but currently the kickstart support is more evolved, as some command line features (like network configuration) rely on kickstart templating.
 
 ### Adding Systems
 
