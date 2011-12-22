@@ -16,7 +16,7 @@ Cobbler uses a tiered concept of Distributions, Profiles, Systems, and (optional
 
 * Images are a catch-all concept for things that do not play nicely in the "distribution" category.  Most users will not need these records initially and these are described later in the document.
 
-### Command-line and web interface
+## Command-line and web interface
 
 The `cobbler` command is run on the cobbler server and looks like:
 
@@ -26,7 +26,7 @@ The cobbler command line tool is required for initial configuration in configuri
 
 There is also a [Cobbler web interface](Cobbler web interface) which can be used for subsequent day-to-day operation of Cobbler.  Docs on the API and XMLRPC components are available online at http://fedorahosted.org/cobbler.
 
-### Start with Config Files and "cobbler check"
+## Start with Config Files and "cobbler check"
 
 After installing, run "cobbler check" to verify that cobbler's ecosystem is configured correctly.   Cobbler check will direct you on how to modify its config files using a text editor.
 
@@ -37,7 +37,7 @@ It is especially important that the server name field be accurate in /etc/cobble
 For PXE, if DHCP is to be run from the cobbler server, the dhcp configuration file should be changed as suggested by "cobbler check".  If DHCP is not run locally, the "next-server" field on the DHCP server should at minimum point to the cobbler server's IP and the filename should be set to "pxelinux.0".  Alternatively, cobbler can also generate your dhcp configuration file if you want to run dhcp locally -- this is covered in a later section.  If you don't already have a DHCP setup managed by some other tool, allowing cobbler to manage your DHCP environment will prove to be useful as it can manage DHCP reservations and other data.  If you already have a DHCP setup, moving an existing setup to be managed from within cobbler is relatively painless -- though usage of the DHCP management feature is entirely optional.  If you are not interested
 in network booting via PXE and just want to use koan to install virtual systems or replace existing ones, DHCP configuration can be totally ignored.  Koan also has a live CD (see koan's manpage) capability that can be used to simulate PXE environments.
 
-### Adding Distributions
+## Adding Distributions
 
 This first step towards configurating what you want to install is to add a distribution record to cobbler's configuration.  
 
@@ -124,7 +124,7 @@ redhat-management-key
 
 If you're using Red Hat Network, Red Hat Satellite Server, or Spacewalk, you can store your authentication keys here and Cobbler can add the neccessary authentication code to your kickstart where the snippet named "redhat_register" is included.  Read more about setup in /etc/cobbler/settings.
 
-### Adding Profiles
+## Adding Profiles
 
 A profile associates a distribution to additional specialized options, such as a kickstart automation file.  Profiles are the core unit of provisioning and at least one profile must exist for every distribution to be provisioned.  A profile might represent, for instance, a web server or desktop configuration.  In this way, profiles define a role to be performed.  
 
@@ -205,7 +205,7 @@ This parameter should be useful only in select circumstances.  If machines are o
 
 For help in building kickstarts, try using the "system-config-kickstart" tool, or install a new system and look at the /root/anaconda-ks.cfg file left over from the installer.  General kickstart questions can also be asked at kickstart-list@redhat.com.  Cobbler ships some kickstart templates in /etc/cobbler that may also prove helpful.  Cobbler does not aim to support all your questions about kickstarts.  Debian/Ubuntu actually use preseeds, and SuSE useds AutoYaST XML files.  Cobbler supports all of these equally and just views them as templates, but currently the kickstart support is more evolved, as some command line features (like network configuration) rely on kickstart templating.
 
-### Adding Systems
+## Adding Systems
 
 System records map a piece of hardware (or a virtual machine) with the cobbler profile to be assigned to run on it.  This may be thought of as chosing a role for a specific system.
 
@@ -364,7 +364,7 @@ To review what networking configuration you have for any object, run "cobbler sy
 
    cobbler system report --name=foo
 
-### Repositories
+## Repositories
 
 Repository mirroring allows cobbler to mirror not only install trees ("cobbler import" does this for you) but also optional packages, 3rd party content, and even updates.   Mirroring all of this content locally
 on your network will result in faster, more up-to-date installations and faster updates.  If you
@@ -440,7 +440,7 @@ breed
 
 Ordinarily cobbler's repo system will understand what you mean without supplying this parameter, though you can set it explicitly if needed.
 
-### Management Classes
+## Management Classes
 
 Management classes allows cobbler to function as an configuration management system. Cobbler currently supports both "Packages" and "Files"
 
@@ -464,7 +464,7 @@ files
 
 Specifies a list of file resources required by the management class.
 
-### Management Resources
+## Management Resources
 
 
 Resources are the lego blocks of configuration management. Resources are grouped together via Management Classes, which are then linked to a system. Cobbler supports two (2) resource types -- packages and files. Resources are configured in that order.
@@ -493,7 +493,7 @@ Examples
 
     cobbler package add --name=string --comment=string [--action=install|uninstall] --installer=string [--version=string]
 
-## File Resources
+### File Resources
 
 create
 
@@ -527,7 +527,7 @@ Examples
 
     cobbler file add --name=string --comment=string [--action=string] --mode=string --group=string --user=string --path=string [--template=string]
 
-### Displaying Configuration Entries
+## Displaying Configuration Entries
 
 The following commands are usable regardless of how you are using cobbler.
 "report" gives detailed configuration info. "list" just lists the names of items in the configuration.
@@ -543,7 +543,7 @@ Run these commands to check how you have cobbler configured.
 
 Alternatively, you could look at the configuration files in /var/lib/cobbler to see the same information.  
 
-### Deleting Configuration Entries
+## Deleting Configuration Entries
 
 If you want to remove a specific object, use the remove command with the name that was used to add it.
 
@@ -571,19 +571,19 @@ the settings in the existing object, preserving settings not mentioned.
 
     cobbler distro|profile|system|repo|image|mgmtclass|package|file edit --name=string [parameterlist]
 
-### Copying
+## Copying
 
 Objects can also be copied:
 
     cobbler distro|profile|system|repo|image|mgmtclass|package|file copy --name=oldname --newname=newname
 
-### Renaming
+## Renaming
 
 Objects can also be renamed, as long as other objects don't reference them.
 
     cobbler distro|profile|system|repo|image|mgmtclass|package|file rename --name=oldname --newname=newname
 
-### Replicating
+## Replicating
 
 Cobbler can replicate configurations from a master cobbler server.  Each cobbler server is still
 expected to have a locally relevant /etc/cobbler/cobbler.conf and modules.conf, as these files are not
@@ -605,7 +605,7 @@ Common data locations will be rsync'ed from the master server unless --omit-data
 
 To delete objects that are no longer present on the master server, use --prune.  Warning:  this will delete all object types not present on the remote server from the local server, and is recursive.   If you use prune, it is best to manage cobbler centrally and not expect changes made on the slave servers to be preserved.   It is not currently possible to just prune objects of a specific type.
 
-### Rebuilding Configurations
+## Rebuilding Configurations
 
     cobbler sync
 
@@ -621,7 +621,7 @@ The sync process can also be kicked off from the web interface.
 
 This should make all of the above make more sense, by showing real world examples:
 
-### Import Examples
+## Import Examples
 
 Import is a very useful command that makes starting out with cobbler very quick and easy.
 
@@ -657,7 +657,7 @@ Import knows how to autodetect the architecture of what is being imported, thoug
     cobbler sync
 
 
-### Non-Import Tutorial Workflow
+## Non-Import Tutorial Workflow
 
 The following example uses a local kernel and initrd file (already downloaded), and 
 shows how profiles would be created using two different kickstarts -- one for a web server
@@ -679,7 +679,7 @@ configuration and one for a database server.  Then, a machine is assigned to eac
 
     cobbler report
 
-### Repository Mirroring Workflow
+## Repository Mirroring Workflow
 
 The following example shows how to set up a repo mirror for two repositories, and create a profile
 that will auto install those repository configurations on provisioned systems using that profile.
@@ -696,7 +696,7 @@ that will auto install those repository configurations on provisioned systems us
 
     cobbler profile add --name=p1 --distro=existing_distro_name --kickstart=/etc/cobbler/kickstart_fc6.ks --repos="fc6i386updates fc6i386extras
 
-### Virtualization Examples
+## Virtualization Examples
 
 For Virt, be sure the distro uses the correct kernel (if paravirt) and follow similar steps as above, adding additional parameters as desired:
 
