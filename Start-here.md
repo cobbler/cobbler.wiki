@@ -26,14 +26,14 @@ The cobbler command line tool is required for initial configuration in configuri
 
 There is also a [Cobbler web interface](Cobbler web interface) which can be used for subsequent day-to-day operation of Cobbler.  Docs on the API and XMLRPC components are available online at http://fedorahosted.org/cobbler.
 
-## A simple example workflow
+## Getting started: a simple workflow
 
 Cobbler is very flexible, with many options.  The example below shows perhaps the quickest and easiest way to get from nothing to something.  It is simply an overview sketch; for the details see relevant sections of documentation. It assumes that:
 
 * the server has a DVD drive and sufficient local disk space
 * the server and clients share a common IP network
-* this same server is the only instance of a DHCP server on this network
-* the client is capbale of PXE network booting
+* the server is the only instance of a DHCP server on this network
+* the client is capable of PXE network booting on this network
 
 On the cobbler server:
 
@@ -56,10 +56,13 @@ On the cobbler server:
     # (Details beyond the scope of this particular example.)
 
     # Associate a kickstart file with this profile
-    cobbler profile edit --name=rhel5_workstation --kickstart=[/path/to/kick.ks]
+    cobbler profile edit --name=rhel5_workstation --kickstart=/path/to/kick.ks
  
-    # Register a client machine (e.g. "workstation1") and its network details.
-    cobbler system add --name=workstation1 --ip=II.JJ.KK.LL --mac=AA:BB:CC:DD:EE:FF --profile=rhel5_workstation
+    # Register a client machine (e.g. "workstation1") and its network details
+    # and associate it with a profile
+    cobbler system add --name=workstation1 \
+      --ip=II.JJ.KK.LL --mac=AA:BB:CC:DD:EE:FF \
+      --profile=rhel5_workstation
 
     # Get a detailed report of everything in cobbler
     cobbler report
