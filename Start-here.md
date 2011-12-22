@@ -24,7 +24,9 @@ The `cobbler` command is run on the cobbler server and looks like:
 
 This is required for initial configuration, in particular "cobbler check" and "cobbler import", and for the repo mirroring features.
 
-There is also a [Cobbler web interface](Cobbler web interface) which can be used for subsequent day-to-day operation of Cobbler.  Docs on the API and XMLRPC components are available online at http://fedorahosted.org/cobbler.
+There is also a [Cobbler web interface](Cobbler web interface) which can be used for subsequent day-to-day operation of Cobbler.
+
+For the truly adventurous, there is also [XMLRPC](XMLRPC) API.
 
 ## Getting started: a simple workflow
 
