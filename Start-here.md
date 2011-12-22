@@ -73,7 +73,15 @@ On the cobbler server:
 
 Try it.  Go to "workstation1" and attempt to boot it over the network.
 
-Get into the habit of using `cobbler sync`.  This needs to be issued following any changes which would affect underlying services such as DHCP.  Such changes would include: system additions, deletions or edits; adjustments to `/etc/cobbler/settings`; adjustments involving kickstart; etc.
+## Some general points
+
+* While the commands may appear to have an alarming number of options, only a few are compulsory.  The default values for the remainder are usually sensible for getting started.
+
+* With the main set-up commands (for instance, `cobbler system ...`) it is almost always possible to issue it in a simple form, then later fine-tune it with a `cobbler edit ...` command.
+
+* The set-up commands use inheritance.  If, for instance, most of your systems share a common kickstart file, then specify that in the profile rather than in the systems themselves.  If, further, a particular system requires a different kickstart, that can be specified in the system itself.
+
+* Get into the habit of using `cobbler sync`.  This needs to be issued following any changes which would affect underlying services such as DHCP.  Such changes would include: system additions, deletions or edits; adjustments to `/etc/cobbler/settings`; adjustments involving kickstart; etc.
 
 ## Adding Distributions
 
