@@ -46,11 +46,8 @@ On the cobbler server:
     # Act on the 'check' above, then re-check until satisfactory.
     # (Details beyond the scope of this particular example.)
 
-    # Import a client OS from a DVD.  This automatically sets up a "distro".
+    # Import a client OS from a DVD.  This automatically sets up a "distro" and names it.
     cobbler import --path=/mnt/dvd --name=rhel5 --arch=x86_64
-
-    # See what distros now exist
-    cobbler distro list
 
     # Create a profile (e.g. "rhel5_workstation") and associate it with a distro from the list above
     cobbler profile add --name=rhel5_workstation --distro=[distro-name]
@@ -74,13 +71,23 @@ Try it.  Go to "workstation1" and attempt to boot it over the network.
 
 ## Adding Distributions
 
-This first step towards configurating what you want to install is to add a distribution record to cobbler's configuration.  
+This first step is to add a distribution record, a "distro", to cobbler's configuration.  There are two options: explicitly import one from an rsync mirror, DVD, NFS, or filesystem tree or explicitly add one.  The "import" option is much easier; imported mirrors also save time during install since they don't have to hit external install sources.
 
-If there is an rsync mirror, DVD, NFS, or filesystem tree available that you would rather import instead, skip down to the documentation about the "import" command.  It's really a lot easier to follow the import workflow -- it only requires waiting for the mirror content to be copied and/or scanned.  Imported mirrors also save time during install since they don't have to hit external install sources.
+### cobbler import
 
-If you want to be explicit with distribution definition, however, here's how it works:
+To import a distro from a DVD, mount the DVD to some pointpoint, say "/mnt".  To import from an iso file image, do a loopback mount from the file onto a mountpoint, such as `mount -o loop /path/to/image.iso /mnt`. Then choose a name for the distro and ask cobbler to import it:
 
-    cobbler distro add --name=string --kernel=path --initrd=path [--kopts=string] [--kopts-post=string] [--ksmeta=string] [--arch=x86|x86_64|ia64] [--breed=redhat|debian|suse] [--template-files=string]
+    cobbler import --path=/mnt --name=string [--arch={x86|x86_64|ia64}]
+
+Although 'import' knows how to autodetect the architecture of what is being imported, explicitly specifying `--arch` is recommended.
+
+### cobbler distro
+
+To be explicit about a distro use the command:
+
+    cobbler distro add --name=string --kernel=path --initrd=path \
+      [--kopts=string] [--kopts-post=string] [--ksmeta=string] \
+      [--arch=x86|x86_64|ia64] [--breed=redhat|debian|suse] [--template-files=string]
 
 name
        
