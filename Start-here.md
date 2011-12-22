@@ -1,8 +1,8 @@
 _This document has been created from the original cobbler manpage and is in the process of being split into a few subtopics.  If you do not find the info you want here, check out the pages index of the Wiki, or the rest of the [User Documentation](User Documentation) page._
 
-Cobbler manages provisioning of operating systems (OSes) from a central server onto multiple client machines.  Although originally developed for Redhat-based Linux OSes, both as client and server, it is being expanded to support other client OSes.
+Cobbler enables and manages the provisioning of operating systems (OSes) from a central server onto multiple client machines. A significant advantage is that it glues together many disjoint technologies and concepts. So the user, typically a systems administrator, is freed to concentrate more on what needs to be done, and less on how it is done.
 
-A significant advantage of cobbler is that it glues together many disjoint technologies and concepts and abstracts the user from the need to understand them.   It allows the systems administrator to concentrate more on what needs to be done, and less on how it is done.
+Although originally developed for Redhat-based Linux OSes, both as client and server, it is being expanded to support other client OSes.
 
 Cobbler uses a tiered concept of Distributions, Profiles, Systems, and (optionally) Images and Repositories:
 
