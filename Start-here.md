@@ -61,8 +61,9 @@ On the cobbler server:
     # Register a client machine (e.g. "workstation1") and its network details
     # and associate it with a profile
     cobbler system add --name=workstation1 \
-      --ip=II.JJ.KK.LL --mac=AA:BB:CC:DD:EE:FF \
-      --profile=rhel5_workstation
+      --mac=AA:BB:CC:DD:EE:FF --ip=III.JJJ.KKK.LLL \
+      --profile=rhel5_workstation \
+      --netboot-enabled=true 
 
     # Get a detailed report of everything in cobbler
     cobbler report
@@ -71,6 +72,8 @@ On the cobbler server:
     cobbler sync
 
 Try it.  Go to "workstation1" and attempt to boot it over the network.
+
+Get into the habit of using `cobbler sync`.  This needs to be issued following any changes which would affect underlying services such as DHCP.  Such changes would include: system additions, deletions or edits; adjustments to `/etc/cobbler/settings`; adjustments involving kickstart; etc.
 
 ## Adding Distributions
 
