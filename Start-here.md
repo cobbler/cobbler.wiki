@@ -194,7 +194,7 @@ Local filesystem path to a kickstart file.  http:// URLs (even CGI's) are also a
 
 If this parameter is not provided, the kickstart file will default to /var/lib/cobbler/kickstarts/default.ks.  This file is initially blank, meaning default kickstarts are not automated "out of the box".  Admins can change the default.ks if they desire.
 
-When using kickstart files, they can be placed anywhere on the filesystem, but the recommended path is /var/lib/cobbler/kickstarts.   If using the webapp to create new kickstarts, this is where the web application will put them.
+The recommended directory for kickstart files is `/var/lib/cobbler/kickstarts`.  This is also where the [Cobbler web interface](Cobbler web interface) will put them.
 
 nameservers
 
