@@ -87,11 +87,11 @@ Try it.  Go to "workstation1" and attempt to boot it over the network.
 
 ## Adding Distributions
 
-This first step is to add a distribution record, a "distro", to cobbler's configuration.  There are two options: explicitly import one from an rsync mirror, DVD, NFS, or filesystem tree or explicitly add one.  The "import" option is much easier; imported mirrors also save time during install since they don't have to hit external install sources.
+This first step is to add a distribution record, a "distro", to the cobbler configuration on the server.  There are two options: import one from an rsync mirror, DVD, NFS, or filesystem tree or explicitly add one.  The "import" option is much easier; imported mirrors also save time during install since they don't have to hit external install sources.
 
 ### cobbler import
 
-To import a distro from a DVD, mount the DVD to some pointpoint, say "/mnt".  To import from an iso file image, do a loopback mount from the file onto a mountpoint, such as `mount -o loop /path/to/image.iso /mnt`. Then choose a name for the distro and ask cobbler to import it:
+To import a distro from a DVD, mount the DVD to some pointpoint, say `/mnt`; your server's OS may do this automatically for you.  To import from an iso file image, do a loopback mount from the file onto a mountpoint, such as `mount -o loop /path/to/image.iso /mnt`. Then choose a name for the distro and ask cobbler to import it:
 
     cobbler import --path=/mnt --name=string [--arch={x86|x86_64|ia64}]
 
