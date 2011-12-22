@@ -223,7 +223,7 @@ For help in building kickstarts, try using the "system-config-kickstart" tool, o
 
 System records associate a particular client machine or virtual machine with a particular cobbler profile that defines that type of machine.  If your profiles are role-based, this may be thought of as assigning a role for the client system being installed.
 
-Note that if provisioning via koan and PXE menus alone, creating system records is not required though it us useful when system specific customizations are required, such as defining the MAC address.  If there is a specific role intended for a given machine, a system record should be created for it.
+Note that if provisioning via koan and PXE menus alone, creating system records is not required although it is useful when system-specific customizations are required, such as defining the MAC address.  If there is a specific role intended for a given machine, a system record should be created for it.
 
 The 'system' subcommand offers a wide variety of control of network details.  To use these to the fullest possible extent, the kickstart template used by cobbler must contain certain kickstart snippets.  If you have recently upgraded cobbler, then ensure the latest kickstart templates exist in `/var/lib/cobbler/kickstarts` so you can take full advantage of all options.  If you are a new cobbler user, base your kickstarts on these templates.  Although kickstart supports many OS types, those not based on kickstart may not be able to use all of these features.  See also [Advanced Networking](Advanced Networking).
 
