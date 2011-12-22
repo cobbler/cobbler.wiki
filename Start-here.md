@@ -669,17 +669,17 @@ via a network filesystem.
 
 Import knows how to autodetect the architecture of what is being imported, though to make sure things are named correctly, it's always a good idea to specify --arch.  For instance, if you import a distribution named "fedora8" from an ISO, and it's an x86_64 ISO, specify --arch=x86_64 and the distro will be named "fedora8-x86_64" automatically, and the right architecture field will also be set on the distribution object.  If you are batch importing an entire mirror (containing multiple distributions and arches), you don't have to do this, as cobbler will set the names for things based on the paths it finds.
 
-   cobbler check
+    cobbler check
 
-   cobbler import --path=rsync://yourfavoritemirror.com/rhel/5/os/x86_64 --name=rhel5 --arch=x86_64
+    cobbler import --path=rsync://yourfavoritemirror.com/rhel/5/os/x86_64 --name=rhel5 --arch=x86_64
 
-   # OR 
+    # OR 
 
-   cobbler import --path=/mnt/dvd --name=rhel5 --arch=x86_64
+    cobbler import --path=/mnt/dvd --name=rhel5 --arch=x86_64
 
-   # OR (using an external NAS box without mirroring)
+    # OR (using an external NAS box without mirroring)
 
-   cobbler import --path=/path/where/filer/is/mounted --name=anyname --available-as=nfs://nfs.example.org:/where/mounted/
+    cobbler import --path=/path/where/filer/is/mounted --name=anyname --available-as=nfs://nfs.example.org:/where/mounted/
 
     # wait for mirror to rsync...
 
