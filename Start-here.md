@@ -185,9 +185,7 @@ The recommended directory for kickstart files is `/var/lib/cobbler/kickstarts`. 
 
 `--repos`: This is a space-separated list of all the repos (created with "cobbler repo add" and updated with "cobbler reposync") that this profile can make use of during kickstart installation.  An example might be `--repos="fc6i386updates fc6i386extras"` if the profile wants to access these two mirrors that are already mirrored on the cobbler server.  Repo management is described in greater depth later in the manpage.
 
-`--parent`: This is an advanced feature. 
-
-Profiles may inherit from other profiles in lieu of specifing --distro.  Inherited profiles will override any settings specified in their parent, with the exception of --ksmeta (templating) and --kopts (kernel options), which will be blended together.  
+`--parent`: This is an advanced feature. Profiles may inherit from other profiles in lieu of specifying --distro.  Inherited profiles will override any settings specified in their parent, with the exception of --ksmeta (templating) and --kopts (kernel options), which will be blended together.  
 
 Examples, with profile B inheriting from profile A:
 
@@ -197,7 +195,7 @@ Examples, with profile B inheriting from profile A:
  
 * If profile A has a `--virt-file-size=5` and B does not specify a size, B will use the value from A.
 
-`--server-override`: This parameter should be useful only in select circumstances.  If machines are on a subnet that cannot access the cobbler server using the name/IP as configured in the cobbler settings file, use this parameter to override that server name.   See also --dhcp-tag for configuring the next server and DHCP informmation of the system if you are also using Cobbler to help manage your DHCP configuration.
+`--server-override`: This should be useful only in limited circumstances.  If machines are on a subnet that cannot access the cobbler server using the name/IP as configured in the cobbler settings file, use this option to override that server name.   See also --dhcp-tag for configuring the next server and DHCP informmation of the system if you are also using Cobbler to help manage your DHCP configuration.
 
 ### Options specific to virtualisation
 
