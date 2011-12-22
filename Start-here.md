@@ -184,7 +184,11 @@ If you're using Red Hat Network, Red Hat Satellite Server, or Spacewalk, you can
 
 A profile associates a distribution to additional specialized options, such as a kickstart automation file.  Profiles are the core unit of provisioning and at least one profile must exist for every distribution to be provisioned.  A profile might represent, for instance, a web server or desktop configuration.  In this way, profiles define a role to be performed.  
 
-    cobbler profile add --name=string --distro=string [--kickstart=path] [--kopts=string] [--ksmeta=string] [--virt-file-size=gigabytes] [--virt-ram=megabytes] [--virt-type=string] [--virt-cpus=integer] [--virt-path=string] [--virt-bridge=string] [--server-override] [--parent=profile]
+    cobbler profile add --name=string --distro=string \
+      [--kickstart=path] [--kopts=string] [--ksmeta=string] \
+      [--virt-file-size=gigabytes] [--virt-ram=megabytes] [--virt-type=string] \
+      [--virt-cpus=integer] [--virt-path=string] [--virt-bridge=string] \
+      [--server-override] [--parent=profile]
 
 Arguments are the same as listed for distributions, save for the removal of "arch" and "breed", and with the additions listed below:
 
@@ -200,13 +204,13 @@ kickstart
 
 Local filesystem path to a kickstart file.  http:// URLs (even CGI's) are also accepted, but a local file path is recommended, so that the kickstart templating engine can be taken advantage of.
 
-If this parameter is not provided, the kickstart file will default to /var/lib/cobbler/kickstarts/default.ks.  This file is initially blank, meaning default kickstarts are not automated "out of the box".  Admins can change the default.ks if they desire.
+If this parameter is not provided, the kickstart file will default to `/var/lib/cobbler/kickstarts/default.ks`.  This file is initially blank, meaning default kickstarts are not automated "out of the box".  Admins can change the `default.ks` if they desire.
 
 The recommended directory for kickstart files is `/var/lib/cobbler/kickstarts`.  This is also where the [Cobbler web interface](Cobbler web interface) will put them.
 
 nameservers
 
-If your nameservers are not provided by DHCP, you can specify a space seperated list of addresses here to configure each of the installed nodes to use them (provided the kickstarts used are installed on a per-system basis).   Users with DHCP setups should not need to use this option.  This is available to set in profiles to avoid having to set it repeatedly for each system record.
+If your nameservers are not provided by DHCP, you can specify a space seperated list of addresses here to configure each of the installed nodes to use them (provided the kickstarts used are installed on a per-system basis).   Users with DHCP setups should not need to use this option.
 
 virt-file-size
 
