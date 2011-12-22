@@ -7,6 +7,7 @@ Learn more about Cobbler.  See how to set it up and perform tasks.   Explore adv
 Start here to learn about what Cobbler can do and how to set it up.
 
   * [Download Instructions](Download Instructions) -- Download instructions for RPMs and DEB files, and how to set up yum to be able to get Cobbler updates.
+  * [Start Here](Start Here) -- here's a little about everything (in process of being split up into subpages)
   * [Using Cobbler Import](Using Cobbler Import) -- Guide on how to import distributions from DVD or mirrors and get going quickly 
   * [Cobbler Web Interface](Cobbler Web Interface) -- using the Cobbler Web interface, and how to set it up
   * [How We Model Things](How We Model Things) -- the different "object" types in cobbler and how we represent your content and systems for easy manipulation
