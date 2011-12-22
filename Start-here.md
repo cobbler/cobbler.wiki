@@ -230,8 +230,8 @@ Note that if provisioning via koan and PXE menus alone, creating system records 
 The 'system' subcommand offers a wide variety of control of network details.  To use these to the fullest possible extent, the kickstart template used by cobbler must contain certain kickstart snippets.  If you have recently upgraded cobbler, then ensure the latest kickstart templates exist in `/var/lib/cobbler/kickstarts` so you can take full advantage of all options.  If you are a new cobbler user, base your kickstarts on these templates.  Although kickstart supports many OS types, those not based on kickstart may not be able to use all of these features.  See also [Advanced Networking](Advanced Networking).
 
     cobbler system add --name=string --profile=string \
+      [... profile-like options ...] \
       [--mac=macaddress] [--ip=ipaddress] [--hostname=hostname] \
-      [--kopts=string] [--ksmeta=string] [--kickstart=path] \
       [--netboot-enabled=Y/N] [--server-override=string] \
       [--gateway=string] [--dns-name=string] [--static-routes=string] \
       [--power-address=string] [--power-type=string] [--power-user=string] \
@@ -245,7 +245,11 @@ When using "default" name, don't specify any options other than `--profile`; the
 
 `--profile`: The profile with which this client system is to be associated.
 
-Many options are shared with, and inherited from,  "profile add".  In addition:
+### Options common with "profile"
+
+Many of the "cobbler profile" options are inherited and valid here.
+
+### Further options
 
 `--mac`: Specifying an explicit mac address allows the system object to boot directly to a specific profile via PXE, bypassing cobbler's PXE menu.  If the name of the cobbler system already looks like a mac address, this is inferred from the system name and does not need to be specified.  
 
