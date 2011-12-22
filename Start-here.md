@@ -342,9 +342,9 @@ Example:
 
 ### Review
 
-To review what networking configuration you have for any object, run "cobbler system report" at any time:
+To review a system's networking configuration at any time run "cobbler system report":
 
-   cobbler system report --name=foo
+    cobbler system report --name=foo
 
 ## Repositories
 
