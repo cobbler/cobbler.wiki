@@ -22,7 +22,7 @@ The `cobbler` command is run on the cobbler server and looks like:
 
     cobbler command [subcommand] [--arg1=value1] [--arg2=value2]
 
-The cobbler command line tool is required for initial configuration in configuring cobbler, in particular "cobbler check" and "cobbler import", and the repo mirroring features.
+This is required for initial configuration, in particular "cobbler check" and "cobbler import", and for the repo mirroring features.
 
 There is also a [Cobbler web interface](Cobbler web interface) which can be used for subsequent day-to-day operation of Cobbler.  Docs on the API and XMLRPC components are available online at http://fedorahosted.org/cobbler.
 
