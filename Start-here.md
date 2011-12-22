@@ -28,7 +28,49 @@ There is also a [Cobbler web interface](Cobbler web interface) which can be used
 
 ## A simple example workflow
 
-_To be provided, but initially see "non-import workflow" later in this document._
+Cobbler is very flexible, with many options.  The example below shows perhaps the quickest and easiest way to get from nothing to something.  It is simply an overview sketch; for the details see relevant sections of documentation. It assumes that:
+
+* the server has a DVD drive and sufficient local disk space
+* the server and clients share a common IP network
+* this same server is the only instance of a DHCP server on this network
+* the client is capbale of PXE network booting
+
+On the cobbler server:
+
+    # Install cobbler. The command below assumes a Redhat-like OS.
+    yum install cobbler
+
+    # Show what aspects might need attention
+    cobbler check
+
+    # Act on the 'check' above, then re-check until satisfactory.
+    # (Details beyond the scope of this particular example.)
+
+    # Import a client OS from a DVD.  This automatically sets up a "distro".
+    cobbler import --path=/mnt/dvd --name=rhel5 --arch=x86_64
+
+    # See what distros now exist
+    cobbler distro list
+
+    # Create a profile (e.g. "rhel5_workstation") and associate it with a distro from the list above
+    cobbler profile add --name=rhel5_workstation --distro=[distro-name]
+
+    # Set up a kickstart file.
+    # (Details beyond the scope of this particular example.)
+
+    # Associate a kickstart file with this profile
+    cobbler profile edit --name=rhel5_workstation --kickstart=[/path/to/kick.ks]
+ 
+    # Register a client machine (e.g. "workstation1") and its network details.
+    cobbler system add --name=workstation1 --ip=II.JJ.KK.LL --mac=AA:BB:CC:DD:EE:FF --profile=rhel5_workstation
+
+    # Get a detailed report of everything in cobbler
+    cobbler report
+
+    # Get cobbler to act on all the above (set up DHCP, etc.)
+    cobbler sync
+
+Try it.  Go to "workstation1" and attempt to boot it over the network.
 
 ## Adding Distributions
 
