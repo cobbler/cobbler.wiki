@@ -255,7 +255,7 @@ It is highly recommended to register your MAC-addresses in Cobbler if you are us
 
 A feature in `/etc/cobbler/settings` can automatically add new system records when it finds profiles being provisioned on hardware it has seen before.  This may help if you do not have a report of all the MAC addresses in your datacenter/lab configuration.
 
-`--ip`: If cobbler is configured to generate a DHCP configuration (see advanced section), use this setting to define a specific IP for this system in DHCP.  Omitting it will result in no DHCP management for this particular system.
+`--ip`: If cobbler is configured to generate a DHCP configuration (see advanced section), use this setting to define a specific IP for this system in DHCP.  Omitting it will result in no [DHCP management](DHCP management) for this particular system.
 
 Other points:
 
@@ -265,7 +265,7 @@ Other points:
 
 * To control the default PXE behavior for an entire subnet, this field can also be passed in using CIDR notation.  If --ip is CIDR, do not specify any other arguments other than --name and --profile.  When using such notation don't specify any options other than `--name` and `--profile`;  they won't be used.
 
-`--dns-name`: If using the advanced DNS management feature, use this to define a fully qualified hostname for the system to receive from DNS.
+`--dns-name`: If using the advanced [DNS management](DNS management) feature, use this to define a fully qualified hostname for the system to receive from DNS.
 
 This is a per-interface parameter.  If you have multiple interfaces (for instance multi-homed, or in a DMZ) it may be different for each interface.
 
@@ -535,10 +535,9 @@ After installing, run "cobbler check" to verify that cobbler's ecosystem is conf
 
 Any problems detected should be corrected, with the potential exception of DHCP related warnings where you will need to use your judgement as to whether they apply to your environment.  Run "cobbler sync" after making any changes to the configuration files to ensure those changes are applied to the environment.
 
-It is especially important that the server name field be accurate in /etc/cobbler/settings, without this field being correct, kickstart trees will not be found, and automated installations will fail.
+It is especially important that the server name field be accurate in `/etc/cobbler/settings`, without this field being correct, kickstart trees will not be found, and automated installations will fail.
 
-For PXE, if DHCP is to be run from the cobbler server, the dhcp configuration file should be changed as suggested by "cobbler check".  If DHCP is not run locally, the "next-server" field on the DHCP server should at minimum point to the cobbler server's IP and the filename should be set to "pxelinux.0".  Alternatively, cobbler can also generate your dhcp configuration file if you want to run dhcp locally -- this is covered in a later section.  If you don't already have a DHCP setup managed by some other tool, allowing cobbler to manage your DHCP environment will prove to be useful as it can manage DHCP reservations and other data.  If you already have a DHCP setup, moving an existing setup to be managed from within cobbler is relatively painless -- though usage of the DHCP management feature is entirely optional.  If you are not interested
-in network booting via PXE and just want to use koan to install virtual systems or replace existing ones, DHCP configuration can be totally ignored.  Koan also has a live CD (see koan's manpage) capability that can be used to simulate PXE environments.
+For PXE, if DHCP is to be run from the cobbler server, the dhcp configuration file should be changed as suggested by "cobbler check".  If DHCP is not run locally, the "next-server" field on the DHCP server should at minimum point to the cobbler server's IP and the filename should be set to "pxelinux.0".  Alternatively, cobbler can also generate your dhcp configuration file if you want to run dhcp locally -- this is covered in a later section.  If you don't already have a DHCP setup managed by some other tool, allowing cobbler to manage your DHCP environment will prove to be useful as it can manage DHCP reservations and other data.  If you already have a DHCP setup, moving an existing setup to be managed from within cobbler is relatively painless, although usage of the [DHCP management](DHCP management) feature is entirely optional.  If you are not interested in network booting via PXE and just want to use [Koan](Koan) to install virtual systems or replace existing ones, DHCP configuration can be totally ignored.  Koan also has a live CD capability that can be used to simulate PXE environments.
 
 ## Editing 
 
@@ -590,7 +589,7 @@ Cobbler sync is used to repair or rebuild the contents /tftpboot or /var/www/cob
 
 Sync should be run whenever files in /var/lib/cobbler are manually edited (which is not recommended except for the settings file) or when making changes to kickstart files.  In practice, this should not happen often, though running sync too many times does not cause any adverse effects.  
 
-If using cobbler to manage a DHCP and/or DNS server (see the advanced section of this manpage), sync does need to be run after systems are added to regenerate and reload the DHCP/DNS configurations.
+If using cobbler for [DHCP management](DHCP management) or [DNS management](DNS management), sync does need to be run after systems are added to regenerate and reload the DHCP/DNS configurations.
 
 The sync process can also be kicked off from the web interface.
 
