@@ -91,7 +91,7 @@ This first step is to add a distribution record, a "distro", to the cobbler conf
 
 ### cobbler import
 
-To import a distro from a DVD, mount the DVD to some pointpoint, say `/mnt`; your server's OS may do this automatically for you.  To import from an iso file image, do a loopback mount from the file onto a mountpoint, such as `mount -o loop /path/to/image.iso /mnt`. Then choose a name for the distro and ask cobbler to import it:
+To import a distro from a DVD, mount the DVD to some mountpoint, say `/mnt`; your server's OS may do this automatically for you.  To import from an iso file image, do a loopback mount from the file onto a mountpoint, such as `mount -o loop /path/to/image.iso /mnt`. Then choose a name for the distro and ask cobbler to import it:
 
     cobbler import --path=/mnt --name=string \
       [--arch={x86|x86_64|ia64}] [--available-as=server:resource]
