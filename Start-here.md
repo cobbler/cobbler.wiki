@@ -393,92 +393,44 @@ This option only works for http:// and ftp:// repositories, because it is powere
 
 `--breed`: Ordinarily cobbler's repo system will understand what you mean without supplying this parameter, though you can set it explicitly if needed.
 
-## Management Classes
+## Management Classes and Resources
 
-Management classes allows cobbler to function as an configuration management system. Cobbler currently supports both "Packages" and "Files"
+Cobbler can perform some [Built in configuration management](Built in configuration management).  For this, Cobbler supports two resource types, packages and files, which are configured in that order. Resources are grouped together via Management Classes, which are then linked to client profiles or systems. 
 
-Resources are executed in the order listed above.
+    cobbler mgmtclass add --name=string --comment=string [--packages=list] [--files=list]
 
-   cobbler mgmtclass add --name=string --comment=string [--packages=list] [--files=list]
+`--name`: The name to apply to this mgmtclass. To add a mgmtclass to an existing system use something like (cobbler system edit --name="madhatter" --mgmt-classes="http mysql").
 
-name
+`--comment`: A comment that describes the functions of the management class.
 
-The name of the mgmtclass. Use this name when adding a management class to a system, profile, or distro. To add a mgmtclass to an existing system use something like (cobbler system edit --name="madhatter" --mgmt-classes="http mysql").
+`--packages`: Specifies a list of package resources required by the management class.
 
-comment
-
-A comment that describes the functions of the management class.
-
-packages
-
-Specifies a list of package resources required by the management class.
-
-files
-
-Specifies a list of file resources required by the management class.
-
-## Management Resources
-
-
-Resources are the lego blocks of configuration management. Resources are grouped together via Management Classes, which are then linked to a system. Cobbler supports two (2) resource types -- packages and files. Resources are configured in that order.
+`--files`: Specifies a list of file resources required by the management class.
 
 ### Package Resources
 
-Package resources are managed using cobbler package add
+    cobbler package add --name=string --comment=string \
+      [--action={install|uninstall}] --installer={rpm|yum} [--version=string]
 
-install 
+`--action`: Whether to install (default) or uninstall the package.
 
-Install the package. [Default]
+`--installer`: Which package manager to use.
 
-uninstall
-
-Uninstall the package.
-
-installer
-
-Which package manager to use, vaild options [rpm|yum].
-
-version
-
-Which version of the package to install.
-
-Examples
-
-    cobbler package add --name=string --comment=string [--action=install|uninstall] --installer=string [--version=string]
+`--version`: Which version of the package to install.
 
 ### File Resources
 
-create
+    cobbler file add --name=string --comment=string \
+      [--action={create|remove}] --mode=string --group=string --user=string \
+      --path=string [--template=string]
 
-Create the file. [Default]
+`--action`: Whether to create (default) or remove the file.
 
-remove
+`--mode`, `--user`, `--group`:  UNIX-like file attributes.
 
-Remove the file.
+`--path`: The absolute pathname for the file.
 
-mode
-
-Permission mode (as in chmod).
-
-group
-
-The group owner of the file.
-
-user
-
-The user for the file.
-
-path
-
-The path for the file.
-
-template
-
-The template for the file.
-
-Examples
-
-    cobbler file add --name=string --comment=string [--action=string] --mode=string --group=string --user=string --path=string [--template=string]
+`--template`: The template for the file. (???)
 
 ## Displaying Configuration Entries
 
