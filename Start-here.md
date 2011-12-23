@@ -2,7 +2,7 @@ _This document has been created from the original cobbler man page and is in the
 
 Cobbler enables and manages the provisioning of operating systems (OSes) from a central server onto multiple client machines. A significant advantage is that it glues together many disjoint technologies and concepts. So the user, typically a systems administrator, is freed to concentrate more on what needs to be done, and less on how it is done.
 
-Cobbler has support for Red Hat based operating systems (including Fedora and CentOS/Scientific Linux), SuSE, and Ubuntu/Debian.   Some minor features are more fleshed out for the Red Hat based platforms, particularly in terms of provided kickstart snippets (more on this later).
+Cobbler has support for Red Hat based operating systems (including Fedora and CentOS/Scientific Linux), SuSE, and Ubuntu/Debian.   Some minor features are more fleshed out for the Red Hat based platforms, particularly in terms of provided kickstart snippets (more on this later).  See the [Distribution support](Distribution support) document.
 
 Cobbler uses a tiered concept of Distributions, Profiles, Systems, and (optionally) Images and Repositories:
 
@@ -141,10 +141,7 @@ template](kickstart templating) in order for this to work.
 `--arch`: Sets the architecture for the PXE bootloader. It also controls how koan's --replace-self
 option operates. The default setting, 'standard', will use pxelinux.  'x86' and 'x86_64' effectively do the same thing as standard. 'ia64' will use elilo; 'ppc' and 'ppc64' will use yaboot.  's390x' is not PXEable, but koan supports it for reinstalls.
 
-`--breed`: Controls how various physical and virtual parameters, including kernel arguments for automatic installation, are to be treated.  Defaults to "redhat", which is a suitable value for Redhat-based OSes such as CentOS and Scientific Linux.
-
-There is limited experimental support for specifying "debian", "ubuntu", or "suse", which treats the kickstart file as a different format and changes the kernel
-arguments appropriately.   Support for other types of distributions is possible in the future.  See the Wiki for the latest information about support for these distributions.
+`--breed`: Controls how various physical and virtual parameters, including kernel arguments for automatic installation, are to be treated.  Defaults to "redhat", which is a suitable value for Redhat-based OSes such as CentOS and Scientific Linux. There is reasonable support for specifying "debian", "ubuntu", or "suse".  See the [Distribution support](Distribution support) document.
 
 The file used for the answer file, regardless of the breed setting, is the value used for --kickstart when creating the profile.  In other words, if another distro calls their answer file something other than a "kickstart", the kickstart parameter still governs where that answer file is. 
 
