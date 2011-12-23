@@ -112,7 +112,8 @@ To be explicit about a distro use the command:
 
     cobbler distro add --name=string --kernel=path --initrd=path \
       [--kopts=string] [--kopts-post=string] [--ksmeta=string] \
-      [--arch={x86|x86_64|ia64|...}] [--breed={redhat|debian|suse}] [--template-files=string]
+      [--arch={x86|x86_64|ia64|...}] [--breed={redhat|debian|suse}] \
+      [--template-files=string]
 
 `--name`: A string naming the distribution; this should be something like "rhel4".
     
@@ -304,8 +305,10 @@ Interface naming notes:
 
 Example:  
 
-    cobbler system edit --name=foo --ip=192.168.1.50 --mac=AA:BB:CC:DD:EE:A0
-    cobbler system edit --name=foo --interface=eth0 --ip=192.168.1.51 --mac=AA:BB:CC:DD:EE:A1
+    cobbler system edit --name=foo --interface=eth0 \
+      --ip=192.168.1.50 --mac=AA:BB:CC:DD:EE:00
+    cobbler system edit --name=foo --interface=eth1 \
+      --ip=192.168.1.51 --mac=AA:BB:CC:DD:EE:01
     cobbler system report foo
 
 Interfaces can be deleted using the --delete-interface option.
@@ -440,9 +443,11 @@ The following commands are usable regardless of how you are using cobbler.
 "report" gives detailed configuration info. "list" just lists the names of items in the configuration.
 Run these commands to check how you have cobbler configured.
 
-    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} list
+    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} \
+      list
 
-    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} report --name=[object-name]
+    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} \
+      report --name=[object-name]
 
 Alternatively, you could look at the configuration files in /var/lib/cobbler to see the same information.  
 
@@ -450,7 +455,8 @@ Alternatively, you could look at the configuration files in /var/lib/cobbler to 
 
 To remove a specific object, use the remove command with the object-name that was used to add it.
 
-    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} remove --name=[object-name]
+    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} \
+      remove --name=[object-name]
 
 ## Checking cobbler settings
 
@@ -468,19 +474,22 @@ If you want to change a particular setting without doing an "add" again, use the
 the same name you gave when you added the item.  Anything supplied in the parameter list will overwrite
 the settings in the existing object, preserving settings not mentioned.
 
-    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} edit --name=string [parameterlist]
+    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} \
+      edit --name=string [parameterlist]
 
 ## Copying
 
 Objects can also be copied:
 
-    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} copy --name=oldname --newname=newname
+    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} \
+      copy --name=oldname --newname=newname
 
 ## Renaming
 
 Objects can also be renamed, as long as other objects don't reference them.
 
-    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} rename --name=oldname --newname=newname
+    cobbler {distro|profile|system|repo|image|mgmtclass|package|file} \
+      rename --name=oldname --newname=newname
 
 ## Replicating
 
@@ -490,19 +499,21 @@ synced.
 
 This feature is intended for load-balancing, disaster-recovery, backup, or multiple geography support.
 
-    cobbler replicate --master=cobbler.example.org [--distros=pattern] [--profiles=pattern] [--systems=pattern] [--repos-pattern] [--images=pattern] [--prune] [--omit-data]
+    cobbler replicate --master=cobbler.example.org \
+      [--distros=pattern] [--profiles=pattern] [--systems=pattern] \
+      [--repos-pattern] [--images=pattern] [--prune] [--omit-data]
 
 Cobbler can replicate data from a central server.  
 
-Objects that need to be replicated should be specified with a pattern, such as --profiles="webservers* dbservers*" or --systems="*.example.org".   All objects matched by the pattern, and all dependencies of those objects matched by the pattern (recursively) will be transferred from the remote server to the central server.  This is to say if you intend to transfer "*.example.org"
+Objects that need to be replicated should be specified with a pattern, such as `--profiles="webservers* dbservers*"` or `--systems="*.example.org"`.   All objects matched by the pattern, and all dependencies of those objects matched by the pattern (recursively) will be transferred from the remote server to the central server.  This is to say if you intend to transfer "*.example.org"
 and the definition of the systems have not changed, but a profile above them has changed, the
 changes to that profile will also be transferred.
 
 In the case where objects are more recent on the local server, those changes will not be overridden locally.  
 
-Common data locations will be rsync'ed from the master server unless --omit-data is specified.
+Common data locations will be rsync'ed from the master server unless `--omit-data` is specified.
 
-To delete objects that are no longer present on the master server, use --prune.  Warning:  this will delete all object types not present on the remote server from the local server, and is recursive.   If you use prune, it is best to manage cobbler centrally and not expect changes made on the slave servers to be preserved.   It is not currently possible to just prune objects of a specific type.
+To delete objects that are no longer present on the master server, use `--prune`.  Warning:  this will delete all object types not present on the remote server from the local server, and is recursive.   If you use prune, it is best to manage cobbler centrally and not expect changes made on the slave servers to be preserved.   It is not currently possible to just prune objects of a specific type.
 
 ## Rebuilding Configurations
 
@@ -524,26 +535,21 @@ This should make all of the above make more sense, by showing real world example
 
 Import is a very useful command that makes starting out with cobbler very quick and easy.
 
-This example shows how to create a provisioning infrastructure from a distribution mirror or DVD ISO.
-Then a default PXE configuration is created, so that by default systems will PXE boot into 
-a fully automated install process for that distribution.
+This example shows how to create a provisioning infrastructure from a distribution mirror or DVD ISO. Then a default PXE configuration is created, so that by default systems will PXE boot into a fully automated install process for that distribution.
 
-You can use a network rsync mirror, a mounted DVD location, or a tree you have available
-via a network filesystem.
+You can use a network rsync mirror, a mounted DVD location, or a tree you have available via a network filesystem.
 
 Import knows how to autodetect the architecture of what is being imported, though to make sure things are named correctly, it's always a good idea to specify --arch.  For instance, if you import a distribution named "fedora8" from an ISO, and it's an x86_64 ISO, specify --arch=x86_64 and the distro will be named "fedora8-x86_64" automatically, and the right architecture field will also be set on the distribution object.  If you are batch importing an entire mirror (containing multiple distributions and arches), you don't have to do this, as cobbler will set the names for things based on the paths it finds.
 
     cobbler check
 
-    cobbler import --path=rsync://yourfavoritemirror.com/rhel/5/os/x86_64 --name=rhel5 --arch=x86_64
-
+    cobbler import --path=rsync://yourfavoritemirror.com/rhel/5/os/x86_64 
+      --name=rhel5 --arch=x86_64
     # OR 
-
     cobbler import --path=/mnt/dvd --name=rhel5 --arch=x86_64
-
     # OR (using an external NAS box without mirroring)
-
-    cobbler import --path=/path/where/filer/is/mounted --name=anyname --available-as=nfs://nfs.example.org:/where/mounted/
+    cobbler import --path=/path/where/filer/is/mounted --name=anyname \
+      --available-as=nfs://nfs.example.org:/where/mounted/
 
     # wait for mirror to rsync...
 
@@ -568,7 +574,8 @@ configuration and one for a database server.  Then, a machine is assigned to eac
 
     cobbler distro add --name=fc5 --kernel=/dir2/vmlinuz --initrd=/dir2/initrd.img
 
-    cobbler profile add --name=fc5webservers --distro=fc5-i386 --kickstart=/dir4/kick.ks --kopts="something_to_make_my_gfx_card_work=42 some_other_parameter=foo
+    cobbler profile add --name=fc5webservers --distro=fc5-i386 --kickstart=/dir4/kick.ks \
+      --kopts="something_to_make_my_gfx_card_work=42 some_other_parameter=foo
 
     cobbler profile add --name=rhel4u3dbservers --distro=rhel4u3 --kickstart=/dir5/kick.ks
 
@@ -587,13 +594,16 @@ that will auto install those repository configurations on provisioned systems us
 
     # set up your cobbler distros here.
 
-    cobbler repo add --mirror=http://mirrors.kernel.org/fedora/core/updates/6/i386/ --name=fc6i386updates
+    cobbler repo add  --name=fc6i386updates
+      --mirror=http://mirrors.kernel.org/fedora/core/updates/6/i386/
 
-    cobbler repo add --mirror=http://mirrors.kernel.org/fedora/extras/6/i386/ --name=fc6i386extras
+    cobbler repo add  --name=fc6i386extras
+      --mirror=http://mirrors.kernel.org/fedora/extras/6/i386/
 
     cobbler reposync
 
-    cobbler profile add --name=p1 --distro=existing_distro_name --kickstart=/etc/cobbler/kickstart_fc6.ks --repos="fc6i386updates fc6i386extras
+    cobbler profile add --name=p1 --distro=existing_distro_name \
+      --kickstart=/etc/cobbler/kickstart_fc6.ks --repos="fc6i386updates fc6i386extras
 
 ### Virtualization Examples
 
@@ -603,7 +613,8 @@ For Virt, be sure the distro uses the correct kernel (if paravirt) and follow si
 
 Specify reasonable values for the Virt image size (in GB) and RAM requirements (in MB):
 
-    cobbler profile add --name=virtwebservers --distro=fc7virt --kickstart=path --virt-file-size=10 --virt-ram=512 [...]
+    cobbler profile add --name=virtwebservers --distro=fc7virt \
+      --kickstart=path --virt-file-size=10 --virt-ram=512 [...]
 
 Define systems if desired.  koan can also provision based on the profile name.
 
