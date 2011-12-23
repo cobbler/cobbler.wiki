@@ -299,7 +299,7 @@ By default, the dhcp tag for all systems is "default" and means that in the DHCP
 
 Interface naming notes:
 
-* Additional interfaces can be specified (for example: eth1, or any name you like, as long as it does not conflict with any reserved names such as kernel module names) for use with the edit command. Defining VLANs this way is also supported, of you want to add VLAN 5 on interface eth0, simply name your interface eth0:5.
+* Additional interfaces can be specified (for example: eth1, or any name you like, as long as it does not conflict with any reserved names such as kernel module names) for use with the edit command. Defining VLANs this way is also supported; for example, to add VLAN 5 on interface eth0 simply name your interface eth0:5.
 
 * The process of installing a client system may apply one mapping of physical interfaces to names, but the subsequent booting of that client may apply a different mapping. This can significantly complicate the attempted specification of per-interface features. 
 
