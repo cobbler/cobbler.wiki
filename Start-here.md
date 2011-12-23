@@ -404,9 +404,9 @@ This option only works for http:// and ftp:// repositories, because it is powere
 
 ## Management Classes and Resources
 
-Cobbler can interface with external configuration management systems.  This is discussed elsewhere, in [Using cobbler with a configuration management system](Using cobbler with a configuration management system).
+Cobbler can interface with external configuration management systems (CMS).  This is discussed elsewhere, in [Using cobbler with a configuration management system](Using cobbler with a configuration management system).
 
-But it also has it own internal system, supporting two Resource types, packages and files, which are configured in that order. These resources are then grouped together via Management Classes, which are then linked to client profiles or systems. The fuller usage of this is discussed in the document [Built in configuration management](Built in configuration management).  What follows is an outline of setting up the server part of this system.
+But it also has its own internal CMS, supporting two Resource types, packages and files, which are configured in that order. These resources are then grouped together via Management Classes, which are then linked to client profiles or systems. The fuller usage of this is discussed in the document [Built in configuration management](Built in configuration management).  What follows is an outline of setting up the server part of this CMS.
 
     cobbler mgmtclass add --name=string --comment=string [--packages=list] [--files=list]
 
