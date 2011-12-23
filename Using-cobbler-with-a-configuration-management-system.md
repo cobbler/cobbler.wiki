@@ -1,11 +1,12 @@
-Provisioning systems with cobbler is just one part of the battle of system management. Cobbler has its own simple configuration management system (CMS) for templating config files and such built into its core: see
-[Built in Configuration Management](Built in configuration management).
+The initial provisioning of client systems with cobbler is just one component of their management. We also need to consider how to continue to manage them using a configuration management system (CMS). Cobbler can help you provision and introduce a CMS onto your client systems.
 
-But you will probably also want a way to manage machines when they are up, using a CMS such as puppet, cfengine, bcfg2, Chef, etc.  Cobbler can help you manage that framework and integrate it into your install environment.
+One option is cobbler's own lightweight CMS.  For that, see the document [Built in configuration management](Built in configuration management).
 
-Note that there are two independent "variables" here: the possible client operating systems and the possible CMSes.  We don't attempt to cover all details of all combinations; rather we illustrate the principles and give a small number of illustrative examples of particular OS/CMS combinations. Currently cobbler has better support for Redhat-based OSes and for Puppet so the current examples deal with this combination.
+Here we discuss the other option: deploying a CMS such as puppet, cfengine, bcfg2, Chef, etc. 
 
 Cobbler doesn't force you to chose a particular CMS (or to use one at all), though it helps if you do some things to link cobbler's profiles with the "profiles" of the CMS. This, in general, makes management of both a lot easier.
+
+Note that there are two independent "variables" here: the possible client operating systems and the possible CMSes.  We don't attempt to cover all details of all combinations; rather we illustrate the principles and give a small number of illustrative examples of particular OS/CMS combinations. Currently cobbler has better support for Redhat-based OSes and for Puppet so the current examples tend to deal with this combination.
 
 ## Background considerations
 
