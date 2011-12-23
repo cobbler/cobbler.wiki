@@ -395,7 +395,9 @@ This option only works for http:// and ftp:// repositories, because it is powere
 
 ## Management Classes and Resources
 
-Cobbler can perform some [Built in configuration management](Built in configuration management).  For this, Cobbler supports two resource types, packages and files, which are configured in that order. Resources are grouped together via Management Classes, which are then linked to client profiles or systems. 
+Cobbler can interface with external configuration management systems.  This is discussed elsewhere, in [Using cobbler with a configuration management system](Using cobbler with a configuration management system).
+
+But it also has it own internal system, supporting two Resource types, packages and files, which are configured in that order. These resources are then grouped together via Management Classes, which are then linked to client profiles or systems. The fuller usage of this is discussed in the document [Built in configuration management](Built in configuration management).
 
     cobbler mgmtclass add --name=string --comment=string [--packages=list] [--files=list]
 
