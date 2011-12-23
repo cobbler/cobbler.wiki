@@ -104,6 +104,8 @@ To import a distro from a DVD, mount the DVD to some mountpoint, say `/mnt`; you
 
 `--available-as`: ???
 
+See also the [Using cobbler import](Using cobbler import) document.
+
 ### cobbler distro
 
 To be explicit about a distro use the command:
@@ -195,7 +197,7 @@ Examples, with profile B inheriting from profile A:
  
 * If profile A has a `--virt-file-size=5` and B does not specify a size, B will use the value from A.
 
-`--server-override`: This should be useful only in limited circumstances.  If machines are on a subnet that cannot access the cobbler server using the name/IP as configured in the cobbler settings file, use this option to override that server name.   See also --dhcp-tag for configuring the next server and DHCP informmation of the system if you are also using Cobbler to help manage your DHCP configuration.
+`--server-override`: This should be useful only in limited circumstances.  If machines are on a subnet that cannot access the cobbler server using the name/IP as configured in the cobbler settings file, use this option to override that server name.   If you are using cobbler to manage your DHCP configuration, see also --dhcp-tag option for systems that configures the next-server and DHCP information.
 
 ### Options specific to virtualisation
 
@@ -237,9 +239,7 @@ The 'system' subcommand offers a wide variety of control of network details.  To
 
 `--name`: Assign a name to this system.  Usually this will be the simple, unqualified hostname. If the name looks like a MAC address or an IP, the value will also implicitly be used for either `--mac` or `--ip` of the first interface, respectively.   However, iti s usually better not to rely on this behaviour, but rather to give a descriptive name.
 
-A system created with name "default" has special semantics.  If a default system object exists, it sets all undefined systems to PXE to a specific profile.  Without a "default" system name created, PXE will fall through to local boot for unconfigured systems.
-
-When using "default" name, don't specify any options other than `--profile`; they won't be used.
+A system created with name "default" has special semantics.  If a default system object exists, it sets all undefined systems to PXE to a specific profile.  Without a "default" system name created, PXE will fall through to local boot for unconfigured systems. When using "default" name, don't specify any options other than `--profile`; they won't be used.
 
 `--profile`: The profile with which this client system is to be associated.
 
@@ -265,13 +265,9 @@ Other points:
 
 * To control the default PXE behavior for an entire subnet, this field can also be passed in using CIDR notation.  If --ip is CIDR, do not specify any other arguments other than --name and --profile.  When using such notation don't specify any options other than `--name` and `--profile`;  they won't be used.
 
-`--dns-name`: If using the advanced [DNS management](DNS management) feature, use this to define a fully qualified hostname for the system to receive from DNS.
+`--dns-name`: If using the advanced [DNS management](DNS management) feature, use this to define a fully qualified hostname for the system to receive from DNS. This is a per-interface parameter.  If you have multiple interfaces (for instance multi-homed, or in a DMZ) it may be different for each interface.
 
-This is a per-interface parameter.  If you have multiple interfaces (for instance multi-homed, or in a DMZ) it may be different for each interface.
-
-`--gateway` and `--subnet`: If you are using static IP configurations and the interface is flagged `--static=1`, these will be applied.
-
-Subnet is a per-interface parameter.  Because of the way gateway is stored on the installed OS, gateway is a global parameter.  You may use `--static-routes` for per-interface customizations.
+`--gateway` and `--subnet`: If you are using static IP configurations and the interface is flagged `--static=1`, these will be applied. While 'gateway' applies across all the interfaces, 'subnet' is settable per-interface.  You may use `--static-routes` for per-interface customizations.
 
 `--hostname`: This field corresponds to the hostname set in the installed system's `/etc/sysconfig/network file`.  It is not per-interface. This has no bearing on DNS, even when manage_dns is enabled.  Use --dns-name instead for that feature.
 
@@ -279,7 +275,7 @@ Subnet is a per-interface parameter.  Because of the way gateway is stored on th
 
 `--static-routes`: A per-interface, space-delimited list of ip/mask:gateway routing information in that format.
 
-`--virt-bridge`: (On only virtual clients.) While `--virt-bridge` is present in the profile object, this system specification is on an interface-by-interface basis.   For instance it would be possible to have `--virt-bridge0=xenbr0` and `--virt-bridge1=xenbr1`.  If not specified in cobbler for each interface, koan will use the value as specified in the profile for each interface, which may not always be what is intended, but will be sufficient in most cases.
+`--virt-bridge`: (Only on virtual clients.) While `--virt-bridge` is present in the profile object, this system specification is on an interface-by-interface basis.   For instance it would be possible to have `--virt-bridge0=xenbr0` and `--virt-bridge1=xenbr1`.  If not specified in cobbler for each interface, koan will use the value as specified in the profile for each interface, which may not always be what is intended, but will be sufficient in most cases.
 
 `--kickstart`: While it is recommended that the --kickstart parameter is only used within for the "profile add" command, there are limited scenarios when an install base switching to cobbler may have legacy kickstarts created on a per-system basis (one kickstart for each system, nothing shared) and may not want to immediately make use of the cobbler templating system.  This allows specifying a kickstart for use on a per-system basis.  Creation of a parent profile is still required.  If the kickstart is a filesystem location, it will still be treated as a cobbler template.
 
