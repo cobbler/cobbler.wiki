@@ -16,17 +16,26 @@ Cobbler uses a tiered concept of Distributions, Profiles, Systems, and (optional
 
 * Images are a catch-all concept for things that do not play nicely in the "distribution" category.  Most users will not need these records initially and these are described later in the document.
 
-## Command-line and web interface
+## Command-line, web interface and API
 
-The `cobbler` command is run on the cobbler server and looks like:
+The `cobbler` command is run on the cobbler server and looks like either:
 
-    cobbler command [subcommand] [--arg1=value1] [--arg2=value2]
+    cobbler object command [--arg1=value1] [--arg2=value2]
+    # for example
+    cobbler system edit --name=workstation1 --kickstart=/path/to/kick.ks
 
-This is required for initial configuration, in particular "cobbler check" and "cobbler import", and for the repo mirroring features.
+or:
+
+    cobbler command [--arg1=value1] [--arg2=value2]
+    # for example
+    cobbler check
+    cobbler import --name=rhel56 --path=/mnt
+
+The command line is required for initial configuration, in particular "cobbler check" and "cobbler import", and for the repo mirroring features.
 
 There is also a [Cobbler web interface](Cobbler web interface) which can be used for subsequent day-to-day operation of Cobbler.
 
-For the truly adventurous, there is also [XMLRPC](XMLRPC) API.
+For the truly adventurous, there is the [XMLRPC](XMLRPC) API.
 
 ## Getting started: a simple workflow
 
