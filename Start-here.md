@@ -148,7 +148,7 @@ arguments appropriately.   Support for other types of distributions is possible 
 
 The file used for the answer file, regardless of the breed setting, is the value used for --kickstart when creating the profile.  In other words, if another distro calls their answer file something other than a "kickstart", the kickstart parameter still governs where that answer file is. 
 
-`--os-version`: Generally this field can be ignored.   It is intended to alter some hardware setup for virtualized instances when provisioning guests with koan.  The valid options for --os-version vary depending on what is specified for --breed.  If you specify an invalid option, the error message will contain a list of valid os versions that can be used.  If you do not know the os version or it does not appear in the list, omitting this argument or using "other" should be perfectly fine.  Largely this is needed to support older distributions in virtualized settings, such as "rhel2.1", one of the OS choices if the breed is set to "redhat".  If you do not encounter any problems with virtualized instances, this option can be safely ignored.
+`--os-version`: Generally this field can be ignored, or set to "other".  It is intended to alter some hardware set-up for virtualized instances when provisioning guests with koan, chiefly with older distributions, such as "rhel2.1" (one of the OS choices if the breed is set to "redhat"). The valid values depend on `--breed`.  If you specify an invalid value, the error message will contain a list of valid values.
 
 `--owners`: Users with small sites and a limited number of admins can probably ignore this option.  All cobbler objects (distros, profiles, systems, and repos) can take a --owners parameter to specify what cobbler users can edit particular objects.  This only applies to the Cobbler WebUI and XMLRPC interface, not the "cobbler" command line tool run from the shell.  Furthermore, this is only respected by the "authz_ownership" module which must be enabled in `/etc/cobbler/modules.conf`.  The value for `--owners` is a space seperated list of users and groups as specified in `/etc/cobbler/users.conf`.  For more information see the users.conf file as well as the Cobbler Wiki.  In the default Cobbler configuration, this value is completely ignored, as is users.conf. 
 
@@ -174,7 +174,7 @@ A profile associates a distribution to additional specialized options, such as a
 
 ### Options common with "distro"
 
-Most of the "cobbler distro" options, except "arch" and "breed", are also valid here.
+Most of the "cobbler distro" options, except `--arch` and `--breed`, are also valid here.
 
 ### Further options
 
