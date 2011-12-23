@@ -268,7 +268,7 @@ Other points:
 
 `--dns-name`: If using the advanced [DNS management](DNS management) feature, use this to define a fully qualified hostname for the system to receive from DNS. This is a per-interface parameter.  If you have multiple interfaces (for instance multi-homed, or in a DMZ) it may be different for each interface.
 
-`--gateway` and `--subnet`: If you are using static IP configurations and the interface is flagged `--static=1`, these will be applied. While 'gateway' applies across all the interfaces, 'subnet' is settable per-interface.  You may use `--static-routes` for per-interface customizations.
+`--gateway` and `--subnet`: If you are using static IP configurations and the interface is flagged `--static=1`, these will be applied. While 'gateway' applies across all the interfaces, 'subnet' is applied per-interface.  You may use `--static-routes` for per-interface customizations.
 
 `--hostname`: This field corresponds to the hostname set in the installed system's `/etc/sysconfig/network file`.  It is not per-interface. This has no bearing on DNS, even when manage_dns is enabled.  Use --dns-name instead for that feature.
 
