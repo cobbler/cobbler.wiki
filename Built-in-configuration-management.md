@@ -63,5 +63,5 @@ some other variable in cobbler, the result of template rendering will be differe
 
 ## Possible future developments
 
-* Serving and running scripts via `--update-files` (probably staging them through them to "/var/spool/koan").
+* Serving and running scripts via `--update-files` (probably staging them through "/var/spool/koan").
 * Auto-detection of the server name if `--ip` is registered.
