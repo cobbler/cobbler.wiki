@@ -1,4 +1,4 @@
-_This document has been created from the original cobbler manpage and is in the process of being split into a few subtopics.  If you do not find the info you want here, check out the pages index of the Wiki, or the rest of the [User Documentation](User Documentation) page._
+_This document has been created from the original cobbler man page and is in the process of being split into a few subtopics.  If you do not find here the information you want, check the 'Pages' index of the Wiki, or the [User Documentation](User Documentation) pages._
 
 Cobbler enables and manages the provisioning of operating systems (OSes) from a central server onto multiple client machines. A significant advantage is that it glues together many disjoint technologies and concepts. So the user, typically a systems administrator, is freed to concentrate more on what needs to be done, and less on how it is done.
 
