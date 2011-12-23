@@ -1,23 +1,24 @@
 ### Cobbler web interface
 
-With the WebUI, you can:
+With the web user interface (WebUI), you can:
 
   * View all of the cobbler objects and the settings
-  * Add a system, distro, profile, or system
-  * Delete any of the same
+  * Add and delete a system, distro, profile, or system
   * Run the equivalent of a "cobbler sync"
-  * Edit kickstart files (if in /etc/cobbler or /var/lib/cobbler/kickstarts)
+  * Edit kickstart files (which must be in `/etc/cobbler` and `/var/lib/cobbler/kickstarts`)
 
-You can't (yet):
+You cannnot (yet):
 
   * Auto-Import media
   * Auto-Import a rsync mirror of install trees
   * Do a "cobbler reposync" to mirror or update yum content
-  * Do a "cobbler validateks" (yet?)
+  * Do a "cobbler validateks"
 
-So basically, the WUI is extremely helpful, but for basic bootstrapping you'll need the CLI.  And maybe occasionally for rare command sequences.
+The WebUI can be very good for day-to-day configuring activities, but the CLI is still required for basic bootstrapping and certain other activities.
 
-Who logs in and what they can access is up to you.  See the [Web Authentication](Web Authentication) and [Web Authorization](Web Authorization) if you're very curious, but most people will want the default options.
+The WebUI is intended to be self-explanatory and contains tips and explanations for nearly every field you can edit.  It also contains links to additional documentation, including the Cobbler manpage documentation in HTML format.
+
+Who logs in and what they can access is controlled by [Web Authentication](Web Authentication) and [Web Authorization](Web Authorization). The default options are mostly good for getting started, but for safety reasons the default authentication is "denyall" so you will at least need to address that.
 
 ### Basic Setup
 
@@ -44,25 +45,27 @@ Who logs in and what they can access is up to you.  See the [Web Authentication]
     /sbin/service cobblerd restart  
     /sbin/service httpd restart
 
-6. If using SELinux, you may also need to set the following if you don't have it configured as such already, so that the WebUI can connect with the CobblerXmlrpc to make everything work:
+6.  If you use SELinux, you may also need to set the following, so that the WebUI can connect with the [XMLRPC](XMLRPC):
 
     setsebool -P httpd_can_network_connect true
 
 
 ### Basic setup (2.2.x and higher)
 
-In addition to the steps above, cobbler 2.2.x has a requirement for mod_wsgi which when installed via EPEL will be disabled by default. If you try to start httpd you will see the following:
+In addition to the steps above, cobbler 2.2.x has a requirement for `mod_wsgi` which, when installed via EPEL, will be disabled by default. Attempting to start httpd will result in:
 
-    Invalid command 'WSGIScriptAliasMatch', perhaps misspelled or defined by a module not included in the server configuration
+    Invalid command 'WSGIScriptAliasMatch', perhaps misspelled \
+      or defined by a module not included in the server configuration
 
-You can enable this module by editing /etc/httpd/conf.d/wsgi.conf and un-commenting the "LoadModule wsgi_module modules/mod_wsgi.so" line.
+You can enable this module by editing `/etc/httpd/conf.d/wsgi.conf` and un-commenting the "LoadModule wsgi_module modules/mod_wsgi.so" line.
 
 ### Next steps
 
-
-It's set up!  Now visit the following URL and log in with the password you provided above.
+It should be ready to go.  From your web browser visit the URL on your bootserver that resembles:
 
     https://bootserver.example.com/cobbler/web
+
+and log in with the username (usually cobbler) and password that you set earlier.
 
 Should you ever need to debug things, see the following log files:
 
@@ -71,19 +74,15 @@ Should you ever need to debug things, see the following log files:
 
 ### Further setup
 
-Cobbler authenticates all Web UI logins through `cobblerd`, which uses a configurable authentication mechanism.  In modules.conf above, you've chosen to use the authn_configfile module, which uses digest files, so you'll want to edit the digest file that module uses to set up your users.  
-
-Add remote users by running the following:
+Cobbler authenticates all WebUI logins through `cobblerd`, which uses a configurable authentication mechanism.  You may wish to adjust that for your environment.  For instance, if in `modules.conf` above you choose to stay with the authn_configfile module, you may want to add your system administrator usernames to the digest file:
 
     htdigest /etc/cobbler/users.digest "Cobbler" <username>
 
-You will want to run this for the username cobbler to replace the default username, or otherwise add a new account and delete the "cobbler" line from the file.
+You may also want to refine for authorization settings.
 
-You're using authz_allowall for authorization, which means any user with a username/password has full control over cobbler actions. For more details, see CustomizableSecurity.  Most likely those settings are fine for starters.
+### Rewrite Rule for secure-http
 
-### Rewrite Rule
-
-If you would like to force access to the WebUI through https, you can use the following rewrite rule (for instance, at the bottom of ssl.conf):
+To redirect access to the WebUI via https on an Apache webserver, you can use the following rewrite rule, probably at the end of Apache's `ssl.conf`:
 
     ### Force SSL only on the WebUI
     <VirtualHost *:80>
@@ -92,7 +91,3 @@ If you would like to force access to the WebUI through https, you can use the fo
            RewriteRule ^(.*) https://%{SERVER_NAME}/%{REQUEST_URI} [R,L]
        </LocationMatch>
     </VirtualHost>
-
-### You're Done
-
-Play around with the Web UI and you should find it to be very self explanatory.  The WebUI contains tooltips and explanations for nearly every field you can edit and is intended to be fairly self explanatory.  For things that are not, it contains links to additional documentation -- including the Cobbler manpage documentation in HTML format.
