@@ -1,8 +1,8 @@
-### Managing DNS with BIND or Dnsmasq
+# DNS Management
 
-Cobbler can manage DNS automatically by using templates.   It supports either dnsmasq (which also provides DHCP) or BIND.  Most folks will probably want to choose bind.
+You may want cobbler to manage the DNS entries of its client systems.  Cobbler can do so automatically by using templates.  It currently supports either dnsmasq (which also provides DHCP) or BIND.
 
-To select using BIND, your /etc/cobbler/modules.conf should contain:
+To use BIND, your `/etc/cobbler/modules.conf` should contain:
 
     [dns]
     module = manage_bind
@@ -10,9 +10,7 @@ To select using BIND, your /etc/cobbler/modules.conf should contain:
     [dhcp]
     module = manage_isc
 
-If you're using dnsmasq, it will look like this:
-
-
+To use dnsmasq, it should contain:
 
     [dns]
     module = manage_dnsmasq
@@ -20,53 +18,48 @@ If you're using dnsmasq, it will look like this:
     [dhcp]
     module = manage_dnsmasq
 
+You should not try to mix these.
 
-
-Please note this just selects your chosen management module, the flag that enables it is in /etc/cobbler/settings:
-
-
+You also need to enable such management; this is done in `/etc/cobbler/settings`:
 
     manage_dns: 1
 
-    
+You will need to ensure that the software package itself has been installed;  "cobbler check" will verify this.
 
-Since bind or dnsmasq is a soft-dependency you must install it yourself.  ''cobbler check'' will complain if you attempt to use DNS management without installing the required package.
+## BIND considerations
 
-### For BIND only: Restricting Zone Scope
-
-You must define the zones to be managed by defining the manage_forward_zones and manage_reverse_zones options in the settings file.  The items listed in these values will directly map into zone files.  Hosts will go into their "best fit" as far as zone files.  To illustrate this:
-
-If my settings looked like this:
-
-
-    manage_forward_zones: ['foo.example.com', 'bar.foo.example.com']
-
-
-The host 'baz.bar.foo.example.com' would go into the
-'bar.foo.example.com' zone whereas the host 's1.foo.example.com' would
-go into the 'foo.example.com' zone.
-
-This only applies to BIND, dnsmasq works differently and everything just goes into the template.
-
-### BIND Specific:  Default and Zone-specific Templating
-
-Cobbler will use /etc/cobbler/bind.template and /etc/cobbler/zone.template as a starting point for the named.conf and individual zone files, respectively.  You may drop zone-specific template files in /etc/cobbler/zone_templates/ which will override the default.  For example, if you have a zone 'foo.example.com', you may create /etc/cobbler/zone_templates/foo.example.com which will be used in lieu of the default /etc/cobbbler/zone.template when generating the zone for foo.example.com.  This can be useful to define zone-specific records such as MX, CNAME, SRV, and TXT.
-
-All template files must be user edited for the user's particular networking environment.  Read the file and understand how BIND works before proceeding.
-
-The named.conf file as well as all zone files will be updated each time ''cobbler sync'' is run, and not until then, so it is important to remember to use ''cobbler sync'' when using this feature.
-
-### BIND Specific: Misc
-
-Note that your system interface(s)'''MUST''' have a --dns-name set in order for it to be considered for inclusion in the zone files.  You can set a different --dns-name on multiple interfaces on the same system and they will each get their own respective entries.  If 'cobbler system report' shows that your dns-name is unset, you must set it (e.g. cobbler system edit --name foo.example.com --dns-name foo.example.com).
-
-The serial on the zone files is the UNIX epoch time (e.g. seconds since 1970-01-01 00:00:00 UTC).  Be aware of this because records wont propagate if your clock is set back (and thus your serials stop rolling forward).
-
-### BIND Specific: Examples
-
-This is an example of how to use the options in the settings file (Note the reverse zones are NOT in arpa-notation, this is a common gotcha):
-
+In `/etc/cobbler/settings` you will need entries resembling the following:
 
     manage_forward_zones: ['foo.example.com', 'bar.foo.example.com']
 
     manage_reverse_zones: ['10.0.0', '192.168', '172.16.123']
+
+Note that the reverse zones are in simple IP ordering, not in BIND-style "0.0.10.in-addr.arpa".
+
+(??? CIDR for non-octet netmask ???)
+
+### Restricting Zone Scope
+
+DNS hostnames will be put into their "best fit" zone.  Continuing the above illustration, example hosts would be placed as follows:
+
+* `baz.bar.foo.example.com` as host `baz` in zone `bar.foo.example.com`
+* `fie.foo.example.com` as host `fie` in `foo.example.com`
+* `badsub.oops.foo.example.com` as host `badsub.oops` in `foo.example.com`
+
+### Default and zone-specific templating
+
+Cobbler will use `/etc/cobbler/bind.template` and `/etc/cobbler/zone.template` as a starting point for BIND's `named.conf` and individual zone files, respectively.  You may drop zone-specific template files into the directory `/etc/cobbler/zone_templates/` which will override the default.  For example, if you have a zone 'foo.example.com', you may create `/etc/cobbler/zone_templates/foo.example.com` which will be used in lieu of the default `/etc/cobbbler/zone.template` when generating that zone.  This can be useful to define zone-specific records such as MX, CNAME, SRV, and TXT.
+
+All template files must be user edited for the local networking environment.  Read the file and understand how BIND works before proceeding.
+
+BIND's `named.conf` file and all zone files will be updated only when "cobbler sync" is run, so it is important to remember to use it.
+
+### Other
+
+Note that your client's system interfaces _must_ have a `--dns-name` set to be considered for inclusion in the zone files.  If "cobbler system report" shows that your `--dns-name` is unset, it can be set by:
+
+    cobbler system edit --name=foo.example.com --dns-name=foo.example.com
+
+You can set a different such name per interface and each will get its own respective DNS entry.
+
+The serial number on the zone files is the cobbler server's UNIX epoch time, that is, seconds since 1970-01-01 00:00:00 UTC. If, very unusually, your server's time resets backwards, your zone serial numbers will decrease, and the zones will not propagate.
