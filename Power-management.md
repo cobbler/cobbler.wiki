@@ -18,7 +18,7 @@ dependency on that OS for newer versions).
     bullpap
     wti
     apc_snmp
-    ether-wake
+    ether_wake
     ipmilan
     drac
     ipmitool
