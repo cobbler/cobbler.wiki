@@ -24,7 +24,7 @@ You can now run cobbler commands and access the web interface at /cobbler.
 
 It should go without saying, but do not develop for cobbler on your main deployment server.  Develop on a production box.
 
-== Testing Your Development Environment Is Ready ==
+### Testing Your Development Environment Is Ready
 
    sudo service cobblerd restart
    sudo service httpd restart
@@ -37,7 +37,7 @@ If you encounter a message about apache not running or proxying cobblerd, it cou
 
 You should now be good to go.
 
-== Debugging ==
+### Debugging
 
 If you need to debug a remote process, epdb provides some very nice capabilities beyond the standard python debugger, just insert a "import epdb; epdb.serve()" in your command line, and from the console:
 
