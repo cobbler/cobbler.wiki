@@ -1,6 +1,6 @@
 Check out cobbler from git, all work should be done against the master branch, unless we decide to cherry-pick bugfixes back to previous releases to do releases for critical bugs.
 
-=== Setup ===
+### Setup
 
 If using CentOS, install the appropriate EPEL rpm.  
 
