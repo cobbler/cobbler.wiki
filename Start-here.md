@@ -130,13 +130,9 @@ To be explicit about a distro use the command:
     
 `--initrd`: An absolute filesystem path to a initrd image.
    
-`--kopts`: Sets kernel command-line arguments that the distro, and profiles/systems dependent on it, will use on the client during its installation.  To remove a kernel argument that may be added by a higher cobbler object
-(or in the global settings), you can prefix it with a "!".
+`--kopts`: Sets kernel command-line arguments that the distro, and profiles/systems dependent on it, will use on the client during its installation.  To ensure the absence of a value that would otherwise be inherited from a higher-level cobbler object or the global settings you can prefix it with a "!".  The example below passes the arguments "foo=bar baz=3 asdf" but will make sure that a potentially inherited "gulp" not included. Note the use of single, not double, quotes to prevent a shell such as bash from itself attempting its own interpretation of the "!".
 
-    Example: --kopts="foo=bar baz=3 asdf !gulp"
-
-This example passes the arguments "foo=bar baz=3 asdf" but will make sure "gulp" is not passed even
-if it was inherited from a level higher up in the cobbler configuration.
+    Example: --kopts='foo=bar baz=3 asdf !gulp'
 
 `--kopts-post`: Like --kopts, but governs kernel options on the OS that is ultimately installed.  The syntax is exactly the same.  This requires some special snippets to be found in your [Kickstart
 template](kickstart templating) in order for this to work.
