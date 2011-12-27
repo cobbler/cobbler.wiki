@@ -1,26 +1,8 @@
-## Cobbler's DHCP Features
+# DHCP Management
 
-### About
+You may want cobbler to manage the DHCP entries of its client systems. It currently supports either ISC DHCP or dnsmasq (which, despite the name, supports DHCP). Cobbler also has the ability to handle [DNS Management](DNS Management).
 
-Cobbler can optionally help configure a DHCP setup, to make sure
-that specific systems (specified by MAC address) get assigned to
-specific IP addresses. This is also very useful when paired with
-[ManageDns](Dns Management) as a second step. This feature
-is a good fit if you are controlling DHCP for a lab/datacenter and
-do not require outside DHCP, and want to run DHCP from the same
-server where you are running Cobbler.
-
-### What's Supported
-
-Currently cobbler can help generate a ISC DHCP configuration
-(package name: dhcpd) it can also alternatively use dnsmasq.
-DNSmasq is a bit confusing because it does DHCP and DNS at the same
-time. You can choose to use the DHCP management features with ISC
-and not use Cobbler to manage DNS at all. That's ok ... using both
-in conjunction, however, is fairly powerful.
-
-/etc/cobbler/modules.conf needs to look like this to select that we
-want to use BIND for DNS and ISC dhcpd for DHCP.
+To use ISC, your `/etc/cobbler/modules.conf` should contain:
 
     [dns]
     module = manage_bind
@@ -28,8 +10,7 @@ want to use BIND for DNS and ISC dhcpd for DHCP.
     [dhcp]
     module = manage_isc
     
-
-OR, to use dnsmasq:
+To use dnsmasq, it should contain:
 
     [dns]
     module = manage_dnsmasq
@@ -37,69 +18,43 @@ OR, to use dnsmasq:
     [dhcp]
     module = manage_dnsmasq
 
-Don't mix and match the two.
+You should not try to mix these.
 
-This doesn't turn them on, this just selects your management module
-choices. To enable DHCP management, go into /etc/cobbler/settings
-and set the following:
+You also need to enable such management; this is done in `/etc/cobbler/settings`:
 
     manage_dhcp: 1
 
-### When To Enable DHCP Management
+## When To Enable DHCP Management
 
-If you are running on a larger network, most likely DHCP already
-exists. Cobbler managing DHCP, though, may be very appropriate for
-labs or other situations where admins can already control their
-DHCP. For all of this to work, cobbler must be running on the DHCP
-server. If you have an existing configuration of things that
-cobbler shouldn't be managing, you can copy them into your
-/etc/cobbler/dhcp.template
+DHCP is closely related to PXE-based installation.  If you are maintaining a database of your systems and what they run, it can make sense also to manage hostnames and IP addresses. Controlling DHCP from Cobbler can coordinate all this. This capability is a good fit if you can control DHCP for a lab or datacenter and want to run DHCP from the same server where you are running Cobbler. If you have an existing configuration of things that cobbler shouldn't be managing, you can copy them into your `/etc/cobbler/dhcp.template`.
 
-### What If I Don't Want This?
+The default behaviour is for cobbler _not_ to manage your DHCP infrastructure. Make sure that in your existing `dhcp.conf` the next-server entry and filename information are correct to serve up pxelinux.0 to the machines that want it (for the case of bare metal installations over PXE).
 
-It's fine to not have Cobbler manage your DHCP infrastructure. In
-fact, it's the default behavior. If you want PXE to work in this
-case, just make sure that the next-server entry in your dhcp.conf,
-as well as the filename information is correct to serve up
-pxelinux.0 to the machines that want it (if you care about bare
-metal installations over PXE).
+## Setting up
 
-The idea in having cobbler manage DHCP is that it's closely related
-to PXE installation, and if we're maintaing a database about what
-systems we have and what they run, it makes sense to keep track of
-(and control) hostnames and IP's as well. Controlling DHCP from
-Cobbler makes this possible -- and it's one less thing the
-administrator has to configure.
+### ISC considerations
 
-### Enabling DHCP Management
+The master DHCP file when run from cobbler is `/etc/cobbler/dhcp.template`, not the more usual `/etc/dhcpd.conf`. Edit this template file to suit your environment; this is mainly just making sure that the DHCP information is correct. You can also include anything you may have had from an existing setup.
 
-Change /etc/cobbler/settings so that manage\_dhcp has the value of
-1.
+### DNSMASQ considerations
 
-Edit /etc/cobbler/dhcp.template to taste -- mainly just making sure
-that the DHCP information is correct. You can add whatever else you
-want to that file, including anything you may have had from an
-existing setup.
+If using dnsmasq, the template file is `/etc/cobbler/dnsmasq.template` but it basically works as for ISC (above). Remember that dnsmasq also provides DNS.
 
-If using dnsmasq, the template file is different, it's
-/etc/cobbler/dnsmasq.template -- but basically works in the same
-way. Remember, dnsmasq also provides DNS at the same time.
-
-### How It Works
+## How It Works
 
 Suppose the following command is given:
 
     cobbler system add --name=AA:BB:CC:DD:EE:FF --ip=192.168.1.1
 
-That will take the template file in /etc/cobbler/dhcp.template,
-fill in the appropriate fields, and generate a configuration that
-ensures that when AA:BB:CC:DD:EE:FF asks for an IP, it gets
-192.168.1.1. The part to specify the address is not required, DHCP
-knows how to assign something within the configured range as well.
+That will take the template file in `/etc/cobbler/dhcp.template`, fill in the appropriate fields, and generate a fuller configuration file `/etc/dhcpd.conf` that includes this machine, and ensures that when AA:BB:CC:DD:EE:FF asks for an IP, it gets 192.168.1.1. The `--ip=...` specification is optional; DHCP can make dynamic assignments within a configured range.
 
-### Itaniums
+To make this active, run:
 
-These are complicated and special -- more so than the other arches,
+    cobbler sync
+
+## Itaniums
+
+These are complicated and special -- more so than the other architectures,
 because their bootloader is not as intelligent. In order to PXE an
 Itanium correctly, one has to provide a "filename" value that
 references elilo, not pxelinux. Thankfully cobbler knows how to do
@@ -123,15 +78,11 @@ dhcpd.
 
 ## Static IPs
 
-Lots of users will deploy with DHCP for PXE purposes and then use
-the Anaconda installer to configure static networking. For this,
-you do not have to use the [Dhcp Management](Dhcp Management)
-feature, all you need to do is make sure your DHCP network config
-provides a dynamic range, and then configure the interfaces on each
-system object appropriately, making sure the MACs are all entered
-in and the interfaces are flagged as static. Cobbler's default
-[Kickstart Snippets](Kickstart Snippets) will handle
-the rest.
+Lots of users will deploy with DHCP for PXE purposes and then use the Anaconda installer or other mechanism to configure static networking.  For this, you do not need to use this DHCP Management feature. Instead you can configure your DHCP to provide a dynamic range, and configure the static addresses by other mechanisms.
+
+For instance `cobbler system ...` can set each interface.  Cobbler's default [Kickstart Snippets](Kickstart Snippets) will handle the rest.
+
+Alternatively, if your site uses a [Configuration Management System](Using cobbler with a configuration management system) that might be suitable for such configuration.
 
 ## If You Don't Have Any DHCP
 
