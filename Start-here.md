@@ -186,7 +186,7 @@ If this parameter is not provided, the kickstart file will default to `/var/lib/
 
 The recommended directory for kickstart files is `/var/lib/cobbler/kickstarts`.  This is also where the [Cobbler web interface](Cobbler web interface) will put them.
 
-`--nameservers`: If your nameservers are not provided by DHCP, you can specify a space-separated list of addresses to configure installed clients to use them (provided the kickstarts used are installed on a per-system basis).   Users with DHCP setups should not need to use this option.
+`--nameservers`: If your nameservers are not supplied by DHCP, you can specify a space-separated list of addresses to configure installed clients to use them (provided the kickstarts used are installed on a per-system basis).   Users with DHCP setups should not need to use this option.
 
 `--repos`: This is a space-separated list of all the repos (created with "cobbler repo add" and updated with "cobbler reposync") that this profile can make use of during kickstart installation.  An example might be `--repos="fc6i386updates fc6i386extras"` if the profile wants to access these two mirrors that are already mirrored on the cobbler server.  Repo management is described in greater depth later in the manpage.
 
@@ -200,7 +200,7 @@ Examples, with profile B inheriting from profile A:
  
 * If profile A has a `--virt-file-size=5` and B does not specify a size, B will use the value from A.
 
-`--server-override`: This should be useful only in limited circumstances.  If machines are on a subnet that cannot access the cobbler server using the name/IP as configured in the cobbler settings file, use this option to override that server name.   If you are using cobbler to manage your DHCP configuration, see also --dhcp-tag option for systems that configures the next-server and DHCP information.
+`--server-override`: This should be useful only in limited circumstances.  If machines are on a subnet that cannot access the cobbler server using the name/IP as configured in the cobbler settings file, use this option to override that server name.   If you are using cobbler for your [DHCP management](DHCP management), see also --dhcp-tag option.
 
 ### Options specific to virtualisation
 
@@ -258,7 +258,7 @@ It is highly recommended to register your MAC-addresses in Cobbler if you are us
 
 A feature in `/etc/cobbler/settings` can automatically add new system records when it finds profiles being provisioned on hardware it has seen before.  This may help if you do not have a report of all the MAC addresses in your datacenter/lab configuration.
 
-`--ip`: If cobbler is configured to generate a DHCP configuration (see advanced section), use this setting to define a specific IP for this system in DHCP.  Omitting it will result in no [DHCP management](DHCP management) for this particular system.
+`--ip`: If you are using cobbler for your [DHCP management](DHCP management), use this setting to define a specific IP for this system in DHCP.  Omitting it will result in no DHCP management for this particular system.
 
 Other points:
 
@@ -291,7 +291,7 @@ standard PXE.  This will allow the system to fall back to default PXE boot behav
 
 `--repos-enabled`: If set true, koan can reconfigure repositories after installation. See [Manage yum repos](Manage yum repos).
 
-`--dhcp-tag`: If you are setting up a PXE environment with multiple subnets/gateways, and are using cobbler to manage a DHCP configuration, you will probably want to use this option.  If not, it can be ignored.
+`--dhcp-tag`: If you are setting up a PXE environment with multiple subnets/gateways, and are using cobbler for your [DHCP management](DHCP management), you will probably want to use this option.  If not, it can be ignored.
 
 By default, the dhcp tag for all systems is "default" and means that in the DHCP template files the systems will expand out where $insert_cobbler_systems_definitions is found in the DHCP template.  However, you may want certain systems to expand out in other places in the DHCP config file.  Setting --dhcp-tag=subnet2 for instance, will cause that system to expand out where $insert_cobbler_system_definitions_subnet2 is found, allowing you to insert directives to specify different subnets (or other parameters) before the DHCP configuration entries for those particular systems.
 
