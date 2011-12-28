@@ -96,7 +96,7 @@ Try it.  Go to "workstation1" and attempt to boot it over the network.
 
 ## Adding Distributions
 
-This first step is to add a distribution record, a "distro", to the cobbler configuration on the server.  There are two options: import one from an rsync mirror, DVD, NFS, or filesystem tree or explicitly add one.  The "import" option is much easier; imported mirrors also save time during install since they don't have to hit external install sources.
+This first step is to add a distribution record, a "distro", to the cobbler configuration on the server in preparation for potential clients of that distribution.  There are two options: import one from a DVD, an rsync mirror, NFS or filesystem tree, or explicitly add one.  The "import" option is much easier; imported mirrors also save time during install since they don't have to hit external install sources.
 
 ### cobbler import
 
