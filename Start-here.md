@@ -297,13 +297,13 @@ By default, the dhcp tag for all systems is "default" and means that in the DHCP
 
 ### Handling multiple network interfaces
 
-`--interface`: By default flags like --ip, --mac, --dhcp-tag, --dns-name, --subnet, --virt-bridge, and --static-routes operate on the first network interface defined for a system (on Redhat-like systems, typically eth0).  However, cobbler supports an arbitrary number of interfaces.  Using --interface=eth1 for instance, will allow creating and editing of a second interface.  
+`--interface`: By default, flags such as `--ip`, `--mac`, `--dhcp-tag`, `--dns-name`, `--subnet`, `--static-routes` and `--virt-bridge` operate on the first network interface defined for a system.  But cobbler also supports an arbitrary number of interfaces.  For example, on Redhat systems, for which the default interface is "eth0", specifying `--interface=eth1` makes the relevant subsequent command-line arguments refer to "eth1".
 
 Interface naming notes:
 
-* Additional interfaces can be specified (for example: eth1, or any name you like, as long as it does not conflict with any reserved names such as kernel module names) for use with the edit command. Defining VLANs this way is also supported; for example, to add VLAN 5 on interface eth0 simply name your interface eth0:5.
+* Additional interfaces can be specified for use with the edit command. You may use any name you wish, for example, "eth1", so long as it does not conflict with any reserved names such as kernel module names. Defining VLANs this way is also supported; for example, to add VLAN 5 on interface eth0 name your interface "eth0:5".
 
-* The process of installing a client system may apply one mapping of physical interfaces to names, but the subsequent booting of that client may apply a different mapping. This can significantly complicate the attempted specification of per-interface features. 
+* The process of installing a client system may apply one mapping of physical interfaces to names, but the subsequent booting of that client may apply a different mapping of them. This can significantly complicate the attempted specification of per-interface features. 
 
 Example:  
 
