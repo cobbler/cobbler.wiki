@@ -200,7 +200,7 @@ Examples, with profile B inheriting from profile A:
  
 * If profile A has a `--virt-file-size=5` and B does not specify a size, B will use the value from A.
 
-`--server-override`: This should be useful only in limited circumstances.  If machines are on a subnet that cannot access the cobbler server using the name/IP as configured in the cobbler settings file, use this option to override that server name.   If you are using cobbler for your [DHCP management](DHCP management), see also --dhcp-tag option.
+`--server-override`: This should be useful only in limited circumstances.  If machines are on a subnet that cannot access the cobbler server using the name/IP as configured in the cobbler settings file, use this option to override that server name.   If you are using cobbler for your [DHCP management](DHCP management), see also `--dhcp-tag` aspect of adding systems.
 
 ### Options specific to virtualisation
 
