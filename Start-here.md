@@ -2,7 +2,7 @@ _This document has been created from the original cobbler man page and is in the
 
 Cobbler enables and manages the provisioning of operating systems (OSes) from a central server onto multiple client machines. A significant advantage is that it glues together many disjoint technologies and concepts. So the user, typically a systems administrator, is freed to concentrate more on what needs to be done, and less on how it is done.
 
-Cobbler has support for Red Hat based operating systems (including Fedora and CentOS/Scientific Linux), SuSE, and Ubuntu/Debian.   Some minor features are more fleshed out for the Red Hat based platforms, particularly in terms of provided kickstart snippets (more on this later).  See the [Distribution support](Distribution support) document.
+Cobbler has support for Red Hat based operating systems (including Fedora, CentOS and Scientific Linux), SuSE, and Debian (including Ubuntu).   Some minor features are more fleshed out for the Red Hat based platforms, particularly in terms of provided [Kickstart snippets](Kickstart snippets).  See the [Distribution support](Distribution support) document.
 
 Cobbler uses a tiered concept of Distributions, Profiles, Systems, and (optionally) Images and Repositories:
 
