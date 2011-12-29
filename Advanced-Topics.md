@@ -2,7 +2,9 @@
 
 _This document has been created from a section of the original cobbler man page.  It is slowly being reduced, as particular topics gain their own dedicated wiki pages. See  [User Documentation](User Documentation)._
 
-### PXE Menus
+## PXE behaviour and tailoring
+
+### Menus
 
 Cobbler will automatically generate PXE menus for all profiles it has defined.  Running "cobbler sync" is required to generate and update these menus. 
 
@@ -16,7 +18,29 @@ When using PXE menu deployment exclusively, it is not neccessary to make cobbler
 
 Additionally, note that all files generated for the pxe menu configurations are templatable, so if you wish to change the color scheme or equivalent, see the files in /etc/cobbler.
 
-### Kickstart Templating
+### Default boot behavior
+
+If cobbler has no record of the system being booted, cobbler will configure PXE to boot to the contents of `/etc/cobbler/default.pxe` which, if unmodified, will just fall through to the local boot process.
+
+The recommended way to specify a different default cobbler profile to PXE boot is to create an explicit system named "default".  This will cause `/etc/cobbler/default.pxe` to be ignored.
+
+    cobbler system add --name=default --profile=boot_this
+
+To restore the previous behavior remove that explicit "default" system:
+
+    cobbler system remove --name=default
+
+It is also possible to control the default behavior for a specific network:
+
+    cobbler system add --name=network1 --ip=192.168.0.0/24 --profile=boot_this
+
+### Preventing boot loops
+
+If your machines are set to PXE first in the boot order (ahead of hard drives), change the `pxe_just_once` flag in `/etc/cobbler/settings` to 1.  This will set the machines _not_ to PXE-boot on successive boots once they complete one install.  To re-enable PXE for a specific system, run the following command:
+
+    cobbler system edit --name=name --netboot-enabled=1
+
+## Kickstart Templating
 
 The --ksmeta options above require more explanation.
 
@@ -33,11 +57,11 @@ When working with Cheetah, be sure to escape any shell macros that look like "$(
 
 The Cobbler Wiki also contains numerous Cheetah examples that should prove useful in using this feature.
 
-### Service Discovery (Avahi)
+## Service Discovery (Avahi)
 
 If the avahi-tools package is installed, cobblerd will broadcast it's presence on the network, allowing it to be discovered by koan with the koan --server=DISCOVER parameter.
 
-### Importing Trees
+## Importing Trees
 
 Cobbler can auto-add distributions and profiles from remote sources, whether this is a filesystem path or an rsync mirror.  This can save a lot of time when setting up a new provisioning environment.  Import is a feature that many users will want to take advantage of, and is very simple to use.
 
@@ -65,24 +89,7 @@ For import methods using rsync, additional flags can be passed to rsync with the
 
 Should you want to force the usage of a specific cobbler kickstart template for all profiles created by an import, you can feed the option --kickstart to import, to bypass the built-in kickstart auto-detection.
 
-### PXE Boot Behavior
-
-What happens when PXE booting a system when cobbler has no record of the system being booted?
-
-By default, cobbler will configure PXE to boot to the contents of /etc/cobbler/default.pxe, which (if unmodified) will just fall through to the local boot process.  Administrators can modify this file if they
-like to change that behavior.
-
-An easy way to specify a default cobbler profile to PXE boot is to create a system named "default".  This will cause /etc/cobbler/default.pxe to be ignored.  To restore the previous behavior do a "cobbler system remove" on the "default" system.
-
-    cobbler system add --name=default --profile=boot_this
-
-    cobbler system remove --name=default
-
-As mentioned in earlier sections, it is also possible to control the default behavior for a specific network:
-
-    cobbler system add --name=network1 --ip=192.168.0.0/24 --profile=boot_this
-
-### Repo Management
+## Repo Management
 
 This has already been covered a good bit in the command reference section.
 
@@ -107,13 +114,7 @@ Note that if a cobbler import provides enough information to use the boot server
 
 The flags --tries=N (for example, --tries=3) and --no-fail should likely be used when putting reposync on a crontab.  They ensure network glitches in one repo can be retried and also that a failure to synchronize one repo does not stop other repositories from being synchronized.
 
-### PXE BOOT LOOP PREVENTION
-
-If you have your machines set to PXE first in the boot order (ahead of hard drives), change the "pxe_just_once" flag in /etc/cobbler/settings to 1.  This will set the machines to not PXE on successive boots once they complete one install.  To re-enable PXE for a specific system, run the following command:
-
-    cobbler system edit --name=name --netboot-enabled=1
-
-### KICKSTART TRACKING
+## Kickstart Tracking
 
 Cobbler knows how to keep track of the status of kickstarting machines.   
 
@@ -121,11 +122,11 @@ Cobbler knows how to keep track of the status of kickstarting machines.
 
 Using the status command will show when cobbler thinks a machine started kickstarting and when it finished, provided the proper snippets are found in the kickstart template.   This is a good way to track machines that may have gone interactive (or stalled/crashed) during kickstarts.  
 
-### IMAGES
+## Images
 
 Cobbler can help with booting images physically and virtually, though the usage of these commands varies
-substantially by the type of image.   Non-image based deployments are generally easier to work with and lead to more sustaintable infrastructure. See https://fedorahosted.org/cobbler/wiki/AllAboutImages for details on things that are offered.  Some manual use of other commands beyond of what is typically required of cobbler may be needed to prepare images for use with this feature.
+substantially by the type of image.   Non-image based deployments are generally easier to work with and lead to more sustainable infrastructure. Some manual use of other commands beyond of what is typically required of cobbler may be needed to prepare images for use with this feature. See [All About Images](All About Images).
 
-### BOOT CD
+## Boot CD
 
-Cobbler can build all of it's profiles into a bootable CD image using the "cobbler buildiso" command.  This allows for PXE-menu like bringup of bare metal in evnvironments where PXE is not possible.  Another more advanced method is described in the koan manpage, though this method is easier and sufficient for most applications.
+Cobbler can build all of its profiles into a bootable CD image using the "cobbler buildiso" command.  This allows for PXE-menu like bringup of bare metal in evnvironments where PXE is not possible.  Another more advanced method is described in the koan manpage, though this method is easier and sufficient for most applications.
