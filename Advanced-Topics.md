@@ -1,7 +1,6 @@
+# Advanced Topics
 
-## Advanced Topics
-
-This page is an overview of various advanced Cobbler topics.  Some also have their own Wiki page where they are covered in greater detail, so skim the rest of the "User Documentation" section for more.
+_This document has been created from a section of the original cobbler man page.  It is slowly being reduced, as particular topics gain their own dedicated wiki pages. See  [User Documentation](User Documentation)._
 
 ### PXE Menus
 
