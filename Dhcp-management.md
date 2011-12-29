@@ -24,6 +24,10 @@ You also need to enable such management; this is done in `/etc/cobbler/settings`
 
     manage_dhcp: 1
 
+    restart_dhcp: 1
+
+The relevant software packages also need to be present;  "cobbler check" will verify this.
+
 ## When To Enable DHCP Management
 
 DHCP is closely related to PXE-based installation.  If you are maintaining a database of your systems and what they run, it can make sense also to manage hostnames and IP addresses. Controlling DHCP from Cobbler can coordinate all this. This capability is a good fit if you can control DHCP for a lab or datacenter and want to run DHCP from the same server where you are running Cobbler. If you have an existing configuration of things that cobbler shouldn't be managing, you can copy them into your `/etc/cobbler/dhcp.template`.
