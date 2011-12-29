@@ -272,7 +272,7 @@ Other points:
 
 `--gateway` and `--subnet`: If you are using static IP configurations and the interface is flagged `--static=1`, these will be applied. While 'gateway' applies across all the interfaces, 'subnet' is applied per-interface.  You may use `--static-routes` for per-interface customizations.
 
-`--hostname`: This field corresponds to the hostname set in the installed system's `/etc/sysconfig/network file`.  It is not per-interface. This has no bearing on DNS, even when manage_dns is enabled.  Use --dns-name instead for that feature.
+`--hostname`: This field corresponds to the hostname set in the installed system's `/etc/sysconfig/network` file.  It is not per-interface, nor has it any bearing on DNS.
 
 `--static`: This per-interface option indicates that this interface is statically configured.  Many fields (such as gateway/subnet) will not be used unless this field is enabled. 
 
