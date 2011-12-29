@@ -33,12 +33,6 @@ When working with Cheetah, be sure to escape any shell macros that look like "$(
 
 The Cobbler Wiki also contains numerous Cheetah examples that should prove useful in using this feature.
 
-### Kickstart Snippets
-
-Anywhere a kickstart template mentions SNIPPET::snippet_name, the file named /var/lib/cobbler/snippets/snippet_name (if present) will be included automatically in the kickstart template.  This serves as a way to recycle frequently used kickstart snippets without duplication.  Snippets can contain templating variables, and the variables will be evaluated according to the profile and/or system as one would expect.
-
-Snippets can also be overridden for specific profile names or system names.  This is described on the Cobbler Wiki.
-
 ### Kickstart Validation
 
 To check for potential errors in kickstarts, prior to installation, use "cobbler validateks".  This function will check all profile and system kickstarts for detectable errors.  Since pykickstart is not future-Anaconda-version aware, there may be some false positives.  It should be noted that "cobbler validateks" runs on the rendered kickstart output, not kickstart templates themselves.
