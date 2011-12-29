@@ -40,23 +40,6 @@ If your machines are set to PXE first in the boot order (ahead of hard drives), 
 
     cobbler system edit --name=name --netboot-enabled=1
 
-## Kickstart Templating
-
-The --ksmeta options above require more explanation.
-
-If and only if --kickstart options reference filesystem URLs, --ksmeta allows for templating of the kickstart files to achieve advanced functions.  If the --ksmeta option for a profile read --ksmeta="foo=7 bar=llama", anywhere in the kickstart file where the string "$bar" appeared would be replaced with the string "llama".  
-
-To apply these changes, "cobbler sync" must be run to generate custom kickstarts for each profile/system.
-
-For NFS and HTTP kickstart URLs, the "--ksmeta" options will have no effect. This is a good reason to let
-cobbler manage your kickstart files, though the URL functionality is provided for integration with legacy infrastructure, possibly including web apps that already generate kickstarts.
-
-Templated kickstart files are processed by the templating program/package Cheetah, so anything you can do in a Cheetah template can be done to a kickstart template.  Learn more at http://www.cheetahtemplate.org/learn.html
-
-When working with Cheetah, be sure to escape any shell macros that look like "$(this)" with something like "\$(this)" or errors may show up during the sync process.
-
-The Cobbler Wiki also contains numerous Cheetah examples that should prove useful in using this feature.
-
 ## Service Discovery (Avahi)
 
 If the avahi-tools package is installed, cobblerd will broadcast it's presence on the network, allowing it to be discovered by koan with the koan --server=DISCOVER parameter.
