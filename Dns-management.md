@@ -28,6 +28,12 @@ You also need to enable such management; this is done in `/etc/cobbler/settings`
 
 The relevant software packages also need to be present;  "cobbler check" will verify this.
 
+## General considerations
+
+* Your maintenance is performed on template files.  These do not take effect until a `cobbler sync` has been performed to generate the run-time data files.
+
+* The serial number on the generated zone files is the cobbler server's UNIX epoch time, that is, seconds since 1970-01-01 00:00:00 UTC. If, very unusually, your server's time gets reset backwards, your new zone serial number could have a smaller number than previously, and the zones will not propagate.
+
 ## BIND considerations
 
 In `/etc/cobbler/settings` you will need entries resembling the following:
@@ -64,4 +70,6 @@ Note that your client's system interfaces _must_ have a `--dns-name` set to be c
 
 You can set a different such name per interface and each will get its own respective DNS entry.
 
-The serial number on the zone files is the cobbler server's UNIX epoch time, that is, seconds since 1970-01-01 00:00:00 UTC. If, very unusually, your server's time resets backwards, your zone serial numbers will decrease, and the zones will not propagate.
+## DNSMASQ considerations
+
+You should review and adjust the contents of `/etc/cobbler/dnsmasq.template`.
