@@ -150,38 +150,37 @@ existing one, though we have to first create an empty object with
 the "new\_" call. Here is a complete example of making a new
 distribution.
 
-        import xmlrpclib
-        remote =  xmlrpclib.Server(http://127.0.0.1/cobbler_api)
-        token = remote.login("username","password")
-        distro_id = remote.new_distro(token)
-        remote.modify_distro(distro_id, 'name',   'example-distro',token)
-        remote.modify_distro(distro_id, 'kernel', '/opt/stuff/vmlinuz',token)
-        remote.modify_distro(distro_id, 'initrd', '/opt/stuff/initrd.img',token)
-        remote.save_distro(distro_id,token)
+    import xmlrpclib
+    server =  xmlrpclib.Server(http://127.0.0.1/cobbler_api)
+    token = server.login("username","password")
+    distro_id = server.new_distro(token)
+    server.modify_distro(distro_id, 'name',   'example-distro',token)
+    server.modify_distro(distro_id, 'kernel', '/opt/stuff/vmlinuz',token)
+    server.modify_distro(distro_id, 'initrd', '/opt/stuff/initrd.img',token)
+    server.save_distro(distro_id,token)
 
 ### An example how to add a new host
 
-            remote =  xmlrpclib.Server("http://127.0.0.1/cobbler_api")
-            token = remote.login(SATELLITE_USER,SATELLITE_PASSWORD)
-            system_id = remote.new_system(token)
+    server =  xmlrpclib.Server("http://127.0.0.1/cobbler_api")
+    token = server.login(SATELLITE_USER,SATELLITE_PASSWORD)
+    system_id = server.new_system(token)
+    server.modify_system(system_id,"name","hostname",token)
+    server.modify_system(system_id,"hostname","hostname.example.com",token)
+    server.modify_system(system_id,'modify_interface', {
+            "macaddress-eth0"   : "01:02:03:04:05:06",
+            "ipaddress-eth0"    : "192.168.0.1",
+            "dnsname-eth0"      : "hostname.example.com",
+    }, token)
+    server.modify_system(system_id,"profile","rhel6-x86_64",token)
+    server.modify_system(system_id,"kernel_options", "foo=bar some=thing", token)
+    server.modify_system(system_id,"ks_meta", "foo=bar some=thing", token)
     
-            remote.modify_system(system_id,"name","hostname",token)
-            remote.modify_system(system_id,"hostname","hostname.example.com",token)
-            remote.modify_system(system_id,'modify_interface', {
-                    "macaddress-eth0"   : "01:02:03:04:05:06",
-                    "ipaddress-eth0"    : "192.168.0.1",
-                    "dnsname-eth0"      : "hostname.example.com",
-            }, token)
-            remote.modify_system(system_id,"profile","rhel6-x86_64",token)
-            remote.modify_system(system_id,"kernel_options", "foo=bar some=thing", token)
-            remote.modify_system(system_id,"ks_meta", "foo=bar some=thing", token)
-    
-            remote.save_system(system_id, token)
-            remote.sync(token)
+    server.save_system(system_id, token)
+    server.sync(token)
 
 ## Removing Objects
 
-    remote.remove_profile("name-of-profile",token)
+    server.remove_profile("name-of-profile",token)
 
 Note that the name of the profile is used here, not the profile
 handle.
@@ -191,7 +190,7 @@ the object as well (such as child systems).
 
 To avoid this behaviour:
 
-    remote.remove_profile("name-of-profile",token,False)
+    server.remove_profile("name-of-profile",token,False)
 
 (This is one inconsistent example of a parameter appearing after
 the token parameter, which was necessary to support backwards
@@ -210,8 +209,8 @@ Power management actions can be accessed over XMLRPC:
 It is possible to modify the contents of kickstart files and
 snippets via the API:
 
-    remote.read_or_write_kickstart_template("/var/lib/cobbler/foo.ks",False,new_contents_as_a_string,token)
-    remote.read_or_write_snippet("/var/lib/cobbler/snippets/example_snippet,False,new_contents_as_a_string,token)
+    server.read_or_write_kickstart_template("/var/lib/cobbler/foo.ks",False,new_contents_as_a_string,token)
+    server.read_or_write_snippet("/var/lib/cobbler/snippets/example_snippet,False,new_contents_as_a_string,token)
 
 If you pass in "True" instead of "False" above, the data in the
 existing snippet will be returned instead. In that case the
@@ -221,7 +220,7 @@ contents string is not used.
 
 To issue a cobbler sync command:
 
-    remote.sync(token)
+    server.sync(token)
 
 Various long running operations cannot be done by XMLRPC yet, until
 cobblerd has a built in task engine, which is on the list of things
