@@ -55,12 +55,7 @@ The above command will set up cobbler automatically using all of
 the above distros (stored on the remote filer) -- but will keep the
 trees on NFS. This saves disk space on the Cobbler server. As you
 add more distros over time to the filer, you can keep running the
-above commands to add them to Cobbler. So, whether using some data
-you already have on the network, or letting cobbler create an
-install mirror for you, there are lots of useful options.
-Similarly, if you just need to change the default path where
-Cobbler stores data it imports (which is /var/www/cobbler/) you can
-also change that -- this is covered elsewhere on the Wiki.
+above commands to add them to Cobbler.
 
 ## Kickstarts
 
