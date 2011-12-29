@@ -24,7 +24,9 @@ You also need to enable such management; this is done in `/etc/cobbler/settings`
 
     manage_dns: 1
 
-You will need to ensure that the software package itself has been installed;  "cobbler check" will verify this.
+    restart_dns: 1
+
+The relevant software packages also need to be present;  "cobbler check" will verify this.
 
 ## BIND considerations
 
