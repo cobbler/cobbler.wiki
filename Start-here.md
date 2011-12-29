@@ -503,7 +503,7 @@ This feature is intended for load-balancing, disaster-recovery, backup, or multi
 
     cobbler replicate --master=cobbler.example.org \
       [--distros=pattern] [--profiles=pattern] [--systems=pattern] \
-      [--repos-pattern] [--images=pattern] [--prune] [--omit-data]
+      [--repos=pattern] [--images=pattern] [--prune] [--omit-data]
 
 Cobbler can replicate data from a central server.  
 
