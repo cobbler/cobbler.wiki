@@ -401,14 +401,6 @@ To apply these changes, "cobbler sync" must be run to generate custom kickstarts
 For NFS and HTTP kickstart URLs, the "--ksmeta" options will have no effect. This is a good reason to let
 cobbler manage your kickstart files, though the URL functionality is provided for integration with legacy infrastructure, possibly including web apps that already generate kickstarts.
 
-Templated kickstart files are processed by the templating program/package Cheetah, so anything you can do in a Cheetah template can be done to a kickstart template.  Learn more at http://www.cheetahtemplate.org/learn.html
-
-When working with Cheetah, be sure to escape any shell macros that look like "$(this)" with something like "\$(this)" or errors may show up during the sync process.
-
-The Cobbler Wiki also contains numerous Cheetah examples that should prove useful in using this feature.
-
-
-
 ## Other Resources
 
 -   [Kickstart-list](http://www.redhat.com/mailman/listinfo/kickstart-list)
