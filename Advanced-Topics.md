@@ -33,10 +33,6 @@ When working with Cheetah, be sure to escape any shell macros that look like "$(
 
 The Cobbler Wiki also contains numerous Cheetah examples that should prove useful in using this feature.
 
-### Kickstart Validation
-
-To check for potential errors in kickstarts, prior to installation, use "cobbler validateks".  This function will check all profile and system kickstarts for detectable errors.  Since pykickstart is not future-Anaconda-version aware, there may be some false positives.  It should be noted that "cobbler validateks" runs on the rendered kickstart output, not kickstart templates themselves.
-
 ### Service Discovery (Avahi)
 
 If the avahi-tools package is installed, cobblerd will broadcast it's presence on the network, allowing it to be discovered by koan with the koan --server=DISCOVER parameter.
