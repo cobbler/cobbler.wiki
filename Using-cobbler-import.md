@@ -150,23 +150,11 @@ This command "cobbler check" should inform you of most of this.
 
 ### PXE
 
-Note that so far we've only mentioned reinstalling Linux systems
-and doing virtualized installs. PXE for network installation of
-"bare metal" machines is very easy too.
+PXE for network installation of "bare metal" machines is straightforward.  You need to set up DHCP:
 
-If you want PXE, you have two options.
+* If the DHCP server is somewhere else, not on the Cobbler server, its administrator should set its "next-server" to specify your cobbler server.
 
-If the DHCP server is somewhere else (not on the Cobbler server),
-you can get your dhcp server admin to point at your box as a
-"next-server". Easy enough.
-
-If you want to run DHCP locally and have Cobbler manage it for you,
-just set manage\_dhcp to 1 in `/etc/cobbler/settings` on the boot
-server, edit `/etc/cobbler/dhcp.template` to change some defaults,
-and re run "cobbler sync". You're good. Cobbler will keep track of
-your dhcp files for you, and you'll never have to hand edit them.
-(See [ManageDhcp](/cobbler/wiki/ManageDhcp) for more information on
-this).
+* If you run DHCP locally and want Cobbler manage it for you, set `manage_dhcp` to 1 in `/etc/cobbler/settings`, edit `/etc/cobbler/dhcp.template` to change some defaults, and re-run "cobbler sync". See [DHCP management](DHCP management) for further details.
 
 Once you get PXE set up, all of the bare-metal compatible profiles
 will, by name, show up in PXE menus when the machines network boot.
