@@ -56,22 +56,16 @@ To make this active, run:
 
     cobbler sync
 
-## Itaniums
+## Itanium: additional requirements
 
-These are complicated and special -- more so than the other architectures,
-because their bootloader is not as intelligent. In order to PXE an
-Itanium correctly, one has to provide a "filename" value that
-references elilo, not pxelinux. Thankfully cobbler knows how to do
-this. When creating the distro object, make sure that --arch=ia64
-is specified, and the right thing will be done here. Also note that
-to PXE Itaniums, the --mac-address parameter is mandatory. This is
-due to a deficiency in LILO where it will ask for an encoded IP
-address, but will not ask for a PXE configuration file based on the
-MAC address. This is covered some in the cobbler manpage but bears
-repeating here.
+Itanium-based systems are more complicated and special the other architectures, because their bootloader is not as intelligent, and requires a "filename" value that references elilo, not pxelinux.
 
-Also, sometimes Itaniums tend to hang during net installs... we're
-not sure why this is :)
+* When creating the distro object, make sure that `--arch=ia64` is specified.
+* You need to create system objects, and the `--mac-address` argument is mandatory. (This is due to a deficiency in LILO where it will ask for an encoded IP address, but will not ask for a PXE configuration file based on the MAC address.)
+* You need to specify the `--ip=...` value on system objects.
+* In `/etc/cobbler/settings`, you must (for now) choose `dhcp_isc`.
+
+Also, sometimes Itaniums tend to hang during net installs; the reasons are unknown.
 
 ## ISC and OMAPI for dynamic DHCP updates
 
