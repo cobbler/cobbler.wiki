@@ -44,34 +44,6 @@ If your machines are set to PXE first in the boot order (ahead of hard drives), 
 
 If the avahi-tools package is installed, cobblerd will broadcast it's presence on the network, allowing it to be discovered by koan with the koan --server=DISCOVER parameter.
 
-## Importing Trees
-
-Cobbler can auto-add distributions and profiles from remote sources, whether this is a filesystem path or an rsync mirror.  This can save a lot of time when setting up a new provisioning environment.  Import is a feature that many users will want to take advantage of, and is very simple to use.
-
-After an import is run, cobbler will try to detect the distribution type and automatically assign kickstarts.  By default, it will provision the system by erasing the hard drive, setting up eth0 for dhcp, and using a default password of "cobbler".  If this is undesirable, edit the kickstart files in /etc/cobbler to do something else or change the kickstart setting after cobbler creates the profile.
-
-Mirrored content is saved automatically in /var/www/cobbler/ks_mirror.
-
-    Example:  cobbler import --path=rsync://mirrorserver.example.com/path/ --name=fedora --arch=x86
-
-    Example2:  cobbler import --path=root@192.168.1.10:/stuff --name=bar
-
-    Example3:  cobbler import --path=/mnt/dvd --name=baz --arch=x86_64
-
-    Example4:  cobbler import --path=/path/to/stuff --name=glorp
-
-    Example5:  cobbler import --path=/path/where/filer/is/mounted --name=anyname --available-as=nfs://nfs.example.org:/where/mounted/
-
-Once imported, run a "cobbler list" or "cobbler report" to see what you've added.
-
-By default, the rsync operations will exclude content of certain architectures, debug RPMs, and ISO images -- to change what is excluded during an import, see /etc/cobbler/rsync.exclude.
-
-Note that all of the import commands will mirror install tree content into /var/www/cobbler unless a network accessible location is given with --available-as.  --available-as will be primarily used when importing distros stored on an external NAS box, or potentially on another partition on the same machine that is already accessible via http:// or ftp://.
-
-For import methods using rsync, additional flags can be passed to rsync with the option --rsync-flags.
-
-Should you want to force the usage of a specific cobbler kickstart template for all profiles created by an import, you can feed the option --kickstart to import, to bypass the built-in kickstart auto-detection.
-
 ## Repo Management
 
 This has already been covered a good bit in the command reference section.
