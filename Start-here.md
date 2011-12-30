@@ -42,8 +42,7 @@ For the truly adventurous, there is the [XMLRPC](XMLRPC) API.
 Cobbler is very flexible, with many options.  The example below shows perhaps the quickest and easiest way to get from nothing to something.  It is simply an overview sketch; for the details see relevant sections of documentation. It assumes that:
 
 * you have either a DVD or ISO file of your OS's distribution
-* if using DVD, your server has a DVD drive
-* the server has sufficient local disk space available at `/var/www/cobbler`
+* the server has sufficient local disk space available at `/var/www/cobbler` to unpack that DVD/ISO
 * the server and clients share a common IP network
 * the server is the only instance of a DHCP server on this network
 * the client is capable of PXE network booting on this network
