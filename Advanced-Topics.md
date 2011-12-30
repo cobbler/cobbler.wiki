@@ -77,11 +77,6 @@ Cobbler knows how to keep track of the status of kickstarting machines.
 
 Using the status command will show when cobbler thinks a machine started kickstarting and when it finished, provided the proper snippets are found in the kickstart template.   This is a good way to track machines that may have gone interactive (or stalled/crashed) during kickstarts.  
 
-## Images
-
-Cobbler can help with booting images physically and virtually, though the usage of these commands varies
-substantially by the type of image.   Non-image based deployments are generally easier to work with and lead to more sustainable infrastructure. Some manual use of other commands beyond of what is typically required of cobbler may be needed to prepare images for use with this feature. See [All About Images](All About Images).
-
 ## Boot CD
 
 Cobbler can build all of its profiles into a bootable CD image using the "cobbler buildiso" command.  This allows for PXE-menu like bringup of bare metal in evnvironments where PXE is not possible.  Another more advanced method is described in the koan manpage, though this method is easier and sufficient for most applications.
