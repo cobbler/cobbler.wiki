@@ -7,6 +7,7 @@ changes in Cobbler. This can be handy for some simple diagnostics.
 Steps to get memtest to show up in your PXE menus:
 
     # yum install memtest86+
+    # cobbler image add --name=memtest86 --file=/path/to/memtest86 --image-type=direct
     # cobbler sync
 
 memtest will appear at the bottom of your menus after all of the
