@@ -43,7 +43,7 @@ Cobbler is very flexible, with many options.  The example below shows perhaps th
 
 * you have either a DVD or ISO file of your OS's distribution
 * if using DVD, your server has a DVD drive
-* the server sufficient local disk space available at `/var/www/cobbler`
+* the server has sufficient local disk space available at `/var/www/cobbler`
 * the server and clients share a common IP network
 * the server is the only instance of a DHCP server on this network
 * the client is capable of PXE network booting on this network
