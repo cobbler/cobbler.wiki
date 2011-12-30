@@ -41,12 +41,18 @@ For the truly adventurous, there is the [XMLRPC](XMLRPC) API.
 
 Cobbler is very flexible, with many options.  The example below shows perhaps the quickest and easiest way to get from nothing to something.  It is simply an overview sketch; for the details see relevant sections of documentation. It assumes that:
 
-* the server has a DVD drive and sufficient local disk space
+* you have either a DVD or ISO file of your OS's distribution
+* if using DVD, your server has a DVD drive
+* the server sufficient local disk space available at `/var/www/cobbler`
 * the server and clients share a common IP network
 * the server is the only instance of a DHCP server on this network
 * the client is capable of PXE network booting on this network
 
+The disk space is to unpack the distribution, and is typically about 4GB per distribution.  Note that some OSes, e.g. RHEL, may bundle an additional similar-sized "xen" version.
+
 On the cobbler server:
+
+    # Review the procedure below.  The command arguments "--foo=bar" will need to vary locally.
 
     # Install cobbler. The command below assumes a Redhat-like OS.
     yum install cobbler
@@ -58,10 +64,11 @@ On the cobbler server:
     # (Details beyond the scope of this particular example.)
 
     # Import a client OS from a DVD.  This automatically sets up a "distro" and names it.
-    cobbler import --path=/mnt/dvd --name=rhel5 --arch=x86_64
+    # (See below ISO file variant.)
+    cobbler import --path=/mnt --name=rhel5 --arch=x86_64
 
-    # Create a profile (e.g. "rhel5_workstation") and associate it with a distro from the list above
-    cobbler profile add --name=rhel5_workstation --distro=[distro-name]
+    # Create a profile (e.g. "rhel5_workstation") and associate it with that distro
+    cobbler profile add --name=rhel5_workstation --distro=rhel5
 
     # Set up a kickstart file.
     # (Details beyond the scope of this particular example.)
@@ -81,6 +88,10 @@ On the cobbler server:
 
     # Get cobbler to act on all the above (set up DHCP, etc.)
     cobbler sync
+
+If your source is an ISO file rather than DVD, then you would need to mount it before the "import" (and remember to unmount later):
+
+    mount -o loop /path/to/image.iso /mnt
 
 Try it.  Go to "workstation1" and attempt to boot it over the network.
 
