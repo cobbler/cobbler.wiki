@@ -191,7 +191,7 @@ Most of the "cobbler distro" options, except `--arch` and `--breed`, are also va
 
 ### Further options
 
-`-kickstart`: Local filesystem path to a kickstart file.  http:// URLs (even CGI's) are also accepted, but a local file path is recommended, so that the [Kickstart template](kickstart templating) engine can be taken advantage of.
+`--kickstart`: Local filesystem path to a kickstart file.  http:// URLs (even CGI's) are also accepted, but a local file path is recommended, so that the [Kickstart template](kickstart templating) engine can be taken advantage of.
 
 If this parameter is not provided, the kickstart file will default to `/var/lib/cobbler/kickstarts/default.ks`.  This file is initially blank, meaning default kickstarts are not automated "out of the box".  Admins can change the `default.ks` if they desire.
 
