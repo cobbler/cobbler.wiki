@@ -459,7 +459,7 @@ Run these commands to check how you have cobbler configured.
       list
 
     cobbler {distro|profile|system|repo|image|mgmtclass|package|file} \
-      report --name=[object-name]
+      report --name=object-name
 
 Alternatively, you could look at the configuration files in /var/lib/cobbler to see the same information.  
 
@@ -468,7 +468,7 @@ Alternatively, you could look at the configuration files in /var/lib/cobbler to 
 To remove a specific object, use the remove command with the object-name that was used to add it.
 
     cobbler {distro|profile|system|repo|image|mgmtclass|package|file} \
-      remove --name=[object-name]
+      remove --name=object-name
 
 ## Checking cobbler settings
 
