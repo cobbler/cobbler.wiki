@@ -276,7 +276,7 @@ Other points:
 
 * If DHCP management is disabled and the interface is labelled `--static=1`, this setting will be used for static IP configuration.
 
-* To control the default PXE behavior for an entire subnet, this field can also be passed in using CIDR notation.  If --ip is CIDR, do not specify any other arguments other than --name and --profile.  When using such notation don't specify any options other than `--name` and `--profile`;  they won't be used.
+* To control the default PXE behavior for an entire subnet, this field can also be passed in using CIDR notation.  When using such notation don't specify any options other than `--name` and `--profile`;  they won't be used.
 
 `--dns-name`: If using the advanced [DNS management](DNS management) feature, use this to define a fully qualified hostname for the system to receive from DNS. This is a per-interface parameter.  If you have multiple interfaces (for instance multi-homed, or in a DMZ) it may be different for each interface.
 
