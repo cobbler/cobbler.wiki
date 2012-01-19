@@ -110,7 +110,7 @@ For current SuSE releases (i586 + x86\_64):
 ### Source RPM Build Instructions for Fedora
 
 -   Install python-setuptools and python-devel from yum
--   rpm-build --rebuild cobbler\*.src.rpm
+-   rpmbuild --rebuild cobbler\*.src.rpm
 -   install the RPM, which is now built in
     /usr/src/redhat/RPMS/noarch
 -   satisfy any dependencies you have by using yum and the stock
