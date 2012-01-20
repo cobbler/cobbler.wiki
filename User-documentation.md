@@ -1,4 +1,4 @@
-Learn more about Cobbler.  See how to set it up and perform tasks.   Explore advanced features that may be useful in your environment.   We're in the process of moving documentation to github, so if a page is blank, you may find it on fedorahosted.org/cobbler
+Learn more about Cobbler.  See how to set it up and perform tasks.   Explore advanced features that may be useful in your environment.  
 
 ## Starting Out
 
@@ -7,22 +7,13 @@ Learn more about Cobbler.  See how to set it up and perform tasks.   Explore adv
 Start here to learn about what Cobbler can do and how to set it up.
 
   * [Download Instructions](Download Instructions) -- Download instructions for RPMs and DEB files, and how to set up yum to be able to get Cobbler updates.
-  * [Start Here](Start Here) -- here's a little about everything (in process of being split up into subpages)
-  * [Using Cobbler Import](Using Cobbler Import) -- Guide on how to import distributions from DVD or mirrors and get going quickly 
-  * [Cobbler Web Interface](Cobbler Web Interface) -- using the Cobbler Web interface, and how to set it up
-  * [How We Model Things](How We Model Things) -- the different "object" types in cobbler and how we represent your content and systems for easy manipulation
-  * [Koan](Koan) -- using Cobbler's helper tool to reinstall, install VMs, and do other neat things on managed nodes.
-  * [Distribution Support](Distribution Support) -- levels of support for different platforms
-  * [Advanced Topics](Advanced Topics) -- an overview of various advanced features that may be covered elsewhere in the Wiki in greater depth.  A vestige of the old manpage docs.
-
-### Manpage documentation
-
-The Cobbler manpage is an excellent resource and may actually cover some things that may not be listed here.   Install cobbler and koan and then run the following commands to read them:
-
-    man cobbler
-    man koan
-
-Not all command line options are mentioned in the Wiki, but they will generally be mentioned in the manpages.
+  * [Start Here](Start Here) -- a little about everything (in process of being split up into subpages)
+  * [Using Cobbler Import](Using Cobbler Import) -- Guide on how to import distributions from DVD or mirrors and get going quickly.   Everyone should read this.
+  * [Cobbler Web Interface](Cobbler Web Interface) -- using the Cobbler Web interface, and how to set it up.  The Web UI is optional if you prefer the command line.
+  * [How We Model Things](How We Model Things) -- the different object types in cobbler and how we represent your configuration for easy manipulation
+  * [Koan](Koan) -- using Cobbler's helper tool to reinstall, install, and update managed nodes -- whether physically or for VM installs on hypervisors.
+  * [Distribution Support](Distribution Support) -- notes on levels of support for different platforms
+  * [Advanced Topics](Advanced Topics) -- an overview of various advanced features that may be covered elsewhere in the Wiki in greater depth.  A vestige of the old manpage docs, this is getting broken out below.
 
 ## Core Features -- Start Here
 
@@ -95,7 +86,7 @@ Cobbler can help you control systems in diverse power management environments, i
 
 ### Simple Cobbler Tips And Tricks
 
-A few small and not-so-so small useful things that don't fit into other categories.
+Some useful things that don't fit into other categories.
 
   * [Command line search](Command line search) : ask questions about your configuration using the command line.
   * [Batch Editing](Batch Editing) : Want to edit a lot of objects at once?
@@ -109,7 +100,7 @@ A few small and not-so-so small useful things that don't fit into other categori
 
 ### Misc. Advanced Tips And Tricks
 
-Sometimes a simple netboot infrastructure and a single install server is not enough.  If you have a large number of systems, a static network, or special requirements, items in this section may be for you.   If you have a simple DHCP network with one Cobbler server, you can probably ignore this section for now.
+For more complex environments, a simple netboot infrastructure and a single install server is not enough.  If you have a large number of systems, a static network, or special requirements, items in this section may be for you.   If you have a simple DHCP network with one Cobbler server, you can probably ignore this section for now and read about these features later as you need them.
 
   * [Deploy Feature](Deploy Feature): Easier virt deployment all in one central place using a variety of transports
   * [Replication](Replication): cobbler can replicate configurations to other cobbler servers for performance and disaster recovery
