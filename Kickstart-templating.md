@@ -108,7 +108,7 @@ If you find yourself reusing a lot of pieces of code between
 several different kickstart templates, cobbler snippets are for
 you.
 
-Read more at [Kickstart Snippets](/cobbler/wiki/KickstartSnippets)
+Read more at [Kickstart Snippets](/cobbler/cobbler/wiki/Kickstart-snippets)
 
 That page also includes some user contributed snippet examples --
 some of which make some heavy use of the Cheetah template engine.
