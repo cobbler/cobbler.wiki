@@ -108,7 +108,7 @@ If you find yourself reusing a lot of pieces of code between
 several different kickstart templates, cobbler snippets are for
 you.
 
-Read more at [Kickstart Snippets](/cobbler/cobbler/wiki/Kickstart-snippets)
+Read more at [Kickstart Snippets](Kickstart-snippets)
 
 That page also includes some user contributed snippet examples --
 some of which make some heavy use of the Cheetah template engine.
@@ -220,7 +220,7 @@ This should also be apparent in the output from "cobbler system
 dumpvars --name=foo"
 
 Again, usually you should not have to access these directly, see
-[AdvancedNetworking](/cobbler/wiki/AdvancedNetworking) for details
+[Advanced Networking](Advanced Networking) for details
 about Cobbler templates all the network info out for you.
 
 ## Built-in functions and extensibility
@@ -228,7 +228,7 @@ about Cobbler templates all the network info out for you.
 You can optionally expose custom-written functions to all Cheetah
 templates. To see a list of these functions you have configured for
 your site (Cobbler doesn't currently ship with any) and/or add new
-functions, see [ExtendingCheetah](/cobbler/wiki/ExtendingCheetah).
+functions, see [Extending Cheetah](Extending Cheetah).
 
 ## Raw Escaping
 
@@ -322,7 +322,7 @@ variables:
     on the cobbler version, but it should always be placed in a
     kickstart template as the last line in %post.
 -   (there may be other
-    [KickstartSnippets](/cobbler/wiki/KickstartSnippets) and macros
+    [Kickstart Snippets](Kickstart Snippets) and macros
     used not listed above)
 
 Over time these will become first class Cobbler snippets.
