@@ -15,14 +15,12 @@ Potential contributors should read
 
 ## Source RPMs
 
-If you would like to grab new content and do not want to wait for
-it to hit the mirrors, source RPMS and tarballs are available
-online from Scott Henson:
+Source RPMs can be obtained from your distribution mirror.
 
--   [http://people.fedoraproject.org/\~shenson/cobbler/](http://people.fedoraproject.org/~shenson/cobbler/)
+However, you can also download the source and "make install" or build a package from it, or build
+SRPMs from there.
 
-However, you can also download the source and "make install" or build a package from it.
-This project does regular releases but is focused on upstream development.
+This project aims for regular releases but is focused on upstream development.
 
 ## Installing
 
