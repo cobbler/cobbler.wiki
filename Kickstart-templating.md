@@ -408,5 +408,4 @@ cobbler manage your kickstart files, though the URL functionality is provided fo
 -   [Cheetah web page](http://cheetahtemplate.org)
 -   [Article on some Cheetah features (devshed.com)](http://www.devshed.com/c/a/Python/Templating-with-Cheetah/3/)
 -   [RHEL 5 Install Guide (section on kickstart options)](http://www.redhat.com/docs/manuals/enterprise/RHEL-5-manual/Installation_Guide-en-US/s1-kickstart2-options.html)
--   [Chip Shabazian / Kickstart Tips And Tricks](http://www.shabazian.com/lw2007.pdf)
 
