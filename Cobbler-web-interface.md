@@ -63,7 +63,7 @@ You can enable this module by editing `/etc/httpd/conf.d/wsgi.conf` and un-comme
 
 It should be ready to go.  From your web browser visit the URL on your bootserver that resembles:
 
-    https://bootserver.example.com/cobbler/web
+    https://bootserver.example.com/cobbler_web
 
 and log in with the username (usually cobbler) and password that you set earlier.
 
