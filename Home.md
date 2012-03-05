@@ -4,6 +4,8 @@ Welcome to the Cobbler wiki!
 
 [[Who Uses Cobbler]] -- a list of some Cobbler users
 
+[[Releases]] -- information about Cobbler releases
+
 [[User Documentation]] -- learn how to do everything
 
 [[Developer Documentation]] -- learn how to contribute & some details on internals
