@@ -123,3 +123,24 @@ See the Anaconda network troubleshooting page:
 This URL has "Fedora" in it, but applies equally to Red Hat and
 derivative distributions.
 
+## Cobblerd won't start
+
+cobblerd won't start and say:
+
+> Starting cobbler daemon: Traceback (most recent call last):
+>   File "/usr/bin/cobblerd", line 76, in main
+>     api = cobbler_api.BootAPI(is_cobblerd=True)
+>   File "/usr/lib/python2.6/site-packages/cobbler/api.py", line 127, in __init__
+>     module_loader.load_modules()
+>   File "/usr/lib/python2.6/site-packages/cobbler/module_loader.py", line 62, in load_modules
+>     blip =  __import__("modules.%s" % ( modname), globals(), locals(), [modname])
+>   File "/usr/lib/python2.6/site-packages/cobbler/modules/authn_pam.py", line 53, in <module>
+>     from ctypes import CDLL, POINTER, Structure, CFUNCTYPE, cast, pointer, sizeof
+>   File "/usr/lib64/python2.6/ctypes/__init__.py", line 546, in <module>
+>     CFUNCTYPE(c_int)(lambda: None)
+> MemoryError
+>                                                            [  OK  ]
+
+Check your SELinux. Immediate fix is to disable selinux:
+
+    setenforce 0
