@@ -1,4 +1,4 @@
-Providing working policies for SElinux (and AppArmor) is the responsibility for the distributor of the software (e.g. your Linux or repo vendor), these problems should be directed to your vendor instead of us. Unfortunately, issues tend to pop up on the mailing lists every now and then. We try to document them here, hopefully the community will give feedback on how to resolve these issues.
+Providing working policies for SElinux (and AppArmor) is the responsibility of downstream (e.g. your Linux or repo vendor). Unfortunately, every now and then issues tend to pop up on the mailing lists or in the issue tracker. Since we're really not in the position to resolve SElinux issues all, reported bugs will be closed. All we can do is try to document these issues here, hopefully the community is able to provide some feedback/workarounds/fixes.
 
 ### Fedora 16 / RHEL6 / CentOS6 - Python MemoryError
 
