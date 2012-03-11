@@ -6,7 +6,7 @@ below.
 
 ## Latest Source
 
-The latest source code (it's all Python) is available through [https://github.com/cobbler/cobbler](git).
+The latest source code (it's all Python) is available through [git](https://github.com/cobbler/cobbler).
 
 Potential contributors should read
 [here](Patch Process).
