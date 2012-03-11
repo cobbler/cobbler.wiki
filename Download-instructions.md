@@ -6,9 +6,7 @@ below.
 
 ## Latest Source
 
-The latest source code (it's all Python) is available through git
-
--   [http://github.com/cobbler/cobbler)
+The latest source code (it's all Python) is available through [https://github.com/cobbler/cobbler](git).
 
 Potential contributors should read
 [here](Patch Process).
@@ -145,4 +143,3 @@ For current SuSE releases (i586 + x86\_64):
     --distribution lenny".
 -   Run pdebuild.
 -   A package should end up in /var/cache/pbuilder/result/
-
