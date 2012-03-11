@@ -57,7 +57,8 @@ installed.
 A description of how to enable EPEL on your machine is available
 here:
 
-[http://fedoraproject.org/wiki/EPEL\#How\_can\_I\_use\_these\_extra\_packages.3F](http://fedoraproject.org/wiki/EPEL#How_can_I_use_these_extra_packages.3F)
+[http://fedoraproject.org/wiki/EPEL#How_can_I_use_these_extra_packages.3F]
+(http://fedoraproject.org/wiki/EPEL\#How\_can\_I\_use\_these\_extra\_packages.3F)
 
 Following the list of available repos:
 
