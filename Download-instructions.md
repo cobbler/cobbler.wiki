@@ -63,33 +63,33 @@ Following the list of available repos:
 
 For EL 6 i386:
 
--   [http://download.fedora.redhat.com/pub/epel/6/i386](http://download.fedora.redhat.com/pub/epel/6/i386)
--   [http://download.fedora.redhat.com/pub/epel/testing/6/i386](http://download.fedora.redhat.com/pub/epel/testing/6/i386)
+-   [http://download.fedoraproject.org/pub/epel/6/i386](http://download.fedoraproject.org/pub/epel/6/i386)
+-   [http://download.fedoraproject.org/pub/epel/testing/6/i386](http://download.fedoraproject.org/pub/epel/testing/6/i386)
 
 For EL 6 x86\_64
 
--   [http://download.fedora.redhat.com/pub/epel/6/x86\_64](http://download.fedora.redhat.com/pub/epel/6/x86_64)
--   [http://download.fedora.redhat.com/pub/epel/testing/6/x86\_64](http://download.fedora.redhat.com/pub/epel/testing/6/x86_64)
+-   [http://download.fedoraproject.org/pub/epel/6/x86_64](http://download.fedoraproject.org/pub/epel/6/x86\_64)
+-   [http://download.fedoraproject.org/pub/epel/testing/6/x86_64](http://download.fedoraproject.org/pub/epel/testing/6/x86\_64)
 
 For EL 5 i386:
 
--   [http://download.fedora.redhat.com/pub/epel/5/i386](http://download.fedora.redhat.com/pub/epel/5/i386)
--   [http://download.fedora.redhat.com/pub/epel/testing/5/i386](http://download.fedora.redhat.com/pub/epel/testing/5/i386)
+-   [http://download.fedoraproject.org/pub/epel/5/i386](http://download.fedoraproject.org/pub/epel/5/i386)
+-   [http://download.fedoraproject.org/pub/epel/testing/5/i386](http://download.fedoraproject.org/pub/epel/testing/5/i386)
 
 For EL 5 x86\_64:
 
--   [http://download.fedora.redhat.com/pub/epel/5/x86\_64](http://download.fedora.redhat.com/pub/epel/5/x86_64)
--   [http://download.fedora.redhat.com/pub/epel/testing/5/x86\_64](http://download.fedora.redhat.com/pub/epel/testing/5/x86_64)
+-   [http://download.fedoraproject.org/pub/epel/5/x86_64](http://download.fedoraproject.org/pub/epel/5/x86\_64)
+-   [http://download.fedoraproject.org/pub/epel/testing/5/x86_64](http://download.fedoraproject.org/pub/epel/testing/5/x86\_64)
 
 For EL 4 i386:
 
--   [http://download.fedora.redhat.com/pub/epel/4/i386](http://download.fedora.redhat.com/pub/epel/4/i386)
--   [http://download.fedora.redhat.com/pub/epel/testing/4/i386](http://download.fedora.redhat.com/pub/epel/testing/4/i386)
+-   [http://download.fedoraproject.org/pub/epel/4/i386](http://download.fedoraproject.org/pub/epel/4/i386)
+-   [http://download.fedoraproject.org/pub/epel/testing/4/i386](http://download.fedoraproject.org/pub/epel/testing/4/i386)
 
 For EL 4 x86\_64:
 
--   [http://download.fedora.redhat.com/pub/epel/4/x86\_64](http://download.fedora.redhat.com/pub/epel/4/x86_64)
--   [http://download.fedora.redhat.com/pub/epel/testing/4/x86\_64](http://download.fedora.redhat.com/pub/epel/testing/4/x86_64)
+-   [http://download.fedoraproject.org/pub/epel/4/x86_64](http://download.fedoraproject.org/pub/epel/4/x86\_64)
+-   [http://download.fedoraproject.org/pub/epel/testing/4/x86_64](http://download.fedoraproject.org/pub/epel/testing/4/x86\_64)
 
 ### Installing for SuSE Users
 
