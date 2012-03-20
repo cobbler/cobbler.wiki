@@ -16,6 +16,13 @@ By default, the boot CD menu will include all profiles and systems,
 you can force it to display a list of profiles/systems in concern
 with the following:
 
+In Cobbler versions >= 2.2.0
+
+    # cobbler buildiso --systems="system1 system2 system3"
+    # cobbler buildiso --profles="profile1 profile2 profile3"
+
+In Cobbler versions < 2.2.0
+
     # cobbler buildiso --systems="system1,system2,system3"
     # cobbler buildiso --profles="profile1,profile2,profile3"
 
