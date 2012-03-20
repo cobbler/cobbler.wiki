@@ -17,7 +17,7 @@ All of these are good reasons to want a mirror server for all things kickstart a
 
 The following instructions walk through an example of setting up a mirror of a Fedora install tree, including any updates. This will require a good bit of hard disk space (we'll show you how to hardlink to save space later), so be prepared :). These same commands work for all varieties of RHEL, Fedora, or Centos.
 
-First, follow the setup for a DVD import here using the Fedora 12 install media. See UsingCobblerImport. 
+First, follow the setup for a DVD import here using the Fedora 12 install media. See [Using Cobbler Import]. 
 
 Once the import is complete, we'll add the mirrors...
 
