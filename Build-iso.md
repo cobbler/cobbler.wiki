@@ -19,12 +19,12 @@ with the following.
 Cobbler versions >= 2.2.0:
 
     # cobbler buildiso --systems="system1 system2 system3"
-    # cobbler buildiso --profles="profile1 profile2 profile3"
+    # cobbler buildiso --profiles="profile1 profile2 profile3"
 
 Cobbler versions < 2.2.0:
 
     # cobbler buildiso --systems="system1,system2,system3"
-    # cobbler buildiso --profles="profile1,profile2,profile3"
+    # cobbler buildiso --profiles="profile1,profile2,profile3"
 
 If you need to install into a lab (or other environment) that does not have network
 access to the cobbler server, you can also copy a full distribution tree plus profile
