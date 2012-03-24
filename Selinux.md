@@ -41,3 +41,9 @@ While many users with SELinux distributions opt to turn SELinux off, you may wis
        getsebool -a|grep cobbler
 
 For older distributions, the information suggested by "Cobbler check" should be sufficient.   This is just a few fcontext commands and setting httpd_can_network_connect.
+
+### ProtocolError: &lt;ProtocolError for x.x.x.x:80/cobbler_api: 503 Service Temporarily Unavailable&gt;
+
+If you see this when you run "cobbler check" or any other cobbler command, it means SELinux is blocking httpd from talking with cobblerd. The command to fix this is:
+
+`setsebool -P httpd_can_network_connect true`
