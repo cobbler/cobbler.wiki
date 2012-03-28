@@ -18,7 +18,7 @@ you to use the same source information (and maintain that), but
 have it work in different ways for different profiles and different
 systems.
 
-It also means that Cobbler, when use use "cobbler import" can
+It also means that Cobbler, when you use "cobbler import" can
 assign kickstarts that work for fully automated installs out of the
 box, but they are also easy to customize and change by manipulating
 settings on cobbler objects or editing the global cobbler settings
