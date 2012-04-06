@@ -1,5 +1,5 @@
-# Debian Squeeze (2.3.0 devel tested on 6.0.4)
-
+# Debian Squeeze 
+### (2.3.0 devel tested on 6.0.4)
 To install cobbler from source on Debian Squeeze, the following steps need to be made:
 <pre>
 apt-get install make # for build
