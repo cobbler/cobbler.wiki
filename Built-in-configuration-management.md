@@ -11,7 +11,7 @@ Cobbler's internal CMS is focused around packages and templated configuration fi
 
 This all works using the same
 [Cheetah-powered](http://cheetahtemplate.org) templating engine
-used in [KickstartTemplating](/cobbler/wiki/KickstartTemplating),
+used in [KickstartTemplating](/cobbler/cobbler/wiki/KickstartTemplating),
 so once you learn about the power of treating your distribution
 answer files as templates, you can use the same templating to drive
 your CMS configuration files.
