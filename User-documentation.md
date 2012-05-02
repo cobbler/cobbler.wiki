@@ -11,7 +11,7 @@ Start here to learn about what Cobbler can do and how to set it up.
   * [Using Cobbler Import](Using Cobbler Import) -- Guide on how to import distributions from DVD or mirrors and get going quickly.   Everyone should read this.
   * [Cobbler Web Interface](Cobbler Web Interface) -- using the Cobbler Web interface, and how to set it up.  The Web UI is optional if you prefer the command line.
   * [How We Model Things](How We Model Things) -- the different object types in cobbler and how we represent your configuration for easy manipulation
-  * [Koan](Koan) -- using Cobbler's helper tool to reinstall, install, and update managed nodes -- whether physically or for VM installs on hypervisors.
+  * [Koan](Koan) -- using Cobbler's helper tool on nodes to reinstall, install, and update themselves (pull style)
   * [Distribution Support](Distribution Support) -- notes on levels of support for different platforms
   * [Advanced Topics](Advanced Topics) -- an overview of various advanced features that may be covered elsewhere in the Wiki in greater depth.  A vestige of the old manpage docs, this is getting broken out below.
 
