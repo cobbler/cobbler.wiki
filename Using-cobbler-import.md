@@ -157,6 +157,12 @@ Here's an example configuration:
 
 Adapt this to your own environment.
 
+### SELinux
+
+Most likely you are using SELinux since it has been in the Linux mainline since 2.6, as a result you'll need to allow network access from the Apache web server.
+
+    setsebool -P httpd_can_network_connect true
+
 ### Services
 
 Depending on whether you are running DHCP and DNS on the same box,
