@@ -21,15 +21,13 @@ First, follow the setup for a DVD import here using the Fedora 12 install media.
 
 Once the import is complete, we'll add the mirrors...
 
-
     cobbler repo add --mirror=http://download.fedora.redhat.com/pub/fedora/linux/updates/12/ --name=f12-i386-updates 
 
     cobbler repo add --mirror=http://download.fedora.redhat.com/pub/fedora/linux/releases/12/Everything/i386/ --name=f12-i386-everything 
 
-
 Please replace i386 with your preferred architecture. If you own x86_64 or ppc machines as well, just change it. If you're not running Fedora, insert your yum URLs of choice.  It all works the same!
 
-These are just a few common examples. Say you have a RHEL5 or Centos4 machine? Perhaps you would want to add something from [http://fedoraproject.org/wiki/EPEL EPEL], [http://rpmfusion.org/ RPM Fusion], or someplace else? No problem.
+These are just a few common examples. Say you have a RHEL5 or Centos4 machine? Perhaps you would want to add something from [EPEL](http://fedoraproject.org/wiki/EPEL), [RPM Fusion](http://rpmfusion.org/), or someplace else? No problem.
 
 Now that we've added the mirrors, let's pull down the content. This will take a little while, but subsequent updates won't take nearly as long.
 
