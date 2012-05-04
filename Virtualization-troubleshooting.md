@@ -67,3 +67,10 @@ existing domain. It does not come from Cobbler/koan and your
 installation will not be affected. We agree they are confusing but
 they are not coming from Cobbler or Koan.
 
+## VirtualBox version 4+ won't PXE boot, DHCP logs show up nothing
+
+If you setup cobbler all correctly and you are trying to network book with PXE and you receive this error right after the VirtualBox POST:
+
+    FATAL: No bootable medium found! System halted. 
+
+Be sure to install to install the VirtualBox Extensions Pack to enable PXE boot support.
