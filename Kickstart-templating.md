@@ -320,7 +320,7 @@ variables:
     to better tell when kickstarts are fully complete. The
     implementation of what "kickstart\_done" means may vary depending
     on the cobbler version, but it should always be placed in a
-    kickstart template as the last line in %post.
+    kickstart template as the last line in %post. Beware in version 2.2.0, $kickstart_done does not exist anymore. Use $SNIPPLET('kickstart_done') instead between a cheetah stanza.
 -   (there may be other
     [Kickstart Snippets](Kickstart Snippets) and macros
     used not listed above)
@@ -408,4 +408,3 @@ cobbler manage your kickstart files, though the URL functionality is provided fo
 -   [Cheetah web page](http://cheetahtemplate.org)
 -   [Article on some Cheetah features (devshed.com)](http://www.devshed.com/c/a/Python/Templating-with-Cheetah/3/)
 -   [RHEL 5 Install Guide (section on kickstart options)](http://www.redhat.com/docs/manuals/enterprise/RHEL-5-manual/Installation_Guide-en-US/s1-kickstart2-options.html)
-
