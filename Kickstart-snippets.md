@@ -351,8 +351,7 @@ Assuming you have profiles named rhel5, rhel5-test, rhel4 and
 rhel4-test. You need to install packages depending if it a test
 system or not.
 
-    #set $p = $getVar('$profile')
-    #if 'test' in $p
+    #if 'test' in $profile_name
     #Test System selected, adding some more packages
     compat-gcc-32
     compat-gcc-32-c++
