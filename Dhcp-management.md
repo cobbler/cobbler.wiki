@@ -48,9 +48,9 @@ If using dnsmasq, the template file is `/etc/cobbler/dnsmasq.template` but it ba
 
 Suppose the following command is given:
 
-    cobbler system add --name=AA:BB:CC:DD:EE:FF --ip=192.168.1.1
+    cobbler system add --name=foo --profile=<profile name> --interface=eth0 --mac=AA:BB:CC:DD:EE:FF --ip-address=192.168.1.1
 
-That will take the template file in `/etc/cobbler/dhcp.template`, fill in the appropriate fields, and generate a fuller configuration file `/etc/dhcpd.conf` that includes this machine, and ensures that when AA:BB:CC:DD:EE:FF asks for an IP, it gets 192.168.1.1. The `--ip=...` specification is optional; DHCP can make dynamic assignments within a configured range.
+That will take the template file in `/etc/cobbler/dhcp.template`, fill in the appropriate fields, and generate a fuller configuration file `/etc/dhcpd.conf` that includes this machine, and ensures that when AA:BB:CC:DD:EE:FF asks for an IP, it gets 192.168.1.1. The `--ip-address=...` specification is optional; DHCP can make dynamic assignments within a configured range.
 
 To make this active, run:
 
