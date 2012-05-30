@@ -46,7 +46,7 @@ If using dnsmasq, the template file is `/etc/cobbler/dnsmasq.template` but it ba
 
 ## How It Works
 
-Suppose the following command is given (where **&lt;profile name&gt;** is an existing profile in cobbler):
+Suppose the following command is given (where &lt;profile name&gt; is an existing profile in cobbler):
 
     cobbler system add --name=foo --profile=<profile name> --interface=eth0 --mac=AA:BB:CC:DD:EE:FF --ip-address=192.168.1.1
 
