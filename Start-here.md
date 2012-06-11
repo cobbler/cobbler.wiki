@@ -78,7 +78,7 @@ On the cobbler server:
     # Register a client machine (e.g. "workstation1") and its network details
     # and associate it with a profile
     cobbler system add --name=workstation1 \
-      --mac=AA:BB:CC:DD:EE:FF --ip=III.JJJ.KKK.LLL \
+      --mac=AA:BB:CC:DD:EE:FF --ip-address=III.JJJ.KKK.LLL \
       --profile=rhel5_workstation \
       --netboot-enabled=true 
 
