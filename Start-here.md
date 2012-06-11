@@ -67,7 +67,7 @@ On the cobbler server:
     cobbler import --path=/mnt --name=rhel5 --arch=x86_64
 
     # Create a profile (e.g. "rhel5_workstation") and associate it with that distro
-    cobbler profile add --name=rhel5_workstation --distro=rhel5
+    cobbler profile add --name=rhel5_workstation --distro=rhel5-x86_64
 
     # Set up a kickstart file.
     # (Details beyond the scope of this particular example.)
