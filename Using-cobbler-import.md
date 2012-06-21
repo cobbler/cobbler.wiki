@@ -4,7 +4,7 @@ _Although this document is called "Using cobbler import", it currently covers ad
 
 The purpose of "cobbler import" is to  set up a network install server for one or more distributions. This mirrors content based on a DVD image, an ISO file, a tree on a mounted filesystem, an external rsync mirror or SSH location.
 
-The illustrations are based on a Redhat-like OS for the clients.  See also [Distribution support](Distribution support).
+The illustrations are based on a Red Hat-like OS for the clients.  See also [Distribution support](Distribution support).
 
 ## Setting Up A Provisioning Server From Scratch
 
@@ -94,7 +94,7 @@ Should you want to force the usage of a specific cobbler kickstart template for 
 ## Kickstarts
 
 Kickstarts are answer files that script the installation of the OS.
-Well, for Fedora and Red Hat based distributions it is called
+Well, for Fedora and Red Hat-based distributions it is called
 kickstart. We also support other distributions that have similar
 answer files, but let's just use kickstart as an example for now.
 The kickstarts automatically assigned above will install physical
