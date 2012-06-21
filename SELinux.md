@@ -1,8 +1,8 @@
-Providing working policies for SElinux (and AppArmor) is the responsibility of downstream (e.g. your Linux or repo vendor). Unfortunately, every now and then issues tend to pop up on the mailing lists or in the issue tracker. Since we're really not in the position to resolve SElinux issues, all reported bugs will be closed. All we can do is try to document these issues here, hopefully the community is able to provide some feedback/workarounds/fixes.
+Providing working policies for SELinux (and AppArmor) is the responsibility of downstream (e.g. your Linux or repo vendor). Unfortunately, every now and then issues tend to pop up on the mailing lists or in the issue tracker. Since we're really not in the position to resolve SELinux issues, all reported bugs will be closed. All we can do is try to document these issues here, hopefully the community is able to provide some feedback/workarounds/fixes.
 
 ### Fedora 16 / RHEL6 / CentOS6 - Python MemoryError
 
-Obscure error message for which a solution is unknown. The workaround is to disable SElinux.
+Obscure error message for which a solution is unknown. The workaround is to disable SELinux.
 
      Starting cobbler daemon: Traceback (most recent call last):
      File "/usr/bin/cobblerd", line 76, in main
@@ -19,7 +19,7 @@ Obscure error message for which a solution is unknown. The workaround is to disa
 
 ### Fedora 14
 
-While many users with SELinux distributions opt to turn SELinux off, you may wish to keep it on.  For Fedora 14 you might want to amend the selinux policy settings:
+While many users with SELinux distributions opt to turn SELinux off, you may wish to keep it on.  For Fedora 14 you might want to amend the SELinux policy settings:
 
        /usr/sbin/semanage fcontext -a -t public_content_rw_t "/var/lib/tftpboot/.*"
        /usr/sbin/semanage fcontext -a -t public_content_rw_t "/var/www/cobbler/images/.*"
