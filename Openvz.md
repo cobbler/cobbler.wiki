@@ -1,12 +1,8 @@
 Support for OpenVZ containers in Cobbler
 
-THIS FUNCTIONS CONSIDERED AS ALPHA STAGE FOR TESTING AND LIMITED USAGE!
+THIS FUNCTION IS CONSIDERED ALPHA QUALITY
 USAGE IN PRODUCTION CAN BE DANGEROUS! YOU'VE BEEN WARNED!
- 
-Cobbler is amazing tool for deploying barebones and virtual machines and I think it is suitable for
-deploying OpenVZ containers too.
 
-Current support for OpenVZ is rather basic, but I think this functionality can reach level we have now for KVM.
 
 How to use it?
 
@@ -29,6 +25,7 @@ We use it on cobbler-side to be able allocate them from one place.
 We turn off pxe-menu creation for openvz containers to not pollute this menu.
 
 For exapmle:
+
 # cobbler profile add --name=vz01 --distro=CentOS6-x86_64 --kickstart=/your/kickstart.cfg \
 --ks_meta="lang=ru_RU.UTF-8 keyb=ru vz_ctid=101 vz_swappages=0:2G vz_numproc=120:120" \
 --repos="centos6-x86_64-os centos-x86_64-updates" \
