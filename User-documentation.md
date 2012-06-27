@@ -33,6 +33,7 @@ Koan can be used (run on the host machines, talks to cobbler) to help automate v
   * [Installing Virtual Guests](Installing Virtual Guests)-- an overview of how to do virtualization installs with koan+cobbler, start here
   * [Virtual Networking Setup](Virtual Networking Setup) -- virtual networking setup for use with koan
   * [VMWare](VMware) -- how to use Koan with VMware instead of Xen or qemu/KVM
+  * [OpenVZ](OpenVZ) -- Experimental OpenVZ support
 
 ## Intermediate Features (A La Carte Usage Ok)
 
