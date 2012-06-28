@@ -6,6 +6,8 @@ USAGE IN PRODUCTION CAN BE DANGEROUS! YOU'VE BEEN WARNED!
 
 # How to use it?
 
+NOTE: Node you intend deploy OpenVZ containers on, should be prepared for that - see [how](http://wiki.openvz.org/Quick_installation).
+
 Because OpenVZ container is in nature chrooted environment we use cobbler+koan to create this on OpenVZ-enabled node. For cobbler and koan in case of OpenVZ all operations is similar - we should define distros, kickstarts, profiles, systems and so on with some additions.
 
 Now we do all operations only for RHEL/CentOS6. It may be suitable for recent Fedoras, but we do nothing for other distributions.
