@@ -6,7 +6,7 @@ USAGE IN PRODUCTION CAN BE DANGEROUS! YOU'VE BEEN WARNED!
 
 # How to use it?
 
-NOTE: Node you intend deploy OpenVZ containers on, should be prepared for that - see [how](http://wiki.openvz.org/Quick_installation).
+NOTE: Node you intend deploy OpenVZ containers on (koan side), should be prepared for that - see [how](http://wiki.openvz.org/Quick_installation).
 
 Because OpenVZ container is in nature chrooted environment we use cobbler+koan to create this on OpenVZ-enabled node. For cobbler and koan in case of OpenVZ all operations is similar - we should define distros, kickstarts, profiles, systems and so on with some additions.
 
