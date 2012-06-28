@@ -45,6 +45,7 @@ Because cobbler does not have a place to keep CTID you MUST use it in ks_meta (a
 
 For exapmle:
 
+<pre>
    # cobbler profile add --name=vz01 --distro=CentOS6-x86_64 --kickstart=/your/kickstart.cfg \
    --ks_meta="lang=ru_RU.UTF-8 keyb=ru vz_ctid=101 vz_swappages=0:2G vz_numproc=120:120" \
    --repos="centos6-x86_64-os centos-x86_64-updates" \
@@ -69,10 +70,13 @@ For exapmle:
    --subnet=MASK \
    --gateway=GATEWAY_IP \
    --name-servers=NAME_SERVERS_IPs
+</pre>
 
 On koan side:
 
+<pre>
    # koan --server=COBBLER_IP --virt --system=vz01
+</pre>
 
 This will start installation process. ovz-install script will install all packages and groups listed in $packages section. As root for installation ovz-install will use /vz/private/$VEID (/vz/private/101 for example above), that can be overriden with vz_ve_private variable in ks_meta (eg. vz_ve_private=/some/path or vz_ve_private=/other/path/$VEID or vz_ve_private=/some/path/101 - $VEID will be replaced with CTID).
 After installation ovz-install will process "services" option from kickstart like it do anaconda and run post-installation script, defined in kickstart (only in chroot), so you can tune the container for your needs. At the end of process ovz-install process installed tree to be truly OpenVZ container - creates dev files, change init scripts etc. Created container started after that, so you should be able to log in to it with root and password you defined for root in kickstart file.
@@ -80,6 +84,7 @@ After installation ovz-install will process "services" option from kickstart lik
 
 Options for creating OpenVZ containers.
 You should set virt-type to "openvz" in profile or system to create OpenVZ container.
+<pre>
 --virt-file-size not used for now. We think we can use it for logical volume creation, or quoting
 filesystem usage, or for creating containers in ploop-file.
 --virt-ram as for other VMs
@@ -87,3 +92,4 @@ filesystem usage, or for creating containers in ploop-file.
 --virt-path not used now. Container will be created in /vz/private/$VEID, where $VEID will be replaced by
 openvz with CTID (container ID). Can be redefined by vz_ve_private variable you can place in ks_meta.
 --virt_bridge not used now.
+</pre>
