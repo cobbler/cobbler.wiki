@@ -2,7 +2,7 @@ The initial provisioning of client systems with cobbler is just one component of
 
 One option is cobbler's own lightweight CMS.  For that, see the document [Built in configuration management](Built in configuration management).
 
-Here we discuss the other option: deploying a CMS such as puppet, cfengine, bcfg2, Chef, etc. 
+Here we discuss the other option: deploying a CMS such as [cfengine3](http://cfengine.com/), [puppet](http://puppetlabs.com/), [bcfg2](http://bcfg2.org), [Chef](http://wiki.opscode.com/display/chef/Home), etc. 
 
 Cobbler doesn't force you to chose a particular CMS (or to use one at all), though it helps if you do some things to link cobbler's profiles with the "profiles" of the CMS. This, in general, makes management of both a lot easier.
 
