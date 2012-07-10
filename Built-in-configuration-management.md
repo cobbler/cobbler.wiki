@@ -2,7 +2,7 @@
 
 Cobbler is not just an installation server, it can also enable two different types of ongoing configuration management system (CMS):
 
-* integration with an established external CMS such as [cfengine3](http://cfengine.com/) or [puppet](http://puppetlabs.com/), discussed [elsewhere](Using cobbler with a configuration management system);
+* integration with an established external CMS such as [cfengine3](http://cfengine.com/), [bcfg2](http://bcfg2.org), [Chef](http://wiki.opscode.com/display/chef/Home), or [puppet](http://puppetlabs.com/), discussed [elsewhere](Using cobbler with a configuration management system);
 * its own, much simpler, lighter-weight, internal CMS, discussed here.
 
 ## Setting up
