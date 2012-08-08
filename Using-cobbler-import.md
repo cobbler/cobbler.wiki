@@ -20,11 +20,13 @@ The illustrations are based on a Red Hat-like OS for the clients.  See also [Dis
         # Download the Fedora DVD image and mount it, either with a real CD or a
         # loopback (mkdir /somedir; mount -o loop your.iso /somedir)
     
-        # import from inserted DVD
-        cobbler import --path=/media/dvd --name=Fedora12
+        # import from inserted DVD (note it seems that without an architecture, it will
+        # not actually import
+
+        cobbler import --path=/media/dvd --name=Fedora12 --arch=x86_64
     
         # ...OR... import from the mounted ISO example
-        cobbler import --path=/somedir --name=Fedora12
+        cobbler import --path=/somedir --name=Fedora12 --arch=i586
     
         cobbler sync
 
