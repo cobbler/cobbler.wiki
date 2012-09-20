@@ -106,6 +106,7 @@ For more complex environments, a simple netboot infrastructure and a single inst
   * [Deploy Feature](Deploy Feature): Easier virt deployment all in one central place using a variety of transports
   * [Replication](Replication): cobbler can replicate configurations to other cobbler servers for performance and disaster recovery
   * [Build Iso](Build Iso): How to build net install CD's with a menu of all of your profiles on them, in one easy step
+  * [Adding extra repositories to "buildiso standalone" media](Adding extra repositories to "buildiso standalone" media): Creating standalone install media which includes extra repositories, allowing full installation on disconnected systems.
   * [Anaconda Monitoring](Anaconda Monitoring) : Using the anaconda installation monitoring feature for tracking and logging install progress remotely *DEPRECATED*
   * [System Retirement and Secure Erasure](System Retirement): how to securely wipe a system with Cobbler and DBAN
   * [Auto Registration](Auto Registration) : how to create Cobbler System records during PXE
