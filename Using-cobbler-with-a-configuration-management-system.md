@@ -164,7 +164,9 @@ network interfaces on the node being managed.
 
 ## Chef support
 
-Documentation to be added
+Documentation to be added.
+
+There is some integration information on bootstrapping chef clients with cobbler in [this blog article](http://blog.milford.io/2012/03/getting-a-basic-cobbler-server-going-on-centos/)
 
 ## cfengine support
 
