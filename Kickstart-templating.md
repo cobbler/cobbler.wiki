@@ -70,29 +70,33 @@ system of overriding things from the most specific (systems) to the
 least specific (profiles, then distros) to allow for
 customizations.
 
-## Basic Variable substitution
+## Basic variable substitution
 
-Given the following commands
+Suppose you have many systems which all need a "/var" filesystem,
+but you wish its size to be different across different systems.
+Assume you have already established a profile and its kickstart file thus:
 
-    cobbler profile add --name=foo --distro=RHEL-5-i386 --kickstart=/opt/cobbler/templates/example
-    cobbler profile edit --name=foo --ksmeta="noun=spot verb=run"
-    cobbler system add --name=bar --profile=foo --ksmeta="verb=jump"
+     cobbler profile add --name=foo --distro=RHEL-5-i386 --kickstart=/opt/cobbler/templates/example.ks
 
-And the kickstart template /opt/cobbler/templates/example:
+Initially that `example.ks` file will contain a line something like:
 
-    See $noun $verb
+    logvol /var --fstype ext3 --name=var --vgname=SysVG --size=5000
 
-The following file would be generated for profile foo:
+This would mean all systems have the same-sized "/var".
 
-    See spot run
+Now adjust `example.ks`, replacing the size value with a variable:
 
-And for the system, bar:
+    logvol /var --fstype ext3 --name=var --vgname=SysVG --size=$varsize
 
-    See spot jump
+The following commands will result in a default value of 5000 for most systems,
+but system "bigger" will receive the value 8000:
 
-This is of course very contrived, though you can imagine
-substituting in things like server locations, configuration file
-settings, timezones, etc.
+    cobbler profile edit --name=foo --ksmeta="varsize=5000"
+    cobbler system add --name=bigger --profile=foo --ksmeta="varsize=8000"
+
+To generalise to more than one variable the `--ksmeta` becomes something like:
+
+    ... --ksmeta="varsize=8000 anothervar=anothervalue"
 
 ## Snippets
 
