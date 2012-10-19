@@ -354,7 +354,7 @@ to the whitelist in /etc/cobbler/settings.
 
 ## Further info
 
-_This was originally a separate section in "Advanced topics", itself originally part of the original, oversized man page. It has been moved here, but needs to be merged properly with the text above._
+_This had been a separate section in "Advanced topics" in the original, oversized man page. It has been moved here, but needs to be merged properly with the text above._
 
 If and only if --kickstart options reference filesystem URLs, --ksmeta allows for templating of the kickstart files to achieve advanced functions.  If the --ksmeta option for a profile read --ksmeta="foo=7 bar=llama", anywhere in the kickstart file where the string "$bar" appeared would be replaced with the string "llama".  
 
