@@ -98,20 +98,7 @@ To generalise to more than one variable the `--ksmeta` becomes something like:
 
     ... --ksmeta="varsize=8000 anothervar=anothervalue"
 
-## Snippets
-
-If you find yourself reusing a lot of pieces of code between
-several different kickstart templates, cobbler snippets are for
-you.
-
-Read more at [Kickstart Snippets](Kickstart-snippets)
-
-That page also includes some user contributed snippet examples --
-some of which make some heavy use of the Cheetah template engine.
-Snippets don't have to be complex, but you may find those examples
-educational.
-
-## Escaping
+### Escaping
 
 If your kickstart file contains any shell macros like
 `$(list-harddrives)` they should be escaped like this:
@@ -200,6 +187,19 @@ kickstart file only if a variable is defined, that is also doable.
     #if $foo
       this line will show $foo but only if it is defined, else there will be nothing here
     #end if
+
+## Snippets
+
+If you find yourself reusing a lot of pieces of code between
+several different kickstart templates, cobbler snippets are for
+you.
+
+Read more at [Kickstart Snippets](Kickstart-snippets)
+
+That page also includes some user contributed snippet examples --
+some of which make some heavy use of the Cheetah template engine.
+Snippets don't have to be complex, but you may find those examples
+educational.
 
 ## Networking
 
