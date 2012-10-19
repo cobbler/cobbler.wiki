@@ -426,9 +426,9 @@ installation, the kickstart needs a *key* option, either setting
 the key or explicitly skipping it.
 
 This is not to be confused with
-[TipsForRhn](/cobbler/wiki/TipsForRhn), which includes registration
+[Tips for RHN](Tips-for-RHN), which includes registration
 instructions for RHN Hosted and Satellite. Cobbler actually is
-happy with "key --skip" in most cases.
+happy with `key --skip` in most cases.
 
 See also:
 
