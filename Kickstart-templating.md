@@ -63,7 +63,7 @@ take the following precedence:
 If a distro has an attribute "bar" and the profile that is the
 child of the distro does not, the profile will still have the value
 of "bar" accessible in the kickstart template. However, if the
-system then supplies it's own value for "bar", the system value,
+system then supplies its own value for "bar", the system value,
 not the distro value, will be used in rendering the kickstart for
 the system. This is what we mean by "inheritance". It is a simple
 system of overriding things from the most specific (systems) to the
