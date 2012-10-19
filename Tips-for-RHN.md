@@ -22,11 +22,11 @@ If you are using a copy of Cobbler that came bundled with Spacewalk or Satellite
 
 ### Installation Numbers
 
-See the section called "RHEL Keys" on the KickstartSnippets page. It's a useful way to store all of your install keys in cobbler and use them automatically as needed.
+See the section called "RHEL Keys" on the [Kickstart Snippets](Kickstart Snippets) page. It's a useful way to store all of your install keys in cobbler and use them automatically as needed.
 
 ### Repository Mirroring
 
-Cobbler has limited/experimental support for mirroring RHN-channels, see the cobbler manpage for details. Basically you just specify a "cobbler repo add" with the path "rhn://channel-name". This requires a version of yum-utils 1.0.4 or later, installed on the cobbler boot server. Only the arch of the cobbler server can be mirrored. See ManageYumRepos.
+Cobbler has limited/experimental support for mirroring RHN-channels, see the cobbler manpage for details. Basically you just specify a "cobbler repo add" with the path "rhn://channel-name". This requires a version of yum-utils 1.0.4 or later, installed on the cobbler boot server. Only the arch of the cobbler server can be mirrored. See [Manage Yum Repos](Manage Yum Repos).
 
 If you require better mirroring support than what yum provides, please consider Red Hat Satellite Server.
 
