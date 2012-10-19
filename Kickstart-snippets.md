@@ -1,70 +1,48 @@
-Kickstart Snippets are a way of reusing common blocks of code
-between kickstarts (though this also works on files other than
-kickstart templates, but that's a sidenote). For instance, the
-default Cobbler installation has a snippet called
-"$SNIPPET('func\_register\_if\_enabled')" that can help set up the
-application called Func
-([http://fedorahosted.org/func](http://fedorahosted.org/func)).
-This means that every time that this SNIPPET text appears in a
-kickstart file it is replaced by the contents of
-/var/lib/cobbler/snippets/func\_register\_if\_enabled. This allows
-this block of text to be reused in every kickstart template -- you
-may think of snippets, if you like, as templates for templates!
+Kickstart snippets are a way of reusing common blocks of code
+across several kickstart template (and other) files.
+When such a line appears in a kickstart template
+it is replaced by the contents of the corresponding file.
+This allows a common block of text from that file to be included in many kickstart templates.
+You may envisage snippets as being templates for templates.
 
-To review, the syntax looks like:
-
-    SNIPPET::snippet_name_here
-
-Where the name following snippet corresponds to a file in
-
-    /var/lib/cobbler/snippets
-
-with the same name.
-
-Snippets are implemented using a Cheetah function. Although the
-legacy syntax ("SNIPPET::snippet\_name\_here") will still work, the
-preferred syntax is:
+The preferred syntax is:
 
     $SNIPPET('snippet_name_here')
 
-You can still use the legacy syntax if you prefer, but a small bit
-of functionality is lost compared to the new style.
+where `snippet_name_here` corresponds to a file of that name
+in the cobbler snippets directory `/var/lib/cobbler/snippets`
+or one of its subdirectories (see later).
 
-## Advanced Snippets
+For instance, the
+default Cobbler installation has a snippet called
+`func_register_if_enabled` that can help set up the
+application called Func
+([http://fedorahosted.org/func](http://fedorahosted.org/func)).
 
-If you want, you can use a snippet name across many templates, but
-have the snippet be /different/ for specific profiles and/or system
-objects. Basically this means you can override the snippet with
-different contents in certain cases.
+The legacy syntax `SNIPPET::snippet_name_here` is now deprecated
+and has reduced functionality compared to the new style.
 
-An example of this is if you want to a snippet called
-"partition\_select" slightly for a certain profile (or set of
-profiles) but don't want to change the master template that they
-all share.
+## Snippets and inheritance
 
-This could also be used to set up a package list -- for instance,
-you could store the base package list to install in
-/var/lib/cobbler/snippets/package\_list, but override it for
-certain profiles and systems. This would allow you to ultimately
-create less kickstart templates and leverage the kickstart
-templating engine more by just editing the smaller and more easily
-readable snippet files. These also help keep your kickstarts
-manageable and keep them from becoming too long.
+If you want, you can use a common snippet _name_ across many templates, but
+have it result in different template _contents_ in specific profiles and/or system
+objects.
+For example, you could store a default base package list to install,
+but override it with a different list on particular systems.
 
-The resolution order for kickstart templating evaluation is to use
-the following paths in order, finding the first one if it exists
-(per\_distro was added in cobbler 2.0).
+The result is a smaller and more manageable number of kickstart templates,
+utilising the power of Cobbler's inheritance mechanism.
+
+Cobbler looks for a given template name in order down the following paths,
+using the first one it encounters.  Note that `per_distro` was only added in cobbler 2.0.
 
     /var/lib/cobbler/snippets/per_system/$snippet_name/$system_name
     /var/lib/cobbler/snippets/per_profile/$snippet_name/$profile_name
     /var/lib/cobbler/snippets/per_distro/$snippet_name/$distro_name
     /var/lib/cobbler/snippets/$snippet_name
 
-As with the rest of cobbler, systems override profiles as they are
-more specific, though if the system file did not exist, it would
-use the profile file. As a general safeguard, always create the
-/var/lib/cobbler/snippets/$snippet\_name file if you create the
-per\_system and per\_profile ones.
+As a general safeguard, if you create a particular snippet in any of the `per_*` directories,
+always also create the default final file in `/var/lib/cobbler/snippets`.
 
 ## Subdirectories
 
@@ -74,9 +52,9 @@ and will follow the order of precedence listed above. For example:
     /var/lib/cobbler/snippets/$subdirectory/$snippet_name
 
 This would be referenced in your kickstart template as
-$SNIPPET('$subdirectory/$snippet\_name').
+`$SNIPPET('$subdirectory/$snippet_name')`.
 
-Replace the dollar sign names with the actual values, such as ...
+Replace the dollar sign names with the actual values, such as:
 
     $SNIPPET('example.org/dostuff')
 
