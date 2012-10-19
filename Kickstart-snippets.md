@@ -22,7 +22,7 @@ application called Func
 The legacy syntax `SNIPPET::snippet_name_here` is now deprecated
 and has reduced functionality compared to the new style.
 
-## Snippets and inheritance
+## Subdirectories for inheritance
 
 If you want, you can use a common snippet _name_ across many templates, but
 have it result in different template _contents_ in specific profiles and/or system
@@ -44,7 +44,7 @@ using the first one it encounters.  Note that `per_distro` was only added in cob
 As a general safeguard, if you create a particular snippet in any of the `per_*` directories,
 always also create the default final file in `/var/lib/cobbler/snippets`.
 
-## Subdirectories
+## Subdirectories for organization
 
 Snippets can be placed in subdirectories for better organization,
 and will follow the order of precedence listed above. For example:
