@@ -3,7 +3,7 @@ This document also pertains to other distributions that use answer files.
 
 If you have many different configurations
 it is all too easy to end up with many different answer files or for the answer
-files become complex. Cobbler's kickstart templating
+files to become complex. Cobbler's kickstart templating
 system assists in controlling these problems.
 
 When cobbler profiles (created with `cobbler profile add`) are
@@ -70,7 +70,7 @@ system of overriding things from the most specific (systems) to the
 least specific (profiles, then distros) to allow for
 customizations.
 
-## Basic variable substitution
+## Variable substitution
 
 Suppose you have many systems which all need a "/var" filesystem,
 but you wish its size to be different across different systems.
@@ -84,109 +84,154 @@ Initially that `example.ks` file will contain a line something like:
 
 This would mean all systems have the same-sized "/var".
 
-Now adjust `example.ks`, replacing the size value with a variable:
+Now adjust `example.ks`, replacing the size value with a variable, say `$varMB`:
 
-    logvol /var --fstype ext3 --name=var --vgname=SysVG --size=$varsize
+    logvol /var --fstype ext3 --name=var --vgname=SysVG --size=$varMB
 
 The following commands will result in a default value of 5000 for most systems,
 but system "bigger" will receive the value 8000:
 
-    cobbler profile edit --name=foo --ksmeta="varsize=5000"
-    cobbler system add --name=bigger --profile=foo --ksmeta="varsize=8000"
+    cobbler profile edit --name=foo --ksmeta="varMB=5000"
+    cobbler system add --name=bigger --profile=foo --ksmeta="varMB=8000"
 
 To generalise to more than one variable the `--ksmeta` becomes something like:
 
-    ... --ksmeta="varsize=8000 anothervar=anothervalue"
+    ... --ksmeta="varMB=8000 anothervar=anothervalue"
+
+### Built-in variables
+
+Cobbler includes many built-in kickstart variables.
+These can be viewed with the command:
+
+    cobbler system dumpvars --name=system
+
+They include
+`$mac_address`, `$ip_address`, `$distro`, `$profile`, `$hostname`, etc.
+which you may recognize from cobbler command-line options.
+
+For example, if a cobbler server `cobbler.example.org` is set up to support a client `spartacus`:
+
+    cobbler system add --name=spartacus --profile=f10webserver-i386 --ip=192.168.50.5 --mac=AA:BB:CC:DD:EE:FF --hostname=spartacus.example.org
+
+and if the kickstart template contains the line:
+
+    echo "I was installed from Cobbler server $server and my system name is $system_name" > /etc/motd
+
+this would be rendered on the client as:
+
+    "I was installed from Cobbler server cobbler.example.org and my system name is spartacus"
 
 ### Escaping
 
 If your kickstart file contains any shell macros like
-`$(list-harddrives)` they should be escaped like this:
+`$(list-harddrives)` they should be escaped with a backslash like this:
 
     \$(list-harddrives)
 
-This prevents Cheetah from trying to substitute something for
-$(list-harddrives), or worse, getting confused and erroring out.
+This prevents Cheetah from attempting any substitution and from subsequent errors.
 
-In general, escaping things doesn't hurt, even though in all cases,
-things don't have to be escaped.
+In general, using such escape syntax is generally a good idea, even where not strictly necessary.
 
-Example:
+## Comments
 
-    This is an $elephant
-
-If there was no kickstart variable for "elephant", the kickstart
-templating engine would leave the string as is ... `$elephant`
-
-You should also be careful of the following stanza:
+There is a particular 'gotcha' with intended comments.
+Although the construction `#foo` (no spaces) might appear to be a comment in a template,
+it actually marks the beginning of an active Cheetah "directive".
+In particular, `#end foo` is the corresponding end of that directive.
+So if you intend the following to be comments round an active line:
 
     #start some section (this is a comment)
     echo "doing stuff"
     #end some section (this is a comment)
 
-if you want a comment to start with the word "end" place a space
-after the "\#" like this:
+you should include spaces after the "#", thus:
 
     # start some section (this is a comment)
     echo "doing stuff"
     # end some section (this is a comment)
 
-## Built In Variables
+### Further detail
 
-Cobbler includes a lot of built in kickstart variables.
+Cheetah distinguishes comments with single and double hash marks.
+Any line starting with `##` is withheld from the rendered kickstart file;
+it would typically be used for commentary within
+the template about its operation.
+By contrast, a line starting `#` is passed through;
+it would typically be commentary about the final rendered file.
 
-### What variables can I use?
+## Further Cheetah functionality
 
-Run this command to see all the templating variables at your
-disposal.
+Cobbler uses [Cheetah](http://cheetahtemplate.org) for kickstart
+templating.  Here we highlight just a few of its features.
 
-    cobbler system dumpvars --name=system
+### Checking for undefined variables
 
-Some of the built in variables that can be useful include
-$mac\_address, $ip\_address, $distro, $profile, $hostname, and so
-forth. You will recognize these as being commands that you would
-see in cobbler command line options.
+If a kickstart template uses a variable `$foo`, but that variable is undefined,
+it remains as its literal value.  This is probably not what you intend.
+More likely, you would wish to set a default value (say, in a profile)
+and then let it be over-ridden (say, in a system).
+Cheetah's `$getVar` accomplishes this:
 
-To make this a bit more clear, look at the following system add
-command:
+    $getVar('foo', 'default-value')
 
-    cobbler system add --name=spartacus --profile=f10webserver-i386 --ip=192.168.50.5 --mac=AA:BB:CC:DD:EE:FF --hostname=spartacus.example.org
-
-For the above command, assuming the kickstart template for
-fc6webserver contained the following line:
-
-    echo "I was installed from Cobbler server $server and my system name is $system_name" > /etc/motd
-
-The above line would be rendered as:
-
-    "I was installed from Cobbler server cobbler.example.org and my system name is spartacus"
-
-Again, the examples above are a bit contrived, but you can see how
-every variable given to the command line is accessible within
-templating. This is a rather useful feature and prevents having to
-specify a lot of additional templating variables with --ksmeta.
-
-## Checking For Variables That Might Not Exist
-
-Suppose you have some system objects that define a value for "foo",
-but sometimes they don't.
-
-The following Cheetah templating trick can be used to access a
-variable if it exists, and assign a default value if it doesn't
-exist.
-
-    #set $selinux_mode = $getVar('selinux', 'enforcing')
-
-or just
-
-    $getVar('selinux', 'enforcing')
-
-As a corollary, if you need to include a specific line in a
-kickstart file only if a variable is defined, that is also doable.
+To include a specific line only if a variable is defined:
 
     #if $foo
       this line will show $foo but only if it is defined, else there will be nothing here
     #end if
+
+### Built-in functions and extensibility
+
+You can optionally expose custom-written functions to all Cheetah
+templates. To see a list of these functions you have configured for
+your site (Cobbler doesn't currently ship with any) and/or add new
+functions, see [Extending Cheetah](Extending Cheetah).
+
+### Raw Escaping
+
+Because Cheetah attempts to interpret the dollar sign `$` as "include this variable",
+it is usually a good idea to escape it as `\$`. But this can sometimes impair legibility.
+If so, a block of lines may be declared `raw`, which means it will
+not be evaluated by Cheetah.
+
+    #raw
+    This $dollar sign will stay in the output regardless of what the --ksmeta metadata variables are
+    #end raw
+
+It is possible to cheat by assigning bash variables from the values
+of Cheetah variables, and use them inside raw blocks. This is
+useful if you want your shell scripts to be able to access
+templating variables but don't really want to make sure escaping is
+all super-correct.
+
+    %pre
+    foo = $foo
+    #raw
+    This $foo will be evaluated and will not appear with a dollar sign
+    and if you included funky shell scripts here you wouldn't have to worry
+    about escaping anything.  The $foo comes from bash and not Cheetah
+    #end raw
+
+### Raw escaping and Snippets
+
+Be aware: raw escaping also applies to SNIPPET directives. For
+example:
+
+    #raw
+    $SNIPPET('my_snippet')
+    #end raw
+
+results in:
+
+    $SNIPPET('my_snippet')
+
+Because `$SNIPPET` is inside `#raw` and `#end raw`, Cheetah does not expand it.
+This also applies to the legacy `SNIPPET::` syntax.
+
+### Conditionals
+
+Cheetah supports looping and if statements. More details are at
+the [Cheetah](http://cheetahtemplate.org) web page.
 
 ## Snippets
 
@@ -218,67 +263,6 @@ dumpvars --name=foo"
 Again, usually you should not have to access these directly, see
 [Advanced Networking](Advanced Networking) for details
 about Cobbler templates all the network info out for you.
-
-## Built-in functions and extensibility
-
-You can optionally expose custom-written functions to all Cheetah
-templates. To see a list of these functions you have configured for
-your site (Cobbler doesn't currently ship with any) and/or add new
-functions, see [Extending Cheetah](Extending Cheetah).
-
-## Raw Escaping
-
-Cobbler uses [Cheetah](http://cheetahtemplate.org) for kickstart
-templating. Since Cheetah sees "$" as "include this variable", it
-is usually a good idea to escape dollar signs in kickstart
-templates with \\$. However, this gets to be hard to read over
-time. It is easier to declare a block "raw", which means it will
-not be evaluated by Cheetah.
-
-    #raw
-    This $dollar sign will stay in the output regardless of what the --ksmeta metadata variables are
-    #end raw
-
-It is possible to cheat by assigning bash variables from the values
-of Cheetah variables, and use them inside raw blocks. This is
-useful if you want your shell scripts to be able to access
-templating variables but don't really want to make sure escaping is
-all super-correct.
-
-    %pre
-    foo = $foo
-    #raw
-    This $foo will be evaluated and will not appear with a dollar sign
-    and if you included funky shell scripts here you wouldn't have to worry
-    about escaping anything.  The $foo comes from bash and not Cheetah
-    #end raw
-
-### Raw escaping and Snippets
-
-Be aware: raw escaping also applies to SNIPPET directives. For
-example:
-
-    #raw
-    $SNIPPET('my_snippet')
-    #end raw
-
-Will not work as expected. The result will be:
-
-    $SNIPPET('my_snippet')
-
-Because $SNIPPET is inside \#raw \#end raw, Cheetah ignores it, and
-the snippet is not included. Note this also applies to the legacy
-SNIPPET:: syntax.
-
-The \#raw \#end raw directives should instead be placed inside of
-my\_snippet.
-
-## Conditionals
-
-Cheetah supports looping and if statements. For more of this, see
-the [Cheetah](http://cheetahtemplate.org) web page.
-
-(This section needs to be expanded)
 
 ## "Stanza" Support
 
@@ -368,27 +352,9 @@ However what modules you can import are very limited for security
 reasons. If you see a module cobbler won't let you import, add it
 to the whitelist in /etc/cobbler/settings.
 
-## Comments
-
-Cheetah makes comments with double hash marks "\#\#". Any line
-starting with "\#\#" will not show up in the rendered kickstart
-file at all.
-
-Kickstart comments "\#" will show up in the rendered output.
-
-Both styles of comments may be mixed. You can use "\#\#" to
-describe what you are doing in your templates, and those "\#\#"
-comments won't show up when someone looks at the rendered kickstart
-file in /var/www/cobbler.
-
-If this sounds complicated, it is. It's even more complicated in
-that Cheetah has special meanings for some things starting with
-"\#" like "\#if" or "\#include". It's pretty much safe to just use
-the single "\#" comment form everywhere though.
-
 ## Further info
 
-_This was originally a separate section in "Advanced topics" (itself originally part of the original, oversized man page. It has been moved here, but needs to be merged properly with the text above._
+_This was originally a separate section in "Advanced topics", itself originally part of the original, oversized man page. It has been moved here, but needs to be merged properly with the text above._
 
 If and only if --kickstart options reference filesystem URLs, --ksmeta allows for templating of the kickstart files to achieve advanced functions.  If the --ksmeta option for a profile read --ksmeta="foo=7 bar=llama", anywhere in the kickstart file where the string "$bar" appeared would be replaced with the string "llama".  
 
