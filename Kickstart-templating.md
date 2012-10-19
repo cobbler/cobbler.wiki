@@ -174,11 +174,30 @@ Cheetah's `$getVar` accomplishes this:
 
     $getVar('foo', 'default-value')
 
-To include a specific line only if a variable is defined:
+For example, Redhat systems can set up an RHN key with the `key ...` line in the kickstart:
 
-    #if $foo
-      this line will show $foo but only if it is defined, else there will be nothing here
-    #end if
+    key xxxxxx    # if the key is known
+    key --skip    # if key is unknown
+
+So if we know the keys for some, but not all, systems, the kickstart template can state:
+
+    # RHEL Install Key for $system_name
+    key $getVar('rhel_key', '--skip')
+
+then we specify the key, where known, when we define each system:
+
+    # cobbler system edit --name=key-known-a   --ksmeta="rhel_key=value-a"
+    # cobbler system edit --name=key-unknown-p
+
+This will be rendered as:
+
+    [ for system key-known-a ...]
+    # RHEL Install Key for key-known-a
+    key value-a
+
+    [ for system key-unknown-p ...]
+    # RHEL Install Key for key-unknown-p
+    key --skip
 
 ### Built-in functions and extensibility
 
@@ -230,8 +249,15 @@ This also applies to the legacy `SNIPPET::` syntax.
 
 ### Conditionals
 
-Cheetah supports looping and if statements. More details are at
-the [Cheetah](http://cheetahtemplate.org) web page.
+Cheetah supports looping and if statements.
+
+For instance, to include a specific line only if a variable is defined:
+
+    #if $foo
+      this line will show $foo but only if it is defined, else there will be nothing here
+    #end if
+
+More details are at the [Cheetah](http://cheetahtemplate.org) web page.
 
 ## Snippets
 
