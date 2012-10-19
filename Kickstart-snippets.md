@@ -179,7 +179,7 @@ about them.
 
 Note that some of these rely on cobbler's
 [Cheetah powered](http://cheetahtemplate.org)
-[KickstartTemplating](/cobbler/wiki/KickstartTemplating) engine
+[Kickstart Templating](Kickstart Templating) engine
 pretty heavily so they might be a little hard to read at first.
 Snippets can just be simple reusable blocks of basic copy and paste
 text and can also be simple. Either way works depending on what you
