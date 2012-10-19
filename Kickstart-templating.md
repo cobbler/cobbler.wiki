@@ -1,59 +1,51 @@
-Kickstarts automate Red Hat and Fedora based Linux installations.
-This document also pertains to templating as it relates to other
-distributions, which also have similar answer files. 
+Kickstarts automate Red Hat and Fedora based Linux installations using "answer files".
+This document also pertains to other distributions that use answer files. 
 
-With any distribution if you are repeatedly installing a lot of
-different configurations, you can get into a scenario where you
-have too many different answer files to maintain or the answer
-files get to be rather complex and unruly. A kickstart templating
-system, such as Cobbler's, can help you keep these under control.
+If you have many different configurations
+it is all too easy to end up with many different answer files or for the answer
+files become complex. Cobbler's kickstart templating
+system assists in controlling these problems.
 
-When cobbler profiles (created with "cobbler profile add") are
-created with the parameter --kickstart and the kickstart lives on
-the filesystem, the file is treated as a kickstart template, not a
-raw kickstart. This means they contain information about how to
-build a kickstart, but a given template might be modified by
-various variables on a per profile or per system basis. This allows
-you to use the same source information (and maintain that), but
-have it work in different ways for different profiles and different
-systems.
+When cobbler profiles (created with `cobbler profile add`) are
+created with the parameter `--kickstart` and the kickstart answer file lives on
+the filesystem, the file is treated as a kickstart template, rather than as a
+raw kickstart. Being a template, it allows variables
+to be substituted on a per-profile or per-system basis. This allows
+you to maintain and use the same source information, but
+have it work in different ways for different profiles and systems.
 
-It also means that Cobbler, when you use "cobbler import" can
+It also means that Cobbler, when you use `cobbler import`, can
 assign kickstarts that work for fully automated installs out of the
 box, but they are also easy to customize and change by manipulating
 settings on cobbler objects or editing the global cobbler settings
 file.
 
-The main feature in cobbler kickstart templating is the ability to
-declare variables on cobbler objects like distributions, profiles,
-and systems. On the command line, this is the --ksmeta parameter.
-The same source templates can result in different output based on
-different variables set in cobbler with --ksmeta, which this
-document will explain.
+A general kickstart answer file contains references to variables;
+particular cobbler objects such as distributions, profiles,
+and systems instantiate values for them via the `--ksmeta` parameter.
+So the same source template results in different output for different systems
+based on those `--ksmeta` values.
 
-## Down The Rabbit Hole
+## Background
 
-Templating is very powerful, especially if you have a very large
-amount of profiles and/or systems to maintain.
-
-Users can just treat templates like kickstarts, not explore this
+You may just treat templates like kickstarts, not explore this
 feature fully, or pretend this feature doesn't exist, but if more
 customization is needed, the support is there.
+While this article includes some complicated detail,
+it is optional, so take from it what just you need.
+It is not required that you understand all of it.
 
-This article will get into a lot of complicated (and optional)
-topics, so just take from it what you need. If this sounds too
-complicated, it's not required that you understand all of it.
+Basic variable solution is automagic and doesn't
+require any advanced knowledge of how the templating works.
 
-## First off
+### Cheetah
 
 Cobbler uses [Cheetah](http://cheetahtemplate.org/learn.html) for
 its kickstart templating engine. Read more at the Cheetah page and
 you will learn a lot of advanced features you can employ in your
-kickstart templates. However, knowledge of all parts of Cheetah are
-not required. Basic variable solution is automagic and doesn't
-require any advanced knowledge of how the templating works.
+kickstart templates.
 
-Cheetah is nice in that most of the things you can do in the
+Most of the things you can do in the
 powerful Python programming language you can do in your Cheetah
 templates, so it is very flexible. However some things do not look
 quite like Python, so you have to pay a little attention to the
@@ -61,8 +53,8 @@ syntax.
 
 ## Hierarchy
 
-As with all things in cobbler, kickstart template variables
-(--ksmeta) take the following precendence:
+Following the usual Cobbler pattern, kickstart template variables
+take the following precedence:
 
 -   Distro parameters come first
 -   Profile parameters override Distro Parameters
