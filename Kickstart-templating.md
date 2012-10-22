@@ -1,7 +1,9 @@
-Kickstarts automate Red Hat and Fedora based Linux installations using "answer files".
-This document also pertains to other distributions that use answer files. 
+Kickstarts automate the installation of Red Hat (and similar) systems using "answer files".
+This document also pertains to other distributions that such files.
 
-If you have many different configurations
+Answer files state the characteristics (such as disk partitions, packages, etc.)
+of the systems to be installed.
+If the systems at your site have different configurations
 it is all too easy to end up with many different answer files or for the answer
 files to become complex. Cobbler's kickstart templating
 system assists in controlling these problems.
