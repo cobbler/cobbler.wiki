@@ -8,25 +8,22 @@ it is all too easy to end up with many different answer files or for the answer
 files to become complex. Cobbler's kickstart templating
 system assists in controlling these problems.
 
-When cobbler profiles (created with `cobbler profile add`) are
-created with the parameter `--kickstart` and the kickstart answer file lives on
-the filesystem, the file is treated as a kickstart template, rather than as a
-raw kickstart. Being a template, it allows variables
-to be substituted on a per-profile or per-system basis. This allows
-you to maintain and use the same source information, but
-have it work in different ways for different profiles and systems.
+When a cobbler profile (created with `cobbler profile add`) is
+created with its parameter `--kickstart` referring to a real filename,
+that file is treated as a kickstart template, rather than as a
+raw kickstart file.  This templating aspect only applies to filename URLs;
+it cannot be applied to NFS and HTTP URLs.
+
+Being a template, the file can specify references to variables `$foo`, `$bar`, etc.
+The particular cobbler objects such as profiles and systems then instantiate
+their individual values with the `--ksmeta="foo=value-f bar=value-b"`
+from that single, common template.
 
 It also means that Cobbler, when you use `cobbler import`, can
 assign kickstarts that work for fully automated installs out of the
 box, but they are also easy to customize and change by manipulating
 settings on cobbler objects or editing the global cobbler settings
 file.
-
-A general kickstart answer file contains references to variables;
-particular cobbler objects such as distributions, profiles,
-and systems instantiate values for them via the `--ksmeta` parameter.
-So the same source template results in different output for different systems
-based on those `--ksmeta` values.
 
 ## Background
 
@@ -379,17 +376,6 @@ Example:
 However what modules you can import are very limited for security
 reasons. If you see a module cobbler won't let you import, add it
 to the whitelist in /etc/cobbler/settings.
-
-## Further info
-
-_This had been a separate section in "Advanced topics" in the original, oversized man page. It has been moved here, but needs to be merged properly with the text above._
-
-If and only if --kickstart options reference filesystem URLs, --ksmeta allows for templating of the kickstart files to achieve advanced functions.  If the --ksmeta option for a profile read --ksmeta="foo=7 bar=llama", anywhere in the kickstart file where the string "$bar" appeared would be replaced with the string "llama".  
-
-To apply these changes, "cobbler sync" must be run to generate custom kickstarts for each profile/system.
-
-For NFS and HTTP kickstart URLs, the "--ksmeta" options will have no effect. This is a good reason to let
-cobbler manage your kickstart files, though the URL functionality is provided for integration with legacy infrastructure, possibly including web apps that already generate kickstarts.
 
 ## Other Resources
 
