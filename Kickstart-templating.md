@@ -16,8 +16,7 @@ it cannot be applied to NFS and HTTP URLs.
 
 Being a template, the file can specify references to variables `$foo`, `$bar`, etc.
 The particular cobbler objects such as profiles and systems then instantiate
-their individual values with the `--ksmeta="foo=value-f bar=value-b"`
-from that single, common template.
+their individual values from that single, common template.
 
 It also means that Cobbler, when you use `cobbler import`, can
 assign kickstarts that work for fully automated installs out of the
