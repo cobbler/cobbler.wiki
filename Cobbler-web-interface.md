@@ -25,9 +25,8 @@ Who logs in and what they can access is controlled by [Web Authentication](Web A
 1.  You must have installed the cobbler-web package
 
 2.  Your `/etc/httpd/conf.d/cobbler_web.conf` should look something like this:
-    # This configuration file enables the cobbler web
-    # interface (django version)
-
+```
+    # This configuration file enables the cobbler web interface (django version)
     # Force everything to go to https
     RewriteEngine on
     RewriteCond %{HTTPS} off
@@ -42,11 +41,11 @@ Who logs in and what they can access is controlled by [Web Authentication](Web A
       Allow from all
     </Directory>
 
-    # Display Cobbler Themes + Logo graphics
+    # Display Cobbler Themes + Logo graphics.
     <Directory "/var/www/cobbler_webui_content">
       Order allow,deny
       Allow from all
-    </Directory>
+    </Directory>`
 
 3.  Your `/etc/cobbler/modules.conf` should look something like this:
 
