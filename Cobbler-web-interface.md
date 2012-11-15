@@ -25,27 +25,27 @@ Who logs in and what they can access is controlled by [Web Authentication](Web A
 1.  You must have installed the cobbler-web package
 
 2.  Your `/etc/httpd/conf.d/cobbler_web.conf` should look something like this:
-```
-    # This configuration file enables the cobbler web interface (django version)
-    # Force everything to go to https
-    RewriteEngine on
-    RewriteCond %{HTTPS} off
-    RewriteCond %{REQUEST_URI} ^/cobbler_web
-    RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI}
-
-    WSGIScriptAlias /cobbler_web /usr/share/cobbler/web/cobbler.wsgi
-
-    # The following Directory Entry in Apache Configs solves 403 Forbidden errors.
-    <Directory "/usr/share/cobbler/web">
-      Order allow,deny
-      Allow from all
-    </Directory>
-
-    # Display Cobbler Themes + Logo graphics.
-    <Directory "/var/www/cobbler_webui_content">
-      Order allow,deny
-      Allow from all
-    </Directory>`
+        
+        # This configuration file enables the cobbler web interface (django version)
+        # Force everything to go to https
+        RewriteEngine on
+        RewriteCond %{HTTPS} off
+        RewriteCond %{REQUEST_URI} ^/cobbler_web
+        RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI}
+        
+        WSGIScriptAlias /cobbler_web /usr/share/cobbler/web/cobbler.wsgi
+        
+        # The following Directory Entry in Apache Configs solves 403 Forbidden errors.
+        <Directory "/usr/share/cobbler/web">
+          Order allow,deny
+          Allow from all
+        </Directory>
+        
+        # Display Cobbler Themes + Logo graphics.
+        <Directory "/var/www/cobbler_webui_content">
+        Order allow,deny
+        Allow from all
+        </Directory>
 
 3.  Your `/etc/cobbler/modules.conf` should look something like this:
 
