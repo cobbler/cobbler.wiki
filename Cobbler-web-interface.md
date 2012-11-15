@@ -24,7 +24,31 @@ Who logs in and what they can access is controlled by [Web Authentication](Web A
 
 1.  You must have installed the cobbler-web package
 
-2.  Your `/etc/cobbler/modules.conf` should look something like this:
+2.  Your `/etc/httpd/conf.d/cobbler_web.conf` should look something like this:
+    # This configuration file enables the cobbler web
+    # interface (django version)
+
+    # Force everything to go to https
+    RewriteEngine on
+    RewriteCond %{HTTPS} off
+    RewriteCond %{REQUEST_URI} ^/cobbler_web
+    RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI}
+
+    WSGIScriptAlias /cobbler_web /usr/share/cobbler/web/cobbler.wsgi
+
+    # The following Directory Entry in Apache Configs solves 403 Forbidden errors.
+    <Directory "/usr/share/cobbler/web">
+      Order allow,deny
+      Allow from all
+    </Directory>
+
+    # Display Cobbler Themes + Logo graphics
+    <Directory "/var/www/cobbler_webui_content">
+      Order allow,deny
+      Allow from all
+    </Directory>
+
+3.  Your `/etc/cobbler/modules.conf` should look something like this:
 
     [authentication]  
     module = authn_configfile
@@ -32,20 +56,20 @@ Who logs in and what they can access is controlled by [Web Authentication](Web A
     [authorization]  
     module = authz_allowall
 
-3. Change the password for the 'cobbler' username:
+4. Change the password for the 'cobbler' username:
 
       htdigest /etc/cobbler/users.digest "Cobbler" cobbler
 
-4.  If this is not a new install, your Apache configuration for Cobbler might not be current. 
+5.  If this is not a new install, your Apache configuration for Cobbler might not be current. 
 
     cp /etc/httpd/conf.d/cobbler.conf.rpmnew /etc/httpd/conf.d/cobbler.conf
 
-5.  Now restart Apache and Cobblerd
+6.  Now restart Apache and Cobblerd
 
     /sbin/service cobblerd restart  
     /sbin/service httpd restart
 
-6.  If you use SELinux, you may also need to set the following, so that the WebUI can connect with the [XMLRPC](XMLRPC):
+7.  If you use SELinux, you may also need to set the following, so that the WebUI can connect with the [XMLRPC](XMLRPC):
 
     setsebool -P httpd_can_network_connect true
 
