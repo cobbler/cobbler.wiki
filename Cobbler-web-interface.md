@@ -86,7 +86,7 @@ To redirect access to the WebUI via https on an Apache webserver, you can use th
 
     ### Force SSL only on the WebUI
     <VirtualHost *:80>
-        <LocationMatch "^/cobbler/web/*">
+        <LocationMatch "^/cobbler_web/*">
            RewriteEngine on
            RewriteRule ^(.*) https://%{SERVER_NAME}/%{REQUEST_URI} [R,L]
        </LocationMatch>
