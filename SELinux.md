@@ -2,7 +2,7 @@ Providing working policies for SELinux (and AppArmor) is the responsibility of d
 
 ### Fedora 16 / RHEL6 / CentOS6 - Python MemoryError
 
-Obscure error message for which a solution is unknown. The workaround is to disable SELinux.
+Obscure error message for which a solution is unknown. The workaround is to disable SELinux or build a custom SELinux module to run cobbler unconfined.  See also https://bugzilla.redhat.com/show_bug.cgi?id=816309
 
      Starting cobbler daemon: Traceback (most recent call last):
      File "/usr/bin/cobblerd", line 76, in main
@@ -16,6 +16,16 @@ Obscure error message for which a solution is unknown. The workaround is to disa
      File "/usr/lib64/python2.6/ctypes/init.py", line 546, in
      CFUNCTYPE(c_int)(lambda: None)
      MemoryError
+
+To run cobbler unconfined, build the following SELinux module using the instructions http://www.city-fan.org/tips/BuildSeLinuxPolicyModules
+
+cobbler_unconfined.te:
+
+    policy_module(cobbler_unconfined, 1.0)
+    gen_require(`
+    type cobblerd_t;
+    ')
+    unconfined_domain(cobblerd_t)
 
 ### Fedora 14
 
