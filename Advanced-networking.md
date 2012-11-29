@@ -66,7 +66,10 @@ failover (active-backup) interface bond0 as follows:
 ## Static routes
 
 You can define static routes for a particular interface to use with
---static-routes
+--static-routes 
+The format of a static route is:
+
+`network/CIDR:gateway`
 
 ## VLANs
 
