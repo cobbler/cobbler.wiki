@@ -30,6 +30,10 @@ The "/mnt/source" path is where the root directory of the install media is mount
 * cp -rp /var/www/cobbler/repo_mirror/rhel-6-mrg-2.1-x86_64-errata .
 * cp -rp /var/www/cobbler/repo_mirror/rhel-6-mrg-2.1-x86_64 .
 
+You will need to delete any cache directories from the repositories if you're copying them out of a mirror, as above, since otherwise the cache file names will overwhelm the Joliet file name conversion tables:
+
+* rm -rf /var/cache/cobbler/buildiso/cobbler/repo_mirror/*/cache
+
 Since the distribution itself will probably take up a majority of the space avaialble on a 4.7GB DVD, you should be selective as to which repositories you copy - only take the ones that are actually needed by the profiles listed in the isolinux directory. Or, if your hardware supports it, you can use a dual-layer DVD or a BluRay, and go nuts.
 
 Next, execute the exact same "mkisofs" command which was used to create the original ISO image, which can be found in the /tmp/build.out file from your "cobbler buildiso" run. It will probably look like this:
