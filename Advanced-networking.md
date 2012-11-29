@@ -66,11 +66,17 @@ failover (active-backup) interface bond0 as follows:
 ## Static routes
 
 You can define static routes for a particular interface to use with
---static-routes 
+--static-routes.
+
 The format of a static route is:
 
 `network/CIDR:gateway`
 
+So, for example to route the 192.168.1.0/24 network through 192.168.1.254:
+
+`$ cobbler system edit --name=foo --interface=eth0 --static-routes="192.168.1.0/24:192.168.1.254"`
+
+As with all lists in cobbler, the --static-routes list is space-separated so you can specify multiple static routes if needed.
 ## VLANs
 
 You can now add VLAN tags to interfaces from Cobbler. In this case
