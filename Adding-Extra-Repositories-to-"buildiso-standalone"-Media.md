@@ -6,7 +6,7 @@ If your extra repositories are small enough to fit on the remaining space on the
 
 First, run a standard buildiso, capturing the output to a file:
 
-* cobbler buildiso --standalone --distro=<distribution name> --iso=/tmp/standalone.iso >/tmp/build.out 2>&1
+* cobbler buildiso --standalone --distro=distribution_name --iso=/tmp/standalone.iso >/tmp/build.out 2>&1
 
 The directory /var/cache/cobbler/buildiso holds the filesystem which is transferred to the ISO image, so we can customize this and recreate the ISO. In /var/cache/cobbler/buildiso/isolinux, you will find a list of ".cfg" files named after the profiles which are attached to the distribution you specified.
 
@@ -24,8 +24,8 @@ First, change the "baseurl" to point to the install media, rather than a web ser
 
 The "/mnt/source" path is where the root directory of the install media is mounted during an Anaconda installation. Next, we copy over the appropriate repositories to the buildiso directory:
 
-* mkdir -p /var/lib/cobbler/buildiso/cobbler/repo_mirror
-* cd /var/lib/cobbler/buildiso/cobbler/repo_mirror
+* mkdir -p /var/cache/cobbler/buildiso/cobbler/repo_mirror
+* cd /var/cache/cobbler/buildiso/cobbler/repo_mirror
 * cp -rp /var/www/cobbler/repo_mirror/rhel-x86_64-server-6.3-errata .
 * cp -rp /var/www/cobbler/repo_mirror/rhel-6-mrg-2.1-x86_64-errata .
 * cp -rp /var/www/cobbler/repo_mirror/rhel-6-mrg-2.1-x86_64 .
