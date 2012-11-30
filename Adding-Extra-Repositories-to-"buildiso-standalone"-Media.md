@@ -22,7 +22,7 @@ First, change the "baseurl" to point to the install media, rather than a web ser
 * repo --name=rhel-6-mrg-2.1-x86_64-errata --baseurl=file:///mnt/source/cobbler/repo_mirror/rhel-6-mrg-2.1-x86_64-errata
 * repo --name=rhel-6-mrg-2.1-x86_64 --baseurl=file:///mnt/source/cobbler/repo_mirror/rhel-6-mrg-2.1-x86_64
 
-The "/mnt/source" path is where the root directory of the install media is mounted during an Anaconda installation. Next, we copy over the appropriate repositories to the buildiso directory:
+The "/mnt/source" path is where the root directory of the install media is mounted during an Anaconda installation. We copy over the appropriate repositories to the buildiso directory:
 
 * mkdir -p /var/cache/cobbler/buildiso/cobbler/repo_mirror
 * cd /var/cache/cobbler/buildiso/cobbler/repo_mirror
@@ -30,7 +30,9 @@ The "/mnt/source" path is where the root directory of the install media is mount
 * cp -rp /var/www/cobbler/repo_mirror/rhel-6-mrg-2.1-x86_64-errata .
 * cp -rp /var/www/cobbler/repo_mirror/rhel-6-mrg-2.1-x86_64 .
 
-You will need to delete any cache directories from the repositories if you're copying them out of a mirror, as above, since otherwise the cache file names will overwhelm the Joliet file name conversion tables:
+Next, check that each of the repositories you have copied contains a "config.repo" file in its top-level directory. This is used after the completion of the Cobbler installation to build a cobbler-config.repo file - the contents of each of these files will be pasted together once the system is installed. If your system will eventually be network-connected, you can use the web addresses of each of the repositories you're copying into the ISO, or otherwise change the base URLs to suit the requirements of your environment. Perhaps you could copy an ISO image of the install DVD you're about to create here to new system, and configure a loopback mount for it?
+
+You will need to delete any checksum cache directories from the repositories if you're copying them out of a mirror, as above, since otherwise the cache file names will overwhelm the Joliet file name conversion tables:
 
 * rm -rf /var/cache/cobbler/buildiso/cobbler/repo_mirror/*/cache
 
