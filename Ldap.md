@@ -81,7 +81,12 @@ cacertdir\_rehash command:
     pete = ""
     jack = ""
 
-\8. Done! Cobbler now authenticates against ldap instead of the
+\8.  If you have SELinux on, you must enable the boolean to allow cobblerd to connect to the network:
+
+    setsebool -P cobbler_can_network_connect=1
+
+
+\9. Done! Cobbler now authenticates against ldap instead of the
  digest file, and you can limit what users can edit things by
  changing the /etc/cobbler/users.conf file.
 
