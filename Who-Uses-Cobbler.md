@@ -33,6 +33,7 @@ While we can't tell you about all of them, your computing electrons certainly pa
    * [Stone IT](http://www.stone-it.com)
    * [SUNY Potsdam](http://www.potsdam.edu)
    * [Bean Town Host](http://www.beantownhost.com)
+   * [Cisco](http://cisco.com)
 
 ### Using Cobbler as a Service
 
