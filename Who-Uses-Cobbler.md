@@ -5,7 +5,7 @@ These range from hosting companies, financial institutions, datacenters, compute
 And many more!  As of 11/2011, our users list has over 600 subscribers.   Cobbler has deployed
 well over 100,000 systems, with some of the largest networks in the 20-40,000 system range.
 
-Email michael DOT dehaan AT gmail.com to get your company added here.
+Edit this page to get your company added here.
 
 The following is an opt-in list of some Cobbler users, to give new users an idea of where else it is being deployed. 
 While we can't tell you about all of them, your computing electrons certainly pass through cobbler provisioned servers every day. 
