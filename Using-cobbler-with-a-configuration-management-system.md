@@ -10,7 +10,7 @@ Note that there are two independent "variables" here: the possible client operat
 
 ## Background considerations
 
-### Machine lifecyle
+### Machine lifecycle
 
 A typical computer has a lifecycle something like:
 
