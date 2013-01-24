@@ -34,6 +34,7 @@ While we can't tell you about all of them, your computing electrons certainly pa
    * [SUNY Potsdam](http://www.potsdam.edu)
    * [Bean Town Host](http://www.beantownhost.com)
    * [Cisco](http://cisco.com)
+   * [Umeng](http://umeng.com)
 
 ### Using Cobbler as a Service
 
