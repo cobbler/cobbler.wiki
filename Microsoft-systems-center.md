@@ -50,7 +50,7 @@ missing files.
 
             server_args             = -s /tftpboot -m /etc/default/tftpd.rules -v
 
-Restart xindetd
+Restart xinetd
 
     service xinetd restart
 
