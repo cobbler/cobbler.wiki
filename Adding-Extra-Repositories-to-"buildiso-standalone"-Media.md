@@ -22,7 +22,7 @@ First, change the "baseurl" to point to the install media, rather than a web ser
 * repo --name=rhel-6-mrg-2.1-x86_64-errata --baseurl=file:///mnt/source/cobbler/repo_mirror/rhel-6-mrg-2.1-x86_64-errata
 * repo --name=rhel-6-mrg-2.1-x86_64 --baseurl=file:///mnt/source/cobbler/repo_mirror/rhel-6-mrg-2.1-x86_64
 
-The "/mnt/source" path is where the root directory of the install media is mounted during an Anaconda installation. Also, be sure to delete or comment out all of the "source-n" repos, since they are being made available from the media and will not be reachable during a standalone media-only install.
+The "/mnt/source" path is where the root directory of the install media is mounted during an Anaconda installation. Also, be sure to delete or comment out all of the "source-_n_" repos, since they are being made available from the media and will not be reachable via a URL during a standalone media-only install.
 
 We then copy over the appropriate repositories to the buildiso directory:
 
