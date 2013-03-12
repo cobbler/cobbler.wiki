@@ -48,9 +48,11 @@ chown www-data /var/lib/cobbler/webui_cache
 <pre>
 sed -i 's/\/var\/www/\/srv\/www/g' /etc/apache2/conf.d/cobbler.conf
 </pre>
-* init script
-  - add Required-Stop line
-  - path needs to be /usr/local/... or fix the install location
+
+Now restart apache2 and cobblerd
+<pre>
+service cobblerd restart
+service apache2 restart
 </pre>
 
-The same steps will most likely be required on the current 2.2.x stable branch.
+
