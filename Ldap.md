@@ -40,8 +40,8 @@ list which LDAP users are valid by looking at
     
     ldap_server     : "grimlock.devel.redhat.com"
     ldap_base_dn    : "DC=devel,DC=redhat,DC=com"
-    ldap_port       : 389
-    ldap_tls        : 1
+    ldap_port       : '389'
+    ldap_tls        : True
 
 With Cobbler 1.3 and higher, you can add additional LDAP servers by
 separating the server names with a space in the ldap\_server
