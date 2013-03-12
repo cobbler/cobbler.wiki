@@ -44,7 +44,7 @@ chown www-data /var/lib/cobbler/webui_sessions
 
 * Change all /var/www/cobbler in /etc/apache2/conf.d/cobbler.conf to /usr/share/cobbler/web
 <pre>
-sed -i 's/\/var\/www\/cobbler/\/usr\/share\/cobbler\/web/g' /etc/apache2/conf.d/cobbler.conf
+sed -i 's/\/var\/www/\/srv\/www/g' /etc/apache2/conf.d/cobbler.conf
 </pre>
 * init script
   - add Required-Stop line
