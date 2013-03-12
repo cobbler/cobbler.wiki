@@ -17,6 +17,11 @@ apt-get install libapache2-mod-wsgi
 apt-get install python-django
 apt-get install atftpd
 
+### for downloading rpm package we need to have the command reposync that
+### comes with the package yum-utils, however in debian squeeze the package is not available
+### and therefore we need to install the package version from ubuntu
+wget http://nl.archive.ubuntu.com/ubuntu/pool/universe/y/yum-utils/yum-utils_1.1.26-0ubuntu1_amd64.deb
+
 a2enmod proxy
 a2enmod proxy_http
 a2enmod rewrite
