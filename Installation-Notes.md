@@ -44,7 +44,7 @@ ln -s /srv/tftp /var/lib/tftpboot
 
 chown www-data /var/lib/cobbler/webui_sessions
 
-* Change all /var/www/cobbler in /etc/apache2/conf.d/cobbler.conf to /usr/share/cobbler/webroot/
+* Change all /var/www/cobbler in /etc/apache2/conf.d/cobbler.conf to /usr/share/cobbler/web/
 * init script
   - add Required-Stop line
   - path needs to be /usr/local/... or fix the install location
