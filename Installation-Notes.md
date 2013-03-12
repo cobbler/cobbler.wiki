@@ -38,13 +38,14 @@ make install
 a2enmod proxy
 a2enmod proxy_http
 a2enmod rewrite
-
-
 ln -s /srv/tftp /var/lib/tftpboot
-
 chown www-data /var/lib/cobbler/webui_sessions
+</pre>
 
-* Change all /var/www/cobbler in /etc/apache2/conf.d/cobbler.conf to /usr/share/cobbler/web/
+* Change all /var/www/cobbler in /etc/apache2/conf.d/cobbler.conf to /usr/share/cobbler/web
+<pre>
+sed -i 's/\/var\/www\/cobbler/\/usr\/share\/cobbler\/web/g' /etc/apache2/conf.d/cobbler.conf
+</pre>
 * init script
   - add Required-Stop line
   - path needs to be /usr/local/... or fix the install location
