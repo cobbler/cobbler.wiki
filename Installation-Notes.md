@@ -25,6 +25,15 @@ wget http://nl.archive.ubuntu.com/ubuntu/pool/universe/y/yum-utils/yum-utils_1.1
 dpki -i yum-utils_1.1.26-0ubuntu1_amd64.deb
 </pre>
 
+# Git clone the source and perform an install
+<pre>
+cd /usr/local/src
+git clone https://github.com/cobbler/cobbler.git
+cd cobbler
+make
+make install
+</pre>
+
 <pre>
 a2enmod proxy
 a2enmod proxy_http
