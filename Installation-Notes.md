@@ -40,6 +40,8 @@ a2enmod proxy_http
 a2enmod rewrite
 ln -s /srv/tftp /var/lib/tftpboot
 chown www-data /var/lib/cobbler/webui_sessions
+mkdir /var/lib/cobbler/webui_cache
+chown www-data /var/lib/cobbler/webui_cache
 </pre>
 
 * Change all /var/www/cobbler in /etc/apache2/conf.d/cobbler.conf to /usr/share/cobbler/web
