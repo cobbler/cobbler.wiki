@@ -16,6 +16,8 @@ apt-get install python-urlgrabber
 apt-get install libapache2-mod-wsgi
 apt-get install python-django
 apt-get install atftpd
+apt-get install cman
+
 </pre>
 for downloading rpm package we need to have the command reposync that
 comes with the package yum-utils, however in debian squeeze the package is not available
