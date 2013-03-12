@@ -6,6 +6,9 @@ To install cobbler from source on Debian Squeeze, the following steps need to be
 apt-get install make # for build
 apt-get install git # for build
 apt-get install python-yaml
+apt-get install debmirror  # for debian reposync
+apt-get install createrepo # for managing yum repos
+apt-get install python-dateutil
 apt-get install python-cheetah
 apt-get install python-netaddr
 apt-get install python-simplejson
