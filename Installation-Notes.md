@@ -17,6 +17,7 @@ apt-get install libapache2-mod-wsgi
 apt-get install python-django
 apt-get install atftpd
 apt-get install cman
+apt-get install syslinux
 
 </pre>
 for downloading rpm package we need to have the command reposync that
