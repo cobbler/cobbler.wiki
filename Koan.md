@@ -1,6 +1,6 @@
 ### Koan
 
-perhaps it stands for "kickstart over a network", koan is a helper client side helper for cobbler.  It's kind of a play on "Xen" too.
+Perhaps it stands for "kickstart over a network", koan is a client side helper for cobbler.  It's kind of a play on "Xen" too.
 
 ### SYNOPSIS
 
@@ -8,7 +8,7 @@ perhaps it stands for "kickstart over a network", koan is a helper client side h
 
 ### DESCRIPTION
  
-Koan is a client-side helper program for use with Cobbler.  koan allows for both network provisioning of new virtualized guests (Xen, QEMU/KVM, VMware) and re-installation of an existing system.  
+Koan is a client-side helper program for use with Cobbler.  Koan allows for both network provisioning of new virtualized guests (Xen, QEMU/KVM, VMware) and re-installation of an existing system.  
 
 When invoked, koan requests install information from a remote cobbler boot server, it then kicks off installations based on what is retrieved from cobbler and fed in on the koan command line.   The examples below show the various use cases.
 
