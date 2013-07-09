@@ -158,7 +158,7 @@ A list of resources to look into when encountering problems with Cobbler, virtua
   * [Anaconda Network Issues](http://fedoraproject.org/wiki/Anaconda/NetworkIssues) -- it's not our fault
   * [RHEL docs on kickstart options](http://www.redhat.com/docs/manuals/enterprise/RHEL-5-manual/Installation_Guide-en-US/s1-kickstart2-options.html)
   * [Fedora docs on kickstart options](http://fedoraproject.org/wiki/Anaconda/Option) 
-  * [SuSE AutoYaST documentation](http://www.suse.de/~ug/ SuSE AutoYast documentation)
+  * [SUSE AutoYaST documentation](http://doc.opensuse.org/projects/autoyast/)
   * [Kickstart mailing list](http://www.redhat.com/mailman/listinfo/kickstart-list)
   * [Kickstart mailing list custom search engine](http://www.google.com/coop/cse?cx=016811804524159694721%3A1h7btspnxtu)
   * [Cobbler mailing list custom search engine](http://www.google.com/coop/cse?cx=016811804524159694721:pfx-ny1pn3s)
