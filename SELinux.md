@@ -19,7 +19,7 @@ Obscure error message for which a solution is unknown. The workaround is to disa
 
 To run cobbler unconfined, build the following SELinux module using the instructions http://www.city-fan.org/tips/BuildSeLinuxPolicyModules
 
-
+> 
 root@system # cat cobbler_unconfined.te
     policy_module(cobbler_unconfined, 1.0)
     gen_require(`
