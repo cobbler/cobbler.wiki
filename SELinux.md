@@ -20,18 +20,30 @@ Obscure error message for which a solution is unknown. The workaround is to disa
 To run cobbler unconfined, build the following SELinux module using the instructions http://www.city-fan.org/tips/BuildSeLinuxPolicyModules
 
 > 
-root@system # cat cobbler_unconfined.te
-    policy_module(cobbler_unconfined, 1.0)
-    gen_require(`
-    type cobblerd_t;
-    ')
-    unconfined_domain(cobblerd_t)
-root@system # make -f /usr/share/selinux/devel/Makefile cobbler_unconfined.pp
-root@system # semodule -i cobbler_unconfined.pp
-root@system # semodule -l | grep cobbler
-cobbler	1.1.0	
-cobbler_unconfined	1.0
-root@system #
+
+     root@system # cat cobbler_unconfined.te
+    
+     policy_module(cobbler_unconfined, 1.0)
+    
+     gen_require(`
+    
+     type cobblerd_t;
+    
+     ')
+    
+     unconfined_domain(cobblerd_t)
+
+     root@system # make -f /usr/share/selinux/devel/Makefile cobbler_unconfined.pp
+
+     root@system # semodule -i cobbler_unconfined.pp
+
+     root@system # semodule -l | grep cobbler
+
+     cobbler	1.1.0	
+
+     cobbler_unconfined	1.0
+
+     root@system #
 
 ### Fedora 14
 
