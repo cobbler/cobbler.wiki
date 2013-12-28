@@ -1,5 +1,41 @@
 Providing working policies for SELinux (and AppArmor) is the responsibility of downstream (e.g. your Linux or repo vendor). Unfortunately, every now and then issues tend to pop up on the mailing lists or in the issue tracker. Since we're really not in the position to resolve SELinux issues, all reported bugs will be closed. All we can do is try to document these issues here, hopefully the community is able to provide some feedback/workarounds/fixes.
 
+### General Tips - Fedora ###
+#### Service Specific Manpages ####
+Manpages are automatically generated for SELinux, and many application that are restricted by SELinux. This documentation is provided by the `policy-coreutils-devel` package. For example, to see the SELinux restrictions on cobbler, try:
+
+   yum -y install policycoreutils-devel
+   man cobbler_selinux
+
+#### Booleans ####
+Many SELinux restrictions can easily be remedied by switching a boolean specifically designed for the purpose. For example, many cobbler delployments require *cobbler_can_network_connect" to be true.
+
+To find  and set booleans that might affect the service you're working with, do:
+   getsebool -a|grep cobbler
+   setsebool -P cobbler_can_network_connect 1
+
+#### Context ####
+File context labelling is also addressed in `man cobbler_selinux`. Remember, `mv` will retain a file's current context, and `cp` will make the file inherit the target directory's context. The first step and easiest step in troubleshooting context denials is to simply ensure the default labels are applied:
+
+   restorecon -R /var/lib/cobbler/
+
+See the aforementioned manpage to learn of applying contexts to non-default paths.
+
+#### Other policy issues ####
+SELinux denials can be caused by policies or labelling not applied (requiring admin action) or by improper default policy (requiring developer action). You can create custom policy modules, if needed:
+
+   yum install policycoreutils-python checkpolicy
+   grep cobbler /var/log/audit/audit.log | audit2why
+   # Read over the denials, check for booleans, labelling problems etc
+
+Create a policy module for a specific denial:
+   grep "audit(1388259039.970:1931)" /var/log/audit/audit.log | audit2allow -M sensible_module_name
+   semodule -i sensible_module_name.pp
+
+####  Custom Policy Best Practices ####
+Applying custom modules atomically ensures appropriate restrictions and helps to identify individual policy or labelling issues.  Some denials are caused by booleans or labelling that are not yet applied (requiring admin action); some denials are caused by the default policy not matching the behaviour of the code (requiring developer action). By providing feedback to both SELinux policy maintainers and application developers in bug reports, you can help make secure use of cobbler (and other services) easier for everyone.
+
+ 
 ### Fedora 16 / RHEL6 / CentOS6 - Python MemoryError
 
 Obscure error message for which a solution is unknown. The workaround is to disable SELinux or build a custom SELinux module to run cobbler unconfined.  See also https://bugzilla.redhat.com/show_bug.cgi?id=816309
