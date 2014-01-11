@@ -163,4 +163,4 @@ A list of resources to look into when encountering problems with Cobbler, virtua
   * [Kickstart mailing list custom search engine](http://www.google.com/coop/cse?cx=016811804524159694721%3A1h7btspnxtu)
   * [Cobbler mailing list custom search engine](http://www.google.com/coop/cse?cx=016811804524159694721:pfx-ny1pn3s)
 
-If you're still stuck, join the mailing list, as we have a large community of experienced admins.  See details at [cobbler.github.com](cobbler.github.com).
+If you're still stuck, join the mailing list, as we have a large community of experienced admins.  See details at [cobbler.github.com](http://cobbler.github.com).
