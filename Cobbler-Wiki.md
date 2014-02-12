@@ -3,8 +3,6 @@
 The current documentation is hosted at [[cobblerd.org|http://www.cobblerd.org/manuals/]]
 Please help us improve the manuals!
 
-[[Releases]] -- information about Cobbler releases
-
 [[User Documentation]] -- learn how to do everything
 
 [[Developer Documentation]] -- learn how to contribute & some details on internals
