@@ -1,8 +1,7 @@
-Welcome to the Cobbler wiki!
+## Note: this wiki is deprecated - please don't edit these pages
 
-## Note: this wiki is deprecated.  
 The current documentation is hosted at [[cobblerd.org|http://www.cobblerd.org/manuals/]]
-
+Please help us improve the manuals!
 
 [[Releases]] -- information about Cobbler releases
 
