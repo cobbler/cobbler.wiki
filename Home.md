@@ -1,1 +1,2 @@
-test
+
+Most WIKI content has been moved to the Cobbler manuals...
