@@ -1,5 +1,5 @@
 ***
-### Manuals
+### Documentation
 The official Cobbler documentation can be found at [the Cobbler website](http://www.cobblerd.org/manuals/). Our goal is to keep the manuals as lean and accurate as possible, therefore only documenting the framework and options Cobbler provides. Concrete examples and use-cases will be moved to this Wiki where our users (you!) can help maintain it.
 
 ### Tips & Tricks
