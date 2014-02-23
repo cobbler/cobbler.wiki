@@ -13,5 +13,6 @@ The Wiki is a place for Cobbler users to share tips & tricks with the Cobbler co
 * [Openvz](Openvz)
 * [Package management and mirroring](Package management and mirroring)
 * [SELinux](SELinux)
+* [Frequently Asked Trouble Shooting Questions](Frequently Asked Trouble Shooting Questions)
 
 
