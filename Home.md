@@ -11,6 +11,6 @@ The Wiki is a place for Cobbler users to share tips & tricks with the Cobbler co
 * [Adding Extra Repositories to "buildiso standalone" Media](Adding Extra Repositories to "buildiso standalone" Media)
 * [Manage yum repos](Manage yum repos)
 * [Openvz](Openvz)
-
+* [Package management and mirroring](Package management and mirroring)
 
 
