@@ -14,5 +14,6 @@ The Wiki is a place for Cobbler users to share tips & tricks with the Cobbler co
 * [Package management and mirroring](Package management and mirroring)
 * [SELinux](SELinux)
 * [Frequently Asked Trouble Shooting Questions](Troubleshooting)
+* [Frequently Asked Virtualization Trouble Shooting Questions](Virtualization-Troubleshooting)
 
 
