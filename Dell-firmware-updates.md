@@ -17,17 +17,20 @@ Adding to this because Dell has a set of repos designed to allow
 yum to inventory and update it's firmware:
 
     # set up repos
-    wget -q -O - http://linux.dell.com/repo/software/bootstrap.cgi | bash
-    wget -q -O - http://linux.dell.com/repo/firmware/bootstrap.cgi | bash
+    wget -q -O - http://linux.dell.com/repo/community/bootstrap.cgi | bash
+    wget -q -O - http://linux.dell.com/repo/hardware/latest/bootstrap.cgi | bash
     # install firmware tools
-    yum -y install firmware-addon-dell
+    yum install dell_ft_install
     # install BIOS update
-    yum -y install $(bootstrap_firmware)
+    yum install $(bootstrap_firmware)
+    # Inventory firmware version levels
+    inventory_firmware
+    # Compare versions installed to those available
     update_firmware
     # Reboot to flash the new firmware
     reboot
 
 See here for the full set of instructions:
 
-[http://linux.dell.com/wiki/index.php/Repository/firmware](http://linux.dell.com/wiki/index.php/Repository/firmware)
+[http://linux.dell.com/repo/hardware/latest/](http://linux.dell.com/repo/hardware/latest/)
 
