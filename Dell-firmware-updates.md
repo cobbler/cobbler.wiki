@@ -27,6 +27,8 @@ yum to inventory and update it's firmware:
     inventory_firmware
     # Compare versions installed to those available
     update_firmware
+    # Install any applicable updates
+    update_firmware --yes
     # Reboot to flash the new firmware
     reboot
 
