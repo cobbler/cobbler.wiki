@@ -10,32 +10,31 @@ For our setup we have one master and three cobbler slaves. In effect one cobbler
      # cd /var/lib/cobbler/triggers/add/system/post/
      # cat sync-slaves.sh
      #!/bin/bash
+     # A Munro 6 Aug 2014: sync slaves
+     # make sure you set up ssh keys for this...
 
-# A Munro 6 Aug 2014: sync slaves
-# make sure you set up ssh keys for this...
+     # space delimited list of slaves
+     SLAVES="gb-wat-svv-0600 us-ham-svv-0600 us-lou-svv-0600"
+     MASTER=cobbler
+     SSH="ssh -oConnectTimeout=2 -oStrictHostKeyChecking=no -oUserKnownHostsFile=/dev/null -oBatchMode=yes -oLogLevel=quiet"
+     LOG=/var/log/cobbler/triggers.log
 
-# space delimited list of slaves
-SLAVES="gb-wat-svv-0600 us-ham-svv-0600 us-lou-svv-0600"
-MASTER=cobbler
-SSH="ssh -oConnectTimeout=2 -oStrictHostKeyChecking=no -oUserKnownHostsFile=/dev/null -oBatchMode=yes -oLogLevel=quiet"
-LOG=/var/log/cobbler/triggers.log
+     [ -f $LOG ] && rm -f $LOG
 
-[ -f $LOG ] && rm -f $LOG
+     for h in $SLAVES
+     do
+     #   slow way:background so they are done in parallel
+     #   however ssh still waits for all the commands to complete
+     #    $SSH $h "cobbler replicate --master=$MASTER --systems=* --profiles=* --prune" 2>&1 >> $LOG  &
+     #   using daemon from http://libslack.org/daemon is fast and instantaneous. The run gets daemonized  remotely and returns instantly
+        $SSH $h "daemon --name=cob /usr/local/cobbler/sync-master.sh" 2>&1 >> $LOG  &
+     done
 
-for h in $SLAVES
-do
-#   slow way:background so they are done in parallel
-#   however ssh still waits for all the commands to complete
-#    $SSH $h "cobbler replicate --master=$MASTER --systems=* --profiles=* --prune" 2>&1 >> $LOG  &
-#   using daemon from http://libslack.org/daemon is fast and instantaneous. The run gets daemonized remotely and returns instantly
-    $SSH $h "daemon --name=cob /usr/local/cobbler/sync-master.sh" 2>&1 >> $LOG  &
-done
-
-# chmod u+x sync-slaves.sh
+    # chmod u+x sync-slaves.sh
 
 On the slave:
 
-# cat /usr/local/cobbler/sync-master.sh
-cobbler replicate --master=cobbler --systems=* --profiles=* --prune
+    # cat /usr/local/cobbler/sync-master.sh
+    cobbler replicate --master=cobbler --systems=* --profiles=* --prune
 
-# chmod u+x /usr/local/cobbler/sync-master.sh
+    # chmod u+x /usr/local/cobbler/sync-master.sh
