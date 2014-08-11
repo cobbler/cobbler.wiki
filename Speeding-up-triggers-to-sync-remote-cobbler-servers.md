@@ -1,6 +1,6 @@
 When creating triggers to run a `cobbler replicate` via ssh, etc, to remote cobbler servers, the cobbler web page waits for the ssh at the remote end to complete. This produces quite a delay. The reason for this is it waits for the ssh to complete, even if you background or nohup it. If you have just added a new distro, the web page would most likely timeout and throw an error. Horrible!
 
-I found a way to daemonize the remote command. Using daemon from [here](http://libslack.org/daemon/). This daemonizes the ssh command, thus giving an instant response. The web page returns instantly, and a system add/edit/delete will be in sync on the slave server within 5 seconds.
+I found a way to daemonize the remote command. Using daemon from [here](http://libslack.org/daemon/). This daemonizes the ssh command, thus giving an instant response. The web page returns instantly, and a system add/edit/delete will be in sync on the remote server within 5 seconds.
 
 The other nice thing about daemon is the `--name=<name>` switch; daemon will only allow the command to run if there is not another daemon running with the same name. Thus you could put the same replicate command in cron to run every so often on the slave, to ensure its kept up to date. This means the cron and trigger runs would never clash, or subsequent cron runs would not clash with an earlier run. For example if you add a new distro, the replicate command can take a while to run and the next cron run may run into it.
 
