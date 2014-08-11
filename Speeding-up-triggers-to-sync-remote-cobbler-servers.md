@@ -1,4 +1,4 @@
-###  One master and three slaves cobbler setup
+###  One master and three slave cobbler setup
 
 For our setup we have one master and three cobbler slaves. In effect one cobbler server per data center for our four data centers. This means no installs across wan links and our server builds are setup with their yum repos pointing to the local cobbler server (use cobbler as yum repos). 
 
