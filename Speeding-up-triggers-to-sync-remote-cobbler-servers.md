@@ -43,7 +43,7 @@ The trigger script. You should symbolic link this into delete/system/post and al
         $SSH $h "daemon --name=cob /usr/local/cobbler/sync-master.sh" 2>&1 >> $LOG  &
      done
 
-The slave script:
+The slave script; this is sufficient as it will sync any dependant objects such as distros automatically:
 
     # cat /usr/local/cobbler/sync-master.sh
     cobbler replicate --master=cobbler --systems=* --profiles=* --prune
