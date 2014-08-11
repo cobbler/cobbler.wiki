@@ -6,6 +6,8 @@ The other nice thing about daemon is the `--name=<name>` switch; daemon will onl
 
 For our setup we have one master and three cobbler slaves. In effect one cobbler server per data center. This means no installs across wan links and our server builds are setup with their yum repos pointing to the local cobbler server (use cobbler as your yum repos). We have simple admin as its only done on the master, which is the only cobbler server with cobbler web. Thus we have a standard config across all servers, with local site differences in the cobbler settings file. You only have to remember to set the server override for systems at remote sites. We do a mix of pxe and generated.iso builds and cobbler allows lots of flexibility in this respect (pxe boot where you have dhcp/tftp; otherwise use the generated.iso and map it using vmware/ilo/etc).
 
+
+
 `# mkdir /usr/local/cobbler`
 `# cd /var/lib/cobbler/triggers/add/system/post/`
 `# cat sync-slaves.sh`
