@@ -20,7 +20,7 @@ The other nice thing about daemon is the `--name=<name>` switch; daemon will onl
 
 Running cobbler on centos 6, I install the prebuilt rpm's on the daemon download page.
 
-The trigger script:
+The trigger script. You should symbolic link this into delete/system/post and also symbolic link it for profiles in a similar manner (adding a distro creates a profile and thus will force a trigger):
 
      # cat /var/lib/cobbler/triggers/add/system/post/sync-slaves.sh
      #!/bin/bash
