@@ -1,4 +1,4 @@
-When creating triggers to say run a `cobbler replicate` via ssh, etc, to remote cobbler servers, the cobbler web page waits for the ssh at the remote end to complete. This produces quite a delay. The reason for this is it waits for the ssh to complete, even if you background or nohup it. If you have just added a new distro, the web page would most likely timeout and throw an error. Horrible!
+When creating triggers to run a `cobbler replicate` via ssh, etc, to remote cobbler servers, the cobbler web page waits for the ssh at the remote end to complete. This produces quite a delay. The reason for this is it waits for the ssh to complete, even if you background or nohup it. If you have just added a new distro, the web page would most likely timeout and throw an error. Horrible!
 
 I found a way to daemonize the remote command. Using daemon from [here](http://libslack.org/daemon/). This daemonizes the ssh command, thus giving an instant response. On centos/rhel 6, just install the rpm from the download page.
 
