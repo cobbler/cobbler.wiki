@@ -1,8 +1,18 @@
 ###  One master and three slaves cobbler setup
 
-For our setup we have one master and three cobbler slaves. In effect one cobbler server per data center. This means no installs across wan links and our server builds are setup with their yum repos pointing to the local cobbler server (use cobbler as your yum repos). We have simple admin as its only done on the master, which is the only cobbler server with cobbler web. Thus we have a standard config across all servers, with local site differences in the cobbler settings file. You only have to remember to set the server override for systems at remote sites. We do a mix of pxe and generated.iso builds and cobbler allows lots of flexibility in this respect (pxe boot where you have dhcp/tftp; otherwise use the generated.iso and map it using vmware/ilo/etc).
+For our setup we have one master and three cobbler slaves. In effect one cobbler server per data center. This means no installs across wan links and our server builds are setup with their yum repos pointing to the local cobbler server (use cobbler as yum repos). 
 
-When creating triggers to run a `cobbler replicate` via ssh, etc, to remote cobbler servers, the cobbler web page waits for the ssh at the remote end to complete. This produces quite a delay. The reason for this is it waits for the ssh to complete, even if you background or nohup it. If you have just added a new distro, the web page would most likely timeout and throw an error. Horrible!
+We have simple admin as its only done on the master, which is the only cobbler server with cobbler web. Thus we have a standard config across all servers, with local site differences in the cobbler settings file. You only have to remember to set the server override for systems at remote sites. 
+
+We do a mix of pxe and generated.iso builds and cobbler allows lots of flexibility in this respect (pxe boot where you have dhcp/tftp; otherwise use the generated.iso and map it using vmware/ilo/etc).
+
+### How replication works
+
+The cobbler docs describe how to setup replication. The master server uses triggers and ssh's to the slave servers and runs a `cobbler replicate`.
+
+However when running triggers to run the replicate, the cobbler web page waits for the ssh at the remote end to complete. This produces quite a delay. The reason for this is it waits for the ssh to complete, even if you background or nohup it. If you have just added a new distro, the web page would most likely timeout and throw an error. Horrible!
+
+### Introducing daemon
 
 I found a way to daemonize the remote command. Using daemon from [here](http://libslack.org/daemon/). This daemonizes the ssh command, thus giving an instant response. The web page returns instantly, and a system add/edit/delete will be in sync on the remote server within 5 seconds.
 
