@@ -8,7 +8,7 @@ For our setup we have one master and three cobbler slaves. In effect one cobbler
 
 Running cobbler on centos 6, I install the prebuilt rpm's on the daemon download page.
 
-The trigger script
+The trigger script:
 
      # cat /var/lib/cobbler/triggers/add/system/post/sync-slaves.sh
      #!/bin/bash
@@ -25,14 +25,13 @@ The trigger script
 
      for h in $SLAVES
      do
-     #   slow way:background so they are done in parallel
-     #   however ssh still waits for all the commands to complete
+     #   slow ssh way: waits to complete
      #    $SSH $h "cobbler replicate --master=$MASTER --systems=* --profiles=* --prune" 2>&1 >> $LOG  &
-     #   using daemon from http://libslack.org/daemon is fast and instantaneous. The run gets daemonized  remotely and returns instantly
+     #   using daemon
         $SSH $h "daemon --name=cob /usr/local/cobbler/sync-master.sh" 2>&1 >> $LOG  &
      done
 
-The slave script
+The slave script:
 
     # cat /usr/local/cobbler/sync-master.sh
     cobbler replicate --master=cobbler --systems=* --profiles=* --prune
