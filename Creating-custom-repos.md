@@ -8,19 +8,19 @@ You may wish to do this from the command line but I found it easiest from cobble
 
 Click on Repos then New repo. Set arch to x86_64 and breed yum. Untick keep updated (not being synced from a remote repo). Give it a name (we called it el6-misc-x86_64 since this will work for all el6 varients such as rhel, centos, si-linux, etc, and we only use 64bit). Command line version of this:
 
-   # cobbler repo add
+    # cobbler repo add
 
 Now create a dir to install the rpms; these go under /var/www/cobbler/repo_mirror:
 
-   # mkdir /var/www/cobbler/repo_mirror/el6-misc-x86_64 # same name as in the web page
+    # mkdir /var/www/cobbler/repo_mirror/el6-misc-x86_64 # same name as in the web page
 
 Copy your rpms in there. Then run createrepo:
 
-   # createrepo /var/www/cobbler/repo_mirror/el6-misc-x86_64
+    # createrepo /var/www/cobbler/repo_mirror/el6-misc-x86_64
 
 You need to do a reposync; either click on web page on Reposync or:
 
-   # cobbler reposync
+    # cobbler reposync
 
 You need to create a repo file for the distro, which will be copied over to the /etc/yum.repos.d on your clients when building servers. It must be called config.repo:
 
