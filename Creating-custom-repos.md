@@ -40,19 +40,19 @@ If you add or change the rpms in the repo, rerun the createrepo command.
 
 This is how the repo looks from the command line:
 
-   # cobbler repo report --name=el6-misc-x86_64
-   Name                           : el6-misc-x86_64
-   Apt Components (apt only)      : []
-   Apt Dist Names (apt only)      : []
-   Arch                           : x86_64
-   Breed                          : yum
-   Comment                        :
-   Createrepo Flags               : <<inherit>>
-   Environment Variables          : {}
-   Keep Updated                   : False
-   Mirror                         :
-   Mirror locally                 : True
-   Owners                         : ['admin']
-   Priority                       : 99
-   RPM List                       : []
-   Yum Options                    : {}
+    # cobbler repo report --name=el6-misc-x86_64
+    Name                           : el6-misc-x86_64
+    Apt Components (apt only)      : []
+    Apt Dist Names (apt only)      : []
+    Arch                           : x86_64
+    Breed                          : yum
+    Comment                        :
+    Createrepo Flags               : <<inherit>>
+    Environment Variables          : {}
+    Keep Updated                   : False
+    Mirror                         :
+    Mirror locally                 : True
+    Owners                         : ['admin']
+    Priority                       : 99
+    RPM List                       : []
+    Yum Options                    : {}
