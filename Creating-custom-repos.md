@@ -6,7 +6,9 @@ You may have some rpms that don't fit into any particular repo. For example prop
 
 You may wish to do this from the command line but I found it easiest from cobbler web. Example is for yum/centos 6.
 
-Click on Repos then New repo. Set arch to x86_64 and breed yum. Untick keep updated (not being synced from a remote repo). Give it a name (we called it el6-misc-x86_64 since this will work for all el6 varients such as rhel, centos, si-linux, etc, and we only use 64bit). Command version of this is `cobbler repo add` (see below).
+Click on Repos then New repo. Set arch to x86_64 and breed yum. Untick keep updated (not being synced from a remote repo). Give it a name (we called it el6-misc-x86_64 since this will work for all el6 varients such as rhel, centos, si-linux, etc, and we only use 64bit). Command line version of this:
+
+   # cobbler repo add
 
 Now create a dir to install the rpms; these go under /var/www/cobbler/repo_mirror:
 
