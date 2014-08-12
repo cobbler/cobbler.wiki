@@ -2,10 +2,10 @@ Providing working policies for SELinux (and AppArmor) is the responsibility of d
 
 ### General Tips - Fedora ###
 #### Service Specific Manpages ####
-Manpages are automatically generated for SELinux, and many application that are restricted by SELinux. This documentation is provided by the `policy-coreutils-devel` package. For example, to see the SELinux restrictions on cobbler, try:
+Manpages are automatically generated for SELinux, and many application that are restricted by SELinux. This documentation is provided by the `selinux-policy-devel` package. For example, to see the SELinux restrictions on cobbler, try:
 
-    yum -y install policycoreutils-devel
-    man cobbler_selinux
+    yum install selinux-policy-devel
+    man cobblerd_selinux
 
 #### Booleans ####
 Many SELinux restrictions can easily be remedied by switching a boolean specifically designed for the purpose. For example, many cobbler delployments require *cobbler_can_network_connect" to be true.
@@ -16,7 +16,7 @@ To find  and set booleans that might affect the service you're working with, do:
     setsebool -P cobbler_can_network_connect 1
 
 #### Context ####
-File context labelling is also addressed in `man cobbler_selinux`. Remember, `mv` will retain a file's current context, and `cp` will make the file inherit the target directory's context. The first step and easiest step in troubleshooting context denials is to simply ensure the default labels are applied:
+File context labelling is also addressed in `man cobblerd_selinux`. Remember, `mv` will retain a file's current context, and `cp` will make the file inherit the target directory's context. The first step and easiest step in troubleshooting context denials is to simply ensure the default labels are applied:
 
     restorecon -R /var/lib/cobbler/
 
