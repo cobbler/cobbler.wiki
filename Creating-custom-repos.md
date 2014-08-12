@@ -22,7 +22,7 @@ You need to do a reposync; either click on Reposync or:
 
     # cobbler reposync
 
-You need to create a repo file for the distro, which will be copied over to the /etc/yum.repos.d on your clients when building servers. It must be called config.repo:
+You need to create a repo file, which will be copied over to the /etc/yum.repos.d on your clients. It must be called config.repo:
 
     # cat /var/www/cobbler/repo_mirror/el6-misc-x86_64/config.repo
    [el6-misc]
