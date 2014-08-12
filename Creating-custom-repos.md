@@ -22,19 +22,19 @@ You need to do a reposync; either click on Reposync or:
 
     # cobbler reposync
 
-You need to create a repo file, which will be copied over to the /etc/yum.repos.d on your clients. It must be called config.repo:
+You need to create a repo file, which will be copied over to /etc/yum.repos.d on your clients. It must be called config.repo:
 
     # cat /var/www/cobbler/repo_mirror/el6-misc-x86_64/config.repo
-   [el6-misc]
-   name=el6 supplementary
-   baseurl=http://@@http_server@@/cobbler/repo_mirror/el6-misc-x86_64
-   enabled=1
-   gpgcheck=0
-   priority=$yum_distro_priority
+    [el6-misc]
+    name=el6 supplementary
+    baseurl=http://@@http_server@@/cobbler/repo_mirror/el6-misc-x86_64
+    enabled=1
+    gpgcheck=0
+    priority=$yum_distro_priority
 
 Now you need to attach the repo to you profile. Eg click on cent6u5. Under repos select el6-misc-x86_64 and click on the >>. Command line version:
 
-   # cobbler profile edit --name=cent6u5 --repos='el6-misc-x86_64'
+    # cobbler profile edit --name=cent6u5 --repos='el6-misc-x86_64'
 
 If you add or change the rpms in the repo, rerun the createrepo command.
 
