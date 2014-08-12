@@ -16,5 +16,6 @@ The Wiki is a place for Cobbler users to share tips & tricks with the Cobbler co
 * [Frequently Asked Trouble Shooting Questions](Troubleshooting)
 * [Frequently Asked Virtualization Trouble Shooting Questions](Virtualization-Troubleshooting)
 * [Speeding up triggers and master slave cobbler servers](Speeding up triggers to sync remote cobbler servers)
+* [Creating custom repos] (Creating custom repos)
 
 
