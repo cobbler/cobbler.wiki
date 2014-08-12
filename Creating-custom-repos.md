@@ -18,7 +18,7 @@ Copy your rpms in there. Then run createrepo:
 
     # createrepo /var/www/cobbler/repo_mirror/el6-misc-x86_64
 
-You need to do a reposync; either click on web page on Reposync or:
+You need to do a reposync; either click on Reposync or:
 
     # cobbler reposync
 
@@ -40,8 +40,8 @@ If you add or change the rpms in the repo, rerun the createrepo command.
 
 This is how the repo looks from the command line:
 
-   # cobbler repo report --name=dh-el6-x86_64
-   Name                           : dh-el6-x86_64
+   # cobbler repo report --name=el6-misc-x86_64
+   Name                           : el6-misc-x86_64
    Apt Components (apt only)      : []
    Apt Dist Names (apt only)      : []
    Arch                           : x86_64
