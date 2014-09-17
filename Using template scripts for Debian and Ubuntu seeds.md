@@ -2,7 +2,7 @@
 
 Debian/ubuntu server building uses a totally different method to fedora/redhat/centos. It uses debian installer (google for docs). If you look at the sample.seed kickstart in cobbler, you will see all lines begin with d-i (means debian installer). 
 
-The big disadvantage with debian installer is the pre and post phases of the build do not have blocks where you can include code; instead you just have one line to specify commands. This is where you can use cobbler template scripts. The other disadvantage IMHO is lack of good documentation for each of the d-i commands.
+The difference with debian installer is the pre and post phases of the build do not have blocks where you can include code; instead you just have one line to specify commands. This is where you can use cobbler template scripts.
 
 With ubuntu 14.04 you can now use Anaconda kickstarts; see the install documentation for this release. The docs say its not as fully functional as the fedora kickstart, but it should be good enough to allow working around any issues. I suspect seeds are probably the way to go until this becomes more mature.
 
