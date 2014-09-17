@@ -24,21 +24,18 @@ With the d-i lines you do have a couple of pre and post lines:
 
 These scripts actually live in /var/lib/cobbler/scripts and you can make copies of them and then adapt them to your requirements, including embedding snippets in them which will get interpreted by the cheetah template engine. Thus you can do exactly the same as the %pre and %post in kickstart, but they are outside the main seed file. You could have the same snippets for fedora and debian, but they are just called differently within the kickstart or seed.
 
-Example:
-
-# cd /var/lib/cobbler/scripts
-# cp preseed_late_default preseed_late_ub1404
-# vi preseed_late_ub1404 # customise as required, including adding additional snippets
+    # cd /var/lib/cobbler/scripts
+    # cp preseed_late_default preseed_late_ub1404
+    # vi preseed_late_ub1404 # customise as required, including adding additional snippets
 
 Then you can call it in the seed as follows:
 
-d-i preseed/late_command string wget -O- \
-   http://$http_server/cblr/svc/op/script/$what/$name/?script=preseed_late_ub1404 | \
-   chroot /target /bin/sh -s
+    d-i preseed/late_command string wget -O- \
+       http://$http_server/cblr/svc/op/script/$what/$name/?script=preseed_late_ub1404 | \
+       chroot /target /bin/sh -s
 
 You can also use in-target rather than piping into chroot:
 
-d-i preseed/late_command string in-target wget http://$http_server/cblr/svc/op/script/$what/$name/?script=preseed_late_ub1404 -O /tmp/postinst.sh; \
-    in-target /bin/chmod 755 /tmp/postinst.sh; \
-    in-target /tmp/postinst.sh;
-
+    d-i preseed/late_command string in-target wget http://$http_server/cblr/svc/op/script/$what/$name/ script=preseed_late_ub1404 -O /tmp/postinst.sh; \
+        in-target /bin/chmod 755 /tmp/postinst.sh; \
+        in-target /tmp/postinst.sh;
