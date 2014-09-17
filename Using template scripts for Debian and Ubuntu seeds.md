@@ -49,14 +49,15 @@ Here is the copied preseed late script. It includes a ubuntu 14.04 work around w
     # See this: http://comments.gmane.org/gmane.linux.installation.cobbler/9613. Work around:
     rm -f /usr/lib/finish-install.d/55netcfg-copy-config /usr/lib/finish-install.d/50config-target-network 
     #
-    $SNIPPET('my_snippet1')
-    $SNIPPET('my_snippet2')
-    $SNIPPET('my_snippet3')
-    #
     # The standard stuff from the copied script:
     $SNIPPET('post_install_network_config_deb')
     $SNIPPET('late_apt_repo_config')
     $SNIPPET('post_run_deb')
     $SNIPPET('download_config_files')
+    #
+    $SNIPPET('my_snippet1')
+    $SNIPPET('my_snippet2')
+    $SNIPPET('my_snippet3')
+    #
     $SNIPPET('kickstart_done')
     # End preseed_late_default
