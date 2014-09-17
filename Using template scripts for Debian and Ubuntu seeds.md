@@ -14,15 +14,13 @@ Personally, I think the cobbler_web should have a left hand menu for template sc
 
 With the d-i lines you do have a couple of pre and post lines:
 
-`
-d-i preseed/early_command string wget -O- \
-   http://$http_server/cblr/svc/op/script/$what/$name/?script=preseed_early_default | \
-   /bin/sh -s
+    d-i preseed/early_command string wget -O- \
+       http://$http_server/cblr/svc/op/script/$what/$name/?script=preseed_early_default | \
+       /bin/sh -s
 
-d-i preseed/late_command string wget -O- \
-   http://$http_server/cblr/svc/op/script/$what/$name/?script=preseed_late_default | \
-   chroot /target /bin/sh -s
-`
+    d-i preseed/late_command string wget -O- \
+        http://$http_server/cblr/svc/op/script/$what/$name/?script=preseed_late_default | \
+        chroot /target /bin/sh -s
 
 These scripts actually live in /var/lib/cobbler/scripts and you can make copies of them and then adapt them to your requirements, including embedding snippets in them which will get interpreted by the cheetah template engine. Thus you can do exactly the same as the %pre and %post in kickstart, but they are outside the main seed file. You could have the same snippets for fedora and debian, but they are just called differently within the kickstart or seed.
 
