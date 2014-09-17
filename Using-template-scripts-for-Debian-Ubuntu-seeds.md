@@ -1,0 +1,46 @@
+# Introduction
+
+Debian/ubuntu server building uses a totally different method to fedora/redhat/centos. It uses debian installer (google for docs). If you look at the sample.seed kickstart in cobbler, you will see all lines begin with d-i (means debian installer). 
+
+The big disadvantage with debian installer is the pre and post phases of the build do not have blocks where you can include code; instead you just have one line to specify commands. There is where you can use cobbler template scripts. The other disadvantage is lack of good documentation for each of the d-i commands.
+
+With ubuntu 14.04 you can now use Anaconda kickstarts; see the install documentation for this release. The docs say its not as fully functional as the fedora kickstart, but it should be good enough to allow working around any issues. I suspect seeds are probably the way to go until this becomes more mature.
+
+For ubuntu, to install via debian installer, you must use the alternative iso images.
+
+Personally, I think the cobbler_web should have a left hand menu for template scripts like it has for snippets and kickstarts. Also I think their use should be better documented in the official docs. Anyhow I kind of worked out how to use them. Here I document how I use them.
+
+# Using template scripts to include pre/post functionality
+
+With the d-i lines you do have a couple of pre and post lines:
+
+`
+d-i preseed/early_command string wget -O- \
+   http://$http_server/cblr/svc/op/script/$what/$name/?script=preseed_early_default | \
+   /bin/sh -s
+
+d-i preseed/late_command string wget -O- \
+   http://$http_server/cblr/svc/op/script/$what/$name/?script=preseed_late_default | \
+   chroot /target /bin/sh -s
+`
+
+These scripts actually live in /var/lib/cobbler/scripts and you can make copies of them and then adapt them to your requirements, including embedding snippets in them which will get interpreted by the cheetah template engine. Thus you can do exactly the same as the %pre and %post in kickstart, but they are outside the main seed file. You could have the same snippets for fedora and debian, but they are just called differently within the kickstart or seed.
+
+Example:
+
+# cd /var/lib/cobbler/scripts
+# cp preseed_late_default preseed_late_ub1404
+# vi preseed_late_ub1404 # customise as required, including adding additional snippets
+
+Then you can call it in the seed as follows:
+
+d-i preseed/late_command string wget -O- \
+   http://$http_server/cblr/svc/op/script/$what/$name/?script=preseed_late_ub1404 | \
+   chroot /target /bin/sh -s
+
+You can also use in-target rather than piping into chroot:
+
+d-i preseed/late_command string in-target wget http://$http_server/cblr/svc/op/script/$what/$name/?script=preseed_late_ub1404 -O /tmp/postinst.sh; \
+    in-target /bin/chmod 755 /tmp/postinst.sh; \
+    in-target /tmp/postinst.sh;
+
