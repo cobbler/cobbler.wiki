@@ -40,7 +40,7 @@ You can also use in-target rather than piping into chroot:
         in-target /bin/chmod 755 /tmp/postinst.sh; \
         in-target /tmp/postinst.sh;
 
-Here is the new script. It includes a ubuntu 14.04 work around where the /etc/network/interfaces gets clobbered by ubuntu post install scripts:
+Here is the copied preseed late script. It includes a ubuntu 14.04 work around where the /etc/network/interfaces gets clobbered by ubuntu post install scripts:
  
     # Start preseed_late_ub1404
     # This script runs in the chroot /target by default
