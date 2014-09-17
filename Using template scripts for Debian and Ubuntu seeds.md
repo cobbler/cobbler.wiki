@@ -39,3 +39,24 @@ You can also use in-target rather than piping into chroot:
     d-i preseed/late_command string in-target wget http://$http_server/cblr/svc/op/script/$what/$name/ script=preseed_late_ub1404 -O /tmp/postinst.sh; \
         in-target /bin/chmod 755 /tmp/postinst.sh; \
         in-target /tmp/postinst.sh;
+
+Here is the new script. It includes a ubuntu 14.04 work around where the /etc/network/interfaces gets clobbered by ubuntu post install scripts:
+ 
+    # Start preseed_late_ub1404
+    # This script runs in the chroot /target by default
+    #
+    # Issue with /e/i/n getting clobbered.
+    # See this: http://comments.gmane.org/gmane.linux.installation.cobbler/9613. Work around:
+    rm -f /usr/lib/finish-install.d/55netcfg-copy-config /usr/lib/finish-install.d/50config-target-network 
+    #
+    $SNIPPET('my_snippet1')
+    $SNIPPET('my_snippet2')
+    $SNIPPET('my_snippet3')
+    #
+    # The standard stuff from the copied script:
+    $SNIPPET('post_install_network_config_deb')
+    $SNIPPET('late_apt_repo_config')
+    $SNIPPET('post_run_deb')
+    $SNIPPET('download_config_files')
+    $SNIPPET('kickstart_done')
+    # End preseed_late_default
