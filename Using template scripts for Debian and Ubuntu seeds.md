@@ -26,7 +26,7 @@ These scripts actually live in /var/lib/cobbler/scripts and you can make copies 
 
     # cd /var/lib/cobbler/scripts
     # cp preseed_late_default preseed_late_ub1404
-    # vi preseed_late_ub1404 # customise as required, including adding additional snippets
+    # vi preseed_late_ub1404 # customise as required, including adding snippets
 
 Then you can call it in the seed as follows:
 
