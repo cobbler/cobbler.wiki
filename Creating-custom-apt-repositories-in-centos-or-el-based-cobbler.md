@@ -24,7 +24,7 @@ Add the epel repo (down the epel rpm for setting this up), then add these deb co
 
 # Add a apt repo to cobbler
 
-Go to the cobbler web page click on repos then New repo:
+Go to the cobbler web page click on Repos then New repo:
 * Set arch to x86_64.
 * breed apt.
 * Untick keep updated (not being synced from a remote repo).
@@ -32,10 +32,10 @@ Go to the cobbler web page click on repos then New repo:
 * Set Apt Components: main
 * Set Apt Dist: stable
 
-If you are using the command line, the repo looks like this:
+If you are using the command line, the repo will look like this:
 
-# cobbler repo report --name=dh-ub1204-x86_64
-Name                           : dh-ub1204-x86_64
+> # cobbler repo report --name=my-ub1204-x86_64
+Name                           : my-ub1204-x86_64
 Apt Components (apt only)      : ['main']
 Apt Dist Names (apt only)      : ['stable']
 Arch                           : x86_64
