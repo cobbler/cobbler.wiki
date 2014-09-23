@@ -8,7 +8,7 @@ I could have rebuild the 12.04 distro and added the missing packages, however th
 
 Note that you need to use the alt/server iso's for cobbler as these are the ones that support the debian installer, as apposed to the desktop iso's that use the ubuntu installer called Ubiquity.
 
-Ideally you should create a custom apt tied to a particular OS release. Thus create one for ubuntu 12.04 and one for 14.04.
+Ideally you should create a custom apt tied to a particular OS release. Thus create one for ubuntu 12.04 and one for 14.04, etc.
 
 ubuntu 14.04 now supports kickstarting; check the install guide for details on this.
 
