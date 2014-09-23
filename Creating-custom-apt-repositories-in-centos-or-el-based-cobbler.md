@@ -111,8 +111,7 @@ GnuPG needs to construct a user ID to identify your key. I did not add a passphr
      You selected this USER-ID:
          "myuser <myuser@somewhere.com>"
 
-Change (N)ame, (C)omment, (E)mail or (O)kay/(Q)uit? O
-You need a Passphrase to protect your secret key.
+List your keys:
 
      # gpg --list-keys
      /root/.gnupg/pubring.gpg
