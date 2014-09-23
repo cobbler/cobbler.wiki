@@ -2,6 +2,8 @@
 
 You may have some rpms that don't fit into any particular repo. For example proprietary software that you use. Thus you may want to create a supplementary repo to put these in. I had a hunt around for documentation on this and could not find anything, so I just experimented and worked it out.
 
+Based on a centos/el cobbler!
+
 ### Steps
 
 You may wish to do this from the command line but I found it easiest from cobbler web. Example is for yum/centos 6.
