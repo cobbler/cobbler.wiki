@@ -137,3 +137,32 @@ If you add or change the .deb's in the repo, rerun the script you created earlie
 # reindex_apt.sh
 
 # preseed_apt_repo_config_pgpkey
+
+Copy snippet preseed_apt_repo_config to preseed_apt_repo_config_pgpkey, and then adapt the copy. Seed file now calls preseed_apt_repo_config_pgpkey
+
+`## A Munro: 19 Sep 2014: Add pgp keys in as well
+# Additional repositories, local[0-9] available
+#set $cur=0
+#set $repo_data = $getVar("repo_data",[])
+#for $repo in $repo_data
+ #for $dist in $repo.apt_dists
+ #set $comps = " ".join($repo.apt_components)
+d-i apt-setup/local${cur}/repository string \
+ #if $repo.mirror_locally
+      http://$http_server/cblr/repo_mirror/${repo.name} $dist $comps
+ #else
+      ${repo.mirror} $dist $comps
+ #end if
+ #if $repo.comment != ""
+d-i apt-setup/local${cur}/comment string ${repo.comment}
+ #end if
+ #if $repo.breed == "src"
+# Enable deb-src lines
+d-i apt-setup/local${cur}/source boolean false
+ #end if
+# Add repo pgp pub key
+d-i apt-setup/local${cur}/key string \
+      http://$http_server/cblr/repo_mirror/${repo.name}/public.pgp
+ #set $cur=$cur+1
+ #end for
+#end for`
