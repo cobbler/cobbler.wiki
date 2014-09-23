@@ -103,7 +103,7 @@ Thus it's best to set up a key:
      Key does not expire at all
      Is this correct? (y/N) y
 
-GnuPG needs to construct a user ID to identify your key. I did not add a passphrase. It can take a while to generate!
+I did not add a passphrase. It can take a while to generate!
 
      Real name: myuser
      Email address: myuser@somewhere.com
