@@ -34,20 +34,20 @@ Go to the cobbler web page click on Repos then New repo:
 
 If you are using the command line, the repo will look like this:
 
-   # cobbler repo report --name=my-ub1204-x86_64
-     Name                           : my-ub1204-x86_64
-     Apt Components (apt only)      : ['main']
-     Apt Dist Names (apt only)      : ['stable']
-     Arch                           : x86_64
-     Breed                          : apt
-     Comment                        :
-     Createrepo Flags               : <<inherit>>
-     Environment Variables          : {}
-     Keep Updated                   : False
-     Mirror                         :
-     Mirror locally                 : True
-     Owners                         : ['admin']
-     Priority                       : 99
-     RPM List                       : []
-     Yum Options                    : {}
+    # cobbler repo report --name=my-ub1204-x86_64
+      Name                           : my-ub1204-x86_64
+      Apt Components (apt only)      : ['main']
+      Apt Dist Names (apt only)      : ['stable']
+      Arch                           : x86_64
+      Breed                          : apt
+      Comment                        :
+      Createrepo Flags               : <<inherit>>
+      Environment Variables          : {}
+      Keep Updated                   : False
+      Mirror                         :
+      Mirror locally                 : True
+      Owners                         : ['admin']
+      Priority                       : 99
+      RPM List                       : []
+      Yum Options                    : {}
 
