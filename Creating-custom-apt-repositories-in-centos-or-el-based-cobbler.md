@@ -64,7 +64,7 @@ Additional dirs are needed under there:
      # cd /var/www/cobbler/repo_mirror/my-ub1204-x86_64
      # mkdir -p pool/main dists/stable/main/binary-i386 dists/stable/main/binary-amd64
 
-Copy your .deb's into the pool/main dir.
+Copy your custom .deb packages into the pool/main dir.
 
 # Generate pgp keys for the repo
 
