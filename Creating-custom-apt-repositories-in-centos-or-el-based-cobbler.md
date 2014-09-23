@@ -18,7 +18,7 @@ I mainly followed this guide: http://troubleshootingrange.blogspot.co.uk/2012/09
 
 This is what I had to do on centos 6.5:
 
-Add the epel repo (down the epel rpm for setting this up), then add these deb compat packages:
+Add the epel repo (download the epel rpm for setting this up), then add these deb compat packages:
 
     # yum install dpkg dpkg-devel gnupg2 perl-TimeDate
 
@@ -50,4 +50,84 @@ If you are using the command line, the repo will look like this:
       Priority                       : 99
       RPM List                       : []
       Yum Options                    : {}
+
+Now create a dir for the new repo; these go under /var/www/cobbler/repo_mirror:
+
+     # mkdir /var/www/cobbler/repo_mirror/dh-ub1204-x86_64 # same name as in the web page
+
+Additional dirs are needed under there:
+
+     # cd /var/www/cobbler/repo_mirror/dh-ub1204-x86_64
+     # mkdir -p pool/main dists/stable/main/binary-i386 dists/stable/main/binary-amd64
+
+Copy your .deb's into the pool/main dir.
+
+We need to generate a pgp key as apt uses keys, unless you wish to confirm every install?:
+
+     # gpg --gen-key
+      gpg (GnuPG) 2.0.14; Copyright (C) 2009 Free Software Foundation, Inc.
+      This is free software: you are free to change and redistribute it.
+      There is NO WARRANTY, to the extent permitted by law.
+
+      gpg: directory `/root/.gnupg' created
+      gpg: new configuration file `/root/.gnupg/gpg.conf' created
+      gpg: WARNING: options in `/root/.gnupg/gpg.conf' are not yet active during this run
+      gpg: keyring `/root/.gnupg/secring.gpg' created
+      gpg: keyring `/root/.gnupg/pubring.gpg' created
+     Please select what kind of key you want:
+        (1) RSA and RSA (default)
+        (2) DSA and Elgamal
+        (3) DSA (sign only)
+        (4) RSA (sign only)
+     Your selection? 1
+     RSA keys may be between 1024 and 4096 bits long.
+     What keysize do you want? (2048)
+     Requested keysize is 2048 bits
+     Please specify how long the key should be valid.
+              0 = key does not expire
+           <n>  = key expires in n days
+           <n>w = key expires in n weeks
+           <n>m = key expires in n months
+           <n>y = key expires in n years
+     Key is valid for? (0)
+     Key does not expire at all
+     Is this correct? (y/N) y
+
+GnuPG needs to construct a user ID to identify your key. I did not add a passphrase. It can take a while to generate!
+
+Real name: myuser
+Email address: myuser@somewhere.com
+Comment:
+You selected this USER-ID:
+    "myuser <myuser@somewhere.com>"
+
+Change (N)ame, (C)omment, (E)mail or (O)kay/(Q)uit? O
+You need a Passphrase to protect your secret key.
+
+     # gpg --list-keys
+     /root/.gnupg/pubring.gpg
+     ------------------------
+     pub   2048R/297776F1 2014-09-19
+     uid                  myuser <myuser@somewhere.com>
+     sub   2048R/37C7C29C 2014-09-19
+
+     # gpg --export -a 297776F1 > ~/dh-ub1204-x86_64-repo.key
+     # gpg --no-default-keyring --keyring /var/www/cobbler/repo_mirror/my-ub1204-x86_64/my-ub1204-x86_64.pgp --import ~/my-ub1204-x86_64-repo.key
+
+     # rm -f ~/my-ub1204-x86_64-repo.key
+     # cd /var/www/cobbler/repo_mirror/my-ub1204-x86_64/
+
+Create a reindex_apt.sh script (see at the end of this mail); adapt/edit to include the correct GPG_NAME, version and details in the release file. Then run it to create all the things needed for a apt repo:
+
+     # cd /var/www/cobbler/repo_mirror/my-ub1204-x86_64
+     # chmod u+x ./reindex_apt.sh
+     # ./reindex_apt.sh
+
+You need to do a reposync; click on web page Reposync.
+
+Now you need to attach the repo to you profile. Eg click on ub12045-alt. Under repos select my-ub1204-x86_64 and click on the >> to add it.
+
+The snippet preseed_apt_repo_config adds the additional repos but does not add the pub pgp key. Copy this snippet to preseed_apt_repo_config_pgpkeys, adapt the copy and then call it in the seed file. See the adapted snippet at the end of this email.
+
+If you add or change the .deb's in the repo, rerun the script you created earlier.
 
