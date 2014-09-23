@@ -25,12 +25,12 @@ Add the epel repo (down the epel rpm for setting this up), then add these deb co
 # Add a apt repo to cobbler
 
 Go to the cobbler web page click on repos then New repo:
- -Set arch to x86_64.
- -breed apt.
- -Untick keep updated (not being synced from a remote repo).
- -Give it a name (we called it dh-ub1204-x86_64). Apt supports multiple archs in a repo, but cobbler restricts to a single architecture.
- -Set Apt Components: main
- -Set Apt Dist: stable
+* Set arch to x86_64.
+* breed apt.
+* Untick keep updated (not being synced from a remote repo).
+* Give it a name (we called it dh-ub1204-x86_64). Apt supports multiple archs in a repo, but cobbler restricts to a single architecture.
+* Set Apt Components: main
+* Set Apt Dist: stable
 
 If you are using the command line, the repo looks like this:
 
