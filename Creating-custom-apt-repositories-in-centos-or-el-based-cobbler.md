@@ -62,8 +62,13 @@ Additional dirs are needed under there:
 
 Copy your .deb's into the pool/main dir.
 
-We need to generate a pgp key as apt uses keys, unless you wish to confirm every install?:
+# Generate pgp keys for the repo
 
+We need to generate a pgp key as apt uses keys, unless you wish to confirm every install? There is this seed setting:
+
+     d-i debian-installer/allow_unauthenticated boolean true
+
+I think its better to set up a key:
      # gpg --gen-key
       gpg (GnuPG) 2.0.14; Copyright (C) 2009 Free Software Foundation, Inc.
       This is free software: you are free to change and redistribute it.
@@ -121,10 +126,6 @@ Create a reindex_apt.sh script (see at the end of this mail); adapt/edit to incl
      # cd /var/www/cobbler/repo_mirror/my-ub1204-x86_64
      # chmod u+x ./reindex_apt.sh
      # ./reindex_apt.sh
-
-You might need to do a reposync; click on web page Reposync. Or:
-
-     # cobbler --reposync
 
 Now you need to attach the repo to you profile. Eg click on ub12045-alt or whatever your main profile for ubuntu 12.04 is (or the profile created when you imported the repo). Under repos select my-ub1204-x86_64 and click on the >> to add it.
 
