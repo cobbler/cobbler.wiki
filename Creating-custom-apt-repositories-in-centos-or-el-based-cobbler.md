@@ -68,7 +68,7 @@ Copy your custom .deb packages into the pool/main dir.
 
 # Generate pgp keys for the repo
 
-We need to generate a pgp key as apt uses keys, unless you wish to confirm every install? There is this seed setting that allows you to do unauthenticated installs, but you will probably get the issues when your target OS boots:
+We need to generate a pgp key as apt uses keys, unless you wish to confirm every install? There is this seed setting that allows you to do unauthenticated installs, but you will probably get issues when you boot your target OS:
 
      d-i debian-installer/allow_unauthenticated boolean true
 
