@@ -122,7 +122,7 @@ Export the public key and put it somewhere on the repo:
 
 # Create and run script to generate apt required bits
 
-Create a reindex_apt.sh script (see at the end of this mail); adapt/edit to include the correct GPG_NAME, version and details in the release file. Then run it to create all the things needed for a apt repo:
+Create a reindex_apt.sh script (see at the end of this mail); adapt/edit to include the correct GPG_NAME, version and details in the release file. Then run it to create all the things needed for the apt repo:
 
      # cd /var/www/cobbler/repo_mirror/my-ub1204-x86_64
      # chmod u+x ./reindex_apt.sh
