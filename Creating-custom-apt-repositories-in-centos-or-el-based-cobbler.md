@@ -105,11 +105,11 @@ Thus it's best to set up a key:
 
 GnuPG needs to construct a user ID to identify your key. I did not add a passphrase. It can take a while to generate!
 
-Real name: myuser
-Email address: myuser@somewhere.com
-Comment:
-You selected this USER-ID:
-    "myuser <myuser@somewhere.com>"
+     Real name: myuser
+     Email address: myuser@somewhere.com
+     Comment:
+     You selected this USER-ID:
+         "myuser <myuser@somewhere.com>"
 
 Change (N)ame, (C)omment, (E)mail or (O)kay/(Q)uit? O
 You need a Passphrase to protect your secret key.
