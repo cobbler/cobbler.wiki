@@ -136,7 +136,7 @@ If you add or change the .deb's in the repo, rerun the script you created earlie
 
 # reindex_apt.sh
 
-This script lives in the apt repo dir and is used for creating apt structures and recreating them when you add/remove .deb package:
+This script lives in the apt repo dir (eg /var/www/cobbler/repo_mirror/my-ub1204-x86_64) and is used for creating apt structures and recreating them when you add/remove .deb package:
 
      #!/bin/bash
 
@@ -177,8 +177,8 @@ This script lives in the apt repo dir and is used for creating apt structures an
      Suite: ${REPONAME}
      Version: ${VERSION}
      Component: main
-     Origin: dunnhumby
-     Label: dh-ub1204-x86_64
+     Origin: somewhere
+     Label: my-ub1204-x86_64
      Architecture: i386 amd64
      Date: `date`
      ENDRELEASE
