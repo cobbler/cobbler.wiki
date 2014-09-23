@@ -113,7 +113,6 @@ You need a Passphrase to protect your secret key.
 
      # gpg --export -a 297776F1 > ~/junk.key
      # gpg --no-default-keyring --keyring /var/www/cobbler/repo_mirror/my-ub1204-x86_64/public.pgp --import ~/junk.key
-
      # rm -f ~/junk.key
      # cd /var/www/cobbler/repo_mirror/my-ub1204-x86_64/
 
@@ -123,11 +122,16 @@ Create a reindex_apt.sh script (see at the end of this mail); adapt/edit to incl
      # chmod u+x ./reindex_apt.sh
      # ./reindex_apt.sh
 
-You need to do a reposync; click on web page Reposync.
+You might need to do a reposync; click on web page Reposync. Or:
 
-Now you need to attach the repo to you profile. Eg click on ub12045-alt. Under repos select my-ub1204-x86_64 and click on the >> to add it.
+     # cobbler --reposync
 
-The snippet preseed_apt_repo_config adds the additional repos but does not add the pub pgp key. Copy this snippet to preseed_apt_repo_config_pgpkeys, adapt the copy and then call it in the seed file. See the adapted snippet at the end of this email.
+Now you need to attach the repo to you profile. Eg click on ub12045-alt or whatever your main profile for ubuntu 12.04 is (or the profile created when you imported the repo). Under repos select my-ub1204-x86_64 and click on the >> to add it.
+
+The snippet preseed_apt_repo_config adds the additional repos but does not add the pub pgp key. I am not sure what the proper process is for this. I copied this snippet to preseed_apt_repo_config_pgpkeys, adapt the copy and then call it in the seed file. See the adapted snippet at the end of this.
 
 If you add or change the .deb's in the repo, rerun the script you created earlier.
 
+# reindex_apt.sh
+
+# preseed_apt_repo_config_pgpkey
