@@ -136,7 +136,7 @@ If you add or change the .deb's in the repo, rerun the script you created earlie
 
 # reindex_apt.sh
 
-# preseed_apt_repo_config_pgpkey
+# Apt repo preseed snippet
 
 Copy snippet preseed_apt_repo_config to preseed_apt_repo_config_pgpkey, and then adapt the copy. Seed file now calls preseed_apt_repo_config_pgpkey
 
