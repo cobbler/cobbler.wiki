@@ -203,7 +203,7 @@ This script lives in the apt repo dir (eg /var/www/cobbler/repo_mirror/my-ub1204
 
 # Apt repo preseed snippet
 
-Copy snippet preseed_apt_repo_config to preseed_apt_repo_config_pgpkey, and then adapt the copy. Seed file now calls preseed_apt_repo_config_pgpkey
+Copy snippet preseed_apt_repo_config to preseed_apt_repo_config_pgpkey, and then adapt the copy. Seed file now calls preseed_apt_repo_config_pgpkey.
 
      ## A Munro: 19 Sep 2014: Add pgp keys in as well
      # Additional repositories, local[0-9] available
