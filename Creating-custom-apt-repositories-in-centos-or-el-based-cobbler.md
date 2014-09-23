@@ -119,7 +119,6 @@ You need a Passphrase to protect your secret key.
      # gpg --export -a 297776F1 > ~/junk.key
      # gpg --no-default-keyring --keyring /var/www/cobbler/repo_mirror/my-ub1204-x86_64/public.pgp --import ~/junk.key
      # rm -f ~/junk.key
-     # cd /var/www/cobbler/repo_mirror/my-ub1204-x86_64/
 
 Create a reindex_apt.sh script (see at the end of this mail); adapt/edit to include the correct GPG_NAME, version and details in the release file. Then run it to create all the things needed for a apt repo:
 
