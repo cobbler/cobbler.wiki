@@ -17,6 +17,6 @@ The Wiki is a place for Cobbler users to share tips & tricks with the Cobbler co
 * [Frequently Asked Virtualization Trouble Shooting Questions](Virtualization-Troubleshooting)
 * [Speeding up triggers and master slave cobbler servers](Speeding up triggers to sync remote cobbler servers)
 * [Creating custom yum repos] (Creating custom yum repos)
+* [Creating custom apt repositories in centos or el based cobbler] (Creating custom apt repositories in centos or el based cobbler)
 * [Using template scripts for Debian and Ubuntu seeds] (Using template scripts for Debian and Ubuntu seeds)
-
 
