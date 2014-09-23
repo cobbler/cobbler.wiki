@@ -8,5 +8,45 @@ Note that you need to use the alt/server isos for cobbler as these are the ones 
 
 ubuntu 14.04 now supports kickstarting; check the install guide for details on this.
 
-This is how to setup a apt repo on a centos/el based cobbler. That is the os does not nativly know how to deal with deb packages or apt repos.
+Its probably wise to stick with the ubuntu Long Term Support (LTS) releases. A new release of Ubuntu comes out every 6 months and the LTS releases come out every 2 years and are supported for 5 years.
 
+This is how to setup a apt repo on a centos/el based cobbler. That is the os does not nativly know how to deal with deb packages or apt repos. Also this is tested with ubuntu; it would probably work with debian.
+
+I mainly followed this guide: http://troubleshootingrange.blogspot.co.uk/2012/09/hosting-simple-apt-repository-on-centos.html. Credit to that author :)
+
+# Setup el for debian packages
+
+This is what I had to do on centos 6.5:
+
+Add the epel repo (down the epel rpm for setting this up), then add these deb compat packages:
+
+    # yum install dpkg dpkg-devel gnupg2 perl-TimeDate
+
+# Add a apt repo to cobbler
+
+Go to the cobbler web page click on repos then New repo:
+ -Set arch to x86_64.
+ -breed apt.
+ -Untick keep updated (not being synced from a remote repo).
+ -Give it a name (we called it dh-ub1204-x86_64). Apt supports multiple archs in a repo, but cobbler restricts to a single architecture.
+ -Set Apt Components: main
+ -Set Apt Dist: stable
+
+If you are using the command line, the repo looks like this:
+
+# cobbler repo report --name=dh-ub1204-x86_64
+Name                           : dh-ub1204-x86_64
+Apt Components (apt only)      : ['main']
+Apt Dist Names (apt only)      : ['stable']
+Arch                           : x86_64
+Breed                          : apt
+Comment                        :
+Createrepo Flags               : <<inherit>>
+Environment Variables          : {}
+Keep Updated                   : False
+Mirror                         :
+Mirror locally                 : True
+Owners                         : ['admin']
+Priority                       : 99
+RPM List                       : []
+Yum Options                    : {}
