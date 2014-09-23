@@ -32,7 +32,7 @@ Go to the cobbler web page click on Repos then New repo:
 * Set arch to x86_64.
 * breed apt.
 * Untick keep updated (not being synced from a remote repo).
-* Give it a name (we called it dh-ub1204-x86_64). Apt supports multiple archs in a repo, but cobbler restricts to a single architecture.
+* Give it a name (I called it my-ub1204-x86_64). Apt supports multiple archs in a repo, but cobbler restricts to a single architecture.
 * Set Apt Components: main
 * Set Apt Dist: stable
 
