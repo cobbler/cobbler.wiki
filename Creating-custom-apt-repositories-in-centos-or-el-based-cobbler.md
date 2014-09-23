@@ -53,7 +53,7 @@ If you are using the command line, the repo will look like this:
 
 Now create a dir for the new repo; these go under /var/www/cobbler/repo_mirror:
 
-     # mkdir /var/www/cobbler/repo_mirror/my-ub1204-x86_64 # same name as in the web page
+     # mkdir /var/www/cobbler/repo_mirror/my-ub1204-x86_64
 
 Additional dirs are needed under there:
 
@@ -111,10 +111,10 @@ You need a Passphrase to protect your secret key.
      uid                  myuser <myuser@somewhere.com>
      sub   2048R/37C7C29C 2014-09-19
 
-     # gpg --export -a 297776F1 > ~/dh-ub1204-x86_64-repo.key
-     # gpg --no-default-keyring --keyring /var/www/cobbler/repo_mirror/my-ub1204-x86_64/my-ub1204-x86_64.pgp --import ~/my-ub1204-x86_64-repo.key
+     # gpg --export -a 297776F1 > ~/junk.key
+     # gpg --no-default-keyring --keyring /var/www/cobbler/repo_mirror/my-ub1204-x86_64/public.pgp --import ~/junk.key
 
-     # rm -f ~/my-ub1204-x86_64-repo.key
+     # rm -f ~/junk.key
      # cd /var/www/cobbler/repo_mirror/my-ub1204-x86_64/
 
 Create a reindex_apt.sh script (see at the end of this mail); adapt/edit to include the correct GPG_NAME, version and details in the release file. Then run it to create all the things needed for a apt repo:
