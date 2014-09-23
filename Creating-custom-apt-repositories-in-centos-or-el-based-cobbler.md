@@ -53,11 +53,11 @@ If you are using the command line, the repo will look like this:
 
 Now create a dir for the new repo; these go under /var/www/cobbler/repo_mirror:
 
-     # mkdir /var/www/cobbler/repo_mirror/dh-ub1204-x86_64 # same name as in the web page
+     # mkdir /var/www/cobbler/repo_mirror/my-ub1204-x86_64 # same name as in the web page
 
 Additional dirs are needed under there:
 
-     # cd /var/www/cobbler/repo_mirror/dh-ub1204-x86_64
+     # cd /var/www/cobbler/repo_mirror/my-ub1204-x86_64
      # mkdir -p pool/main dists/stable/main/binary-i386 dists/stable/main/binary-amd64
 
 Copy your .deb's into the pool/main dir.
