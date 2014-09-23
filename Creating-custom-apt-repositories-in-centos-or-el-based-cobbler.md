@@ -1,16 +1,20 @@
 # Introduction
 
-I setup a build for ubuntu 12.04 and found that the standard alt/server iso's were missing some basic packages like ntp and autofs. Seems like Canonical were not serious about ubuntu as a server OS at this time, but 14.04 does have these important packages. We have a policy of not installing from the internet and most servers don't have internet access, so I had to work out how to create custom apt repos that you could drop .deb packages into.
+I setup a build for ubuntu 12.04 and found that the standard alt/server iso's were missing some basic packages like ntp and autofs. Seems like Canonical were not serious about ubuntu as a server OS at this time, but 14.04 does have these important packages. 
+
+Also we have a policy of not installing from internet apt repos and most servers don't have internet access, so I had to work out how to create custom apt repos that we could drop .deb packages into. Once you have a custom apt repo, you can then drop deb packages into it and rebuild it, as required. For example you may have proprietary software that should be in a repo.
 
 I could have rebuild the 12.04 distro and added the missing packages, however that makes it non standard and ubuntu do release updates from time to time (we are currently up to 12.04.5). Thus I decided to create a custom repo.
 
-Note that you need to use the alt/server isos for cobbler as these are the ones that support the debian installer, as apposed to the desktop ubuntu installer called Ubiquity.
+Note that you need to use the alt/server iso's for cobbler as these are the ones that support the debian installer, as apposed to the desktop iso's that use the ubuntu installer called Ubiquity.
+
+Ideally you should create a custom apt tied to a particular OS release. Thus create one for ubuntu 12.04 and one for 14.04.
 
 ubuntu 14.04 now supports kickstarting; check the install guide for details on this.
 
 Its probably wise to stick with the ubuntu Long Term Support (LTS) releases. A new release of Ubuntu comes out every 6 months and the LTS releases come out every 2 years and are supported for 5 years.
 
-This is how to setup a apt repo on a centos/el based cobbler. That is the os does not nativly know how to deal with deb packages or apt repos. Also this is tested with ubuntu; it would probably work with debian.
+This is how to setup a apt repo on a centos/el based cobbler. That is the os does not natively know how to deal with deb packages or apt repos. Also this is tested with ubuntu; it would probably work with debian.
 
 I mainly followed this guide: http://troubleshootingrange.blogspot.co.uk/2012/09/hosting-simple-apt-repository-on-centos.html. Credit to that author :)
 
@@ -64,11 +68,12 @@ Copy your .deb's into the pool/main dir.
 
 # Generate pgp keys for the repo
 
-We need to generate a pgp key as apt uses keys, unless you wish to confirm every install? There is this seed setting:
+We need to generate a pgp key as apt uses keys, unless you wish to confirm every install? There is this seed setting that allows you to do unauthenticated installs, but you will probably get the issues when your target OS boots:
 
      d-i debian-installer/allow_unauthenticated boolean true
 
-I think its better to set up a key:
+Thus it's best to set up a key:
+
      # gpg --gen-key
       gpg (GnuPG) 2.0.14; Copyright (C) 2009 Free Software Foundation, Inc.
       This is free software: you are free to change and redistribute it.
@@ -119,6 +124,8 @@ You need a Passphrase to protect your secret key.
      # gpg --export -a 297776F1 > ~/junk.key
      # gpg --no-default-keyring --keyring /var/www/cobbler/repo_mirror/my-ub1204-x86_64/public.pgp --import ~/junk.key
      # rm -f ~/junk.key
+
+# Create and run script to generate apt required bits
 
 Create a reindex_apt.sh script (see at the end of this mail); adapt/edit to include the correct GPG_NAME, version and details in the release file. Then run it to create all the things needed for a apt repo:
 
