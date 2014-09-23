@@ -105,12 +105,6 @@ Thus it's best to set up a key:
 
 I did not add a passphrase. It can take a while to generate!
 
-     Real name: myuser
-     Email address: myuser@somewhere.com
-     Comment:
-     You selected this USER-ID:
-         "myuser <myuser@somewhere.com>"
-
 List your keys:
 
      # gpg --list-keys
