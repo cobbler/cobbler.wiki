@@ -105,7 +105,7 @@ Thus it's best to set up a key:
 
 I did not add a passphrase. It can take a while to generate!
 
-List your keys:
+List your keys, and then pick the key you generated:
 
      # gpg --list-keys
      /root/.gnupg/pubring.gpg
@@ -113,6 +113,8 @@ List your keys:
      pub   2048R/297776F1 2014-09-19
      uid                  myuser <myuser@somewhere.com>
      sub   2048R/37C7C29C 2014-09-19
+
+Export the public key and put it somewhere on the repo:
 
      # gpg --export -a 297776F1 > ~/junk.key
      # gpg --no-default-keyring --keyring /var/www/cobbler/repo_mirror/my-ub1204-x86_64/public.pgp --import ~/junk.key
