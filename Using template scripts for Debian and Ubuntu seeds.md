@@ -8,7 +8,7 @@ With ubuntu 14.04 you can now use Anaconda kickstarts; see the install documenta
 
 For ubuntu, to install via debian installer, you must use the alternative iso images.
 
-Personally, I think the cobbler_web should have a left hand menu for template scripts like it has for snippets and kickstarts. If you want them to show up in the Snippets page, you can hard link them in, which is what I did. Also it should be better documented in the official docs. Anyhow I kind of worked out how to use them.
+Personally, I think the cobbler_web should have a left hand menu for template scripts like it has for snippets and kickstarts. If you want them to show up in the snippets page, you can hard link them into the snippets dir, which is what I did. Also it should be better documented in the official docs. Anyhow I kind of worked out how to use them.
 
 # Using template scripts to include pre/post functionality
 
