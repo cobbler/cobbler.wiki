@@ -207,7 +207,7 @@ This script lives in the apt repo dir (eg /var/www/cobbler/repo_mirror/my-ub1204
 Copy snippet preseed_apt_repo_config to preseed_apt_repo_config_pgpkey, and then adapt the copy. Seed file now calls preseed_apt_repo_config_pgpkey.
 
      ## A Munro: 19 Sep 2014: Add pgp keys in as well
-     ## A Munro: 15 Oct 2014: 1404 has a different format to sources.list
+     ## A Munro: 15 Oct 2014: 1404 has a different format for sources.list
      # Additional repositories, local[0-9] available
      #set $os_v = $getVar('os_version','')
      ##
