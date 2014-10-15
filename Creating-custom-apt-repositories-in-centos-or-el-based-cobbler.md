@@ -119,6 +119,7 @@ Export the public key and put it somewhere on the repo:
      # gpg --export -a 297776F1 > ~/junk.key
      # gpg --no-default-keyring --keyring /var/www/cobbler/repo_mirror/my-ub1204-x86_64/public.pgp --import ~/junk.key
      # rm -f ~/junk.key
+     # chmod a+r /var/www/cobbler/repo_mirror/my-ub1204-x86_64/public.pgp
 
 # Create and run script to generate apt required bits
 
@@ -206,28 +207,36 @@ This script lives in the apt repo dir (eg /var/www/cobbler/repo_mirror/my-ub1204
 Copy snippet preseed_apt_repo_config to preseed_apt_repo_config_pgpkey, and then adapt the copy. Seed file now calls preseed_apt_repo_config_pgpkey.
 
      ## A Munro: 19 Sep 2014: Add pgp keys in as well
+     ## A Munro: 15 Oct 2014: 1404 has a different format to sources.list
      # Additional repositories, local[0-9] available
+     #set $os_v = $getVar('os_version','')
+     ##
+     #if $os_v and $os_v.lower()[0] >= 't'
+     #set $deb="deb"
+     #else
+     #set $deb=""
+     #end if
+     ##
      #set $cur=0
      #set $repo_data = $getVar("repo_data",[])
      #for $repo in $repo_data
-      #for $dist in $repo.apt_dists
-      #set $comps = " ".join($repo.apt_components)
+     #for $dist in $repo.apt_dists
+     #set $comps = " ".join($repo.apt_components)
      d-i apt-setup/local${cur}/repository string \
-      #if $repo.mirror_locally
-           http://$http_server/cblr/repo_mirror/${repo.name} $dist $comps
-      #else
-           ${repo.mirror} $dist $comps
-      #end if
-      #if $repo.comment != ""
+     #if $repo.mirror_locally
+           $deb http://$http_server/cblr/repo_mirror/${repo.name} $dist $comps
+     #else
+           $deb ${repo.mirror} $dist $comps
+     #end if
+     #if $repo.comment != ""
      d-i apt-setup/local${cur}/comment string ${repo.comment}
-      #end if
-      #if $repo.breed == "src"
+     #end if
+     #if $repo.breed == "src"
      # Enable deb-src lines
      d-i apt-setup/local${cur}/source boolean false
-      #end if
+     #end if
      # Add repo pgp pub key
      d-i apt-setup/local${cur}/key string \
            http://$http_server/cblr/repo_mirror/${repo.name}/public.pgp
-      #set $cur=$cur+1
-      #end for
+     #set $cur=$cur+1
      #end for
