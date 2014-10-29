@@ -8,7 +8,7 @@ Manpages are automatically generated for SELinux, and many application that are 
     man cobblerd_selinux
 
 #### Booleans ####
-Many SELinux restrictions can easily be remedied by switching a boolean specifically designed for the purpose. For example, many cobbler delployments require *cobbler_can_network_connect" to be true.
+Many SELinux restrictions can easily be remedied by switching a boolean specifically designed for the purpose. For example, many cobbler deployments require *cobbler_can_network_connect" to be true.
 
 To find  and set booleans that might affect the service you're working with, do:
 
