@@ -18,4 +18,13 @@ With the recent split into separate products the only Fedora 21 component that a
 If you want to get clean with it you could probably manually perform the reposync of Everything, copy over the treeinfo and images directories into Everything and then perform the import.
 
 # list-harddrives fails now in my partitioning scriplets
-By converting code for better python 3 support an unintended consequence in anaconda was an altering of the output of the anaconda list-harddrives command.  This only occurs when the code is run in python2 environments. You can read the [bug](https://github.com/rhinstaller/anaconda/issues/5). This should not be a problem in future releases, and I guess if they re-rolled the Fedora 21 media for a 6th time it could go away.
+By converting code for better python 3 support an unintended consequence in anaconda was an altering of the output of the anaconda list-harddrives command.  This only occurs when the code is run in python2 environments. 
+
+The expected output of list-harddrives is something like:
+
+    vda 930193
+Instead we get
+
+    ('vda', 930193)
+
+You can read the [bug](https://github.com/rhinstaller/anaconda/issues/5). This should not be a problem in future releases, and I guess if they re-rolled the Fedora 21 media for a 6th time it could go away.
