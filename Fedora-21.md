@@ -15,5 +15,7 @@ With the recent split into separate products the only Fedora 21 component that a
 
     cobbler distro edit --name=fedora21-x86_64 --ksmeta=tree=http://@@http_server@@/cblr/repo_mirror/fedora21-everything-x86_64
 
+If you want to get clean with it you could probably manually perform the reposync of Everything, copy over the treeinfo and images directories into Everything and then perform the import.
+
 # list-harddrives fails now in my partitioning scriplets
 By converting code for better python 3 support an unintended consequence in anaconda was an altering of the output of the anaconda list-harddrives command.  This only occurs when the code is run in python2 environments. You can read the [bug](https://github.com/rhinstaller/anaconda/issues/5). This should not be a problem in future releases, and I guess if they re-rolled the Fedora 21 media for a 6th time it could go away.
