@@ -127,6 +127,7 @@ derivative distributions.
 
 cobblerd won't start and say:
 
+```
 > Starting cobbler daemon: Traceback (most recent call last):
 >   File "/usr/bin/cobblerd", line 76, in main
 >     api = cobbler_api.BootAPI(is_cobblerd=True)
@@ -140,6 +141,7 @@ cobblerd won't start and say:
 >     CFUNCTYPE(c_int)(lambda: None)
 > MemoryError
 >                                                            [  OK  ]
+```
 
 Check your SELinux. Immediate fix is to disable selinux:
 
