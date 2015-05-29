@@ -20,6 +20,10 @@ Copy your rpms in there. Then run createrepo:
 
     # createrepo /var/www/cobbler/repo_mirror/el6-misc-x86_64
 
+Add repo to cobbler:
+
+    # cobbler repo add --mirror=/var/www/cobbler/repo_mirror/el6-misc-x86_64 --name=el6-misc-x86_64
+
 You need to do a reposync; either click on Reposync or:
 
     # cobbler reposync
