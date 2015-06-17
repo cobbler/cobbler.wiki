@@ -24,8 +24,8 @@ Now create your repository entry in the cobbler system:
 
 ### Notes/Clarifications:
 
-* The arch you should set as you need.
-* The breed needs to be 'rsync' since this is how cobbler will copy over the files from your staging area to the internal storage.
+* The _arch_ you should set as you need.
+* The _breed_ needs to be 'rsync' since this is how cobbler will copy over the files from your staging area to the internal storage.
 * The use of _keep-updated No_ means that when a reposync is called without specifying this repo specifically Cobbler will not try to copy over the RPMs again.
 * _mirror-locally Yes_ orders Cobbler to copy the files from the staging area to the internal storage.
 * The _mirror_ designation is of where you'll be leaving the RPMs so that when reposync specifies this repo the files can be refreshed. If you remove a file/RPM from there it will be reflected in the internal Cobbler storage. N.B. You must use the full path to this location.
