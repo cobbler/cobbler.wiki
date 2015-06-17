@@ -13,7 +13,14 @@ Collect the RPMs into a staging area. It is from here that the reposync command 
 
 Now create your repository entry in the cobbler system:
 
-    # cobbler repo add --arch x86_64 --breed rsync --comment "Local copy of my RPMs." --keep-updated No --name myrpms --mirror-locally Yes --mirror $PWD/myrpmstagearea
+    # cobbler repo add \
+          --arch x86_64 \
+          --breed rsync \
+          --comment "Local copy of my RPMs." \
+          --keep-updated No \
+          --name myrpms \
+          --mirror-locally Yes \
+          --mirror $PWD/myrpmstagearea
 
 ### Notes/Clarifications:
 
