@@ -24,4 +24,4 @@ Now create your repository entry in the cobbler system:
 * The _mirror_ designation is of where you'll be leaving the RPMs so that when reposync specifies this repo the files can be refreshed. If you remove a file/RPM from there it will be reflected in the internal Cobbler storage.
 * The path of _/my/private/rpms/*_ could be the same as your staging area but I didn't want to do it that way.
 
-The use of the _createrepo_ command won't need to be done manually since the reposync will do it for you and create all necessary files for you.
+The use of the _createrepo_ command won't need to be done manually since the reposync will do it for you and create all necessary files for you including the config.repo file that is needed.
