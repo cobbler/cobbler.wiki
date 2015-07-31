@@ -16,8 +16,24 @@ may wish to be more or less fine grained:
 Adding to this because Dell has a set of repos designed to allow
 yum to inventory and update it's firmware:
 
-    # set up repos
-    wget -q -O - http://linux.dell.com/repo/community/bootstrap.cgi | bash
+    # Setting Up DSU Repository
+    wget -q -O - http://linux.dell.com/repo/hardware/dsu/bootstrap.cgi| bash
+    # Install firmware tools
+    yum install dell-system-update
+    # Inventorying Firmware
+    dsu --inventory
+    # Updating Firmware
+    dsu
+    # Reboot
+    reboot
+
+See here for the full set of instructions:
+
+[http://linux.dell.com/repo/hardware/dsu/](http://linux.dell.com/repo/hardware/dsu/)
+
+Or you can use dell linux repo as bellow, which is deprecated now.
+
+    # set up repo
     wget -q -O - http://linux.dell.com/repo/hardware/latest/bootstrap.cgi | bash
     # install firmware tools
     yum install dell_ft_install
@@ -35,4 +51,3 @@ yum to inventory and update it's firmware:
 See here for the full set of instructions:
 
 [http://linux.dell.com/repo/hardware/latest/](http://linux.dell.com/repo/hardware/latest/)
-
