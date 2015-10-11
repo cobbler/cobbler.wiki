@@ -1,6 +1,6 @@
 ***
 ### Documentation
-The official Cobbler manuals can be found [here](http://www.cobblerd.org/manuals/). Our goal is to keep the manuals as lean and accurate as possible, therefore only documenting the framework and options Cobbler provides. Concrete examples and use-cases will be moved to this Wiki where our users (you!) can help maintain it.
+The official Cobbler manuals can be found [here](http://cobbler.github.io/manuals/). Our goal is to keep the manuals as lean and accurate as possible, therefore only documenting the framework and options Cobbler provides. Concrete examples and use-cases will be moved to this Wiki where our users (you!) can help maintain it.
 
 ### Tips & Tricks
 The Wiki is a place for Cobbler users to share tips & tricks with the Cobbler community. Please show us how you solve specific problems using Cobbler! 
