@@ -2,7 +2,7 @@ Not only is it possible to use HP's Firmware Update ISO through
 PXE, but it can also be managed by Cobbler.
 
 I give much credit to this
-[thread](http://forums11.itrc.hp.com/service/forums/questionanswer.do?admit=109447626+1214410587885+28353475&threadId=1007139)
+[thread](http://h30499.www3.hp.com/t5/ITRC-ProLiant-Deployment/PXE-Boot-Image-from-an-ISO/td-p/3743865/page/10)
 on HP's forums for helping me with figuring out this process.
 
 We'll need to start a NFS server and open the appropriate ports on
@@ -61,4 +61,3 @@ On the aforementioned thread, you will also find information on
 automating the firmware install process so it can be done
 hands-free. You could also add supplemental updates to the ISO as
 well.
-
