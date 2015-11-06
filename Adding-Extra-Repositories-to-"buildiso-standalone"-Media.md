@@ -1,3 +1,5 @@
+By: Michael V. Pelletier - mvpel@github
+
 The "cobbler buildiso --standalone" command will create an ISO image of a DVD which can be used to install the selected distribution. However, it does not include any additional repositories which you might have defined in the profiles - only the base distribution. This means that if you have an errata repository or additional packages from something like Red Hat MRG, those RPMs won't make it into your installed system.
 
 The $yum_repo_stanza is still expanded in the kickstart configuration file to list the applicable repositories with HTTP addresses, which means that if the system you're installing has access to a web server hosting those repositories, then the install will proceed normally - but then why would you want a standalone ISO if you can reach the Cobbler server?
@@ -47,3 +49,5 @@ Next, execute the exact same "mkisofs" command which was used to create the orig
 Once complete, you will have an ISO image which will install not only the distribution you selected, but also the additional packages from the supplemental repositories, eliminating the need for a network connection or web server during the installation - absolutely 100% standalone.
 
 I grant that these instructions are Red Hat-centric since that's what I have to work with, but if there are adjustments needed for Debian, Ubuntu, or other distributions, please feel free to update this page.
+
+NOTE: As of October 2015, work is underway to incorporate this capability into Cobbler via a buildiso --airgapped option.
