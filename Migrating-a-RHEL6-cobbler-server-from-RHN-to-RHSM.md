@@ -20,5 +20,6 @@ Add advanced yum options (details TBD)
 
 # debugging
 Edit/create /etc/sysconfig/cobblerd, and add 
+
     URLGRABBER_DEBUG=1
     export URLGRABBER_DEBUG
