@@ -12,11 +12,31 @@ Simply follow the directions Red Hat provides here:  https://access.redhat.com/a
 
 # Edit repositories
 ## Obtain certificate names
+You'll need the filenames for your SSL client certificate and key.  These files can be found in /etc/pki/entitlement; e.g:
+
+    # ls /etc/pki/entitlement/
+    2129913280042545783-key.pem  2129913280042545783.pem
+
+The key file is your "sslclientkey", the other file is the "sslclientcert".
+
 ## Edit Repo
-Change the breed from rhn to yum
-Change the URL (details TBD)
-Add advanced yum options (details TBD)
+First, change the breed from "rhn" to "yum".
+
+### Change the URL (details TBD)
+Look in `/etc/yum.repos.d/redhat.repo` for the repository you want (based on "yum repolist".  e.g. the standard RHEL6 workstation URL for x64 is:
+
+    https://cdn.redhat.com/content/dist/rhel/workstation/6/6Workstation/x86_64/os/
+
+### Add advanced yum options
+Add these options to "yum options" (using the correct cert filenames, of course):
+
+    sslclientcert=/etc/pki/entitlement/2129913280042545783.pem
+    sslclientkey=/etc/pki/entitlement/2129913280042545783-key.pem
+    sslcacert=/etc/rhsm/ca/redhat-uep.pem
+
 ## Test
+cobbler reposync --only=<reponame>
+
 
 # debugging
 Edit/create /etc/sysconfig/cobblerd, and add 
