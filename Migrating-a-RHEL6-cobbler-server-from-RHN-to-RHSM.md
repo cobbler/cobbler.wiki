@@ -26,6 +26,11 @@ Look in `/etc/yum.repos.d/redhat.repo` for the repository you want (based on "yu
 
     https://cdn.redhat.com/content/dist/rhel/workstation/6/6Workstation/x86_64/os/
 
+For supplementary:
+
+    https://cdn.redhat.com/content/dist/rhel/workstation/6/6Workstation/x86_64/supplementary/os
+
+
 Perhaps obviously, you can only sync repositories for which you have an entitlement.
 
 ### Add advanced yum options
@@ -36,14 +41,15 @@ Add these options to "yum options" (using the correct client cert filenames, of 
     sslcacert=/etc/rhsm/ca/redhat-uep.pem
 
 ## Test
-cobbler reposync --only=<reponame>
+You probably want to test using a smaller repository like the supplementary one:
 
+    cobbler reposync --only=rhel-6-workstation-supplementary
 
 # debugging
 
-Edit/create /etc/sysconfig/cobblerd, and add 
+cobbler uses the python library `urlgrabber` to download individual files from the repository.  You can see problems with your configuration by turning on debugging for `urlgrabber`.  Edit/create /etc/sysconfig/cobblerd, and add:
 
     URLGRABBER_DEBUG=1
     export URLGRABBER_DEBUG
 
-Then **restart cobblerd**.  Debug messages will be written to stderr.
+Then **restart cobblerd** and try your reposync again.  Debug messages from urlgrabber will be written to stderr.
