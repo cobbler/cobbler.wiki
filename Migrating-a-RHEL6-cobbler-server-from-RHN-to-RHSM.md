@@ -40,6 +40,11 @@ Add these options to "yum options" (using the correct client cert filenames, of 
     sslclientkey=/etc/pki/entitlement/2129913280042545783-key.pem
     sslcacert=/etc/rhsm/ca/redhat-uep.pem
 
+## Duplicate downloads notice
+It seems that for RHN repos, the directory name for RPMs is "getPackage", but for yum/RHSM it is "Packages".  After you migrate, when you do a reposync, it will consider all the packages missing and will attempt to download them again.
+
+You can avoid this by renaming the "getPackage" directory in any previously-RHN repositories on your system.
+
 ## Test
 You probably want to test using a smaller repository like the supplementary one:
 
@@ -53,3 +58,4 @@ cobbler uses the python library `urlgrabber` to download individual files from t
     export URLGRABBER_DEBUG
 
 Then **restart cobblerd** and try your reposync again.  Debug messages from urlgrabber will be written to stderr.
+
