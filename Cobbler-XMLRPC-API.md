@@ -8,7 +8,7 @@ You should use the XMLRPC API for Cobbler if:
 * You are a non-GPLd application that wants to talk to Cobbler that is to be distributed to the public or customers
 
 ## Requirements
-To use Cobbler's XMLRPC API, first you must set up CustomizableSecurity and ensure both Apache and cobblerd are running on your cobbler server. If you are using the authn_spacewalk module, set redhat_management_permissive: 1 in /etc/cobbler/settings.
+To use Cobbler's XMLRPC API, first you must set up **CustomizableSecurity** and ensure both Apache and cobblerd are running on your cobbler server. If you are using the **authn_spacewalk** module, set `redhat_management_permissive: 1` in */etc/cobbler/settings*.
 
 ## About These Examples
 Examples of XMLRPC usage are going to be given in Python below, but they should be easily doable in any language with XMLRPC bindings. Java and Ruby for instance, already have solid XMLRPC bindings.
@@ -64,7 +64,7 @@ The above example returns all distributions starting with "F" and is good for al
 print server.find_system({"hostname":"*.lab.example.org"})
 ```
 
-The list data that is returned is just as from get_distros() or get_systems(), etc, but only contains matching results.
+The list data that is returned is just as from `get_distros()` or `get_systems()`, etc, but only contains matching results.
 
 ## Modification Times
 Do you want to see just the systems that have changed since your last XMLRPC query? This works as follows:
@@ -204,7 +204,7 @@ This code essentially does the same as the following command line switch:
 ## Further Reference
 The cobbler web application (part of Cobbler pre-2.0, or in the cobbler-web package for 2.0 and later) is implemented in the Cobbler XmlRpc? API and serves as an excellent code reference.
 
-From a "master" source checkout, look at web/cobbler_web/views.py for code examples.
+From a "master" source checkout, look at *web/cobbler_web/views.py* for code examples.
 
 Also in "remote.py" (the source code for the remote XMLRPC interface) there are various tests at the bottom of the file that show most of the XMLRPC functions in use. There is also pydoc available on this file that describes the remote functions.
 
@@ -216,4 +216,4 @@ XMLRPC binds to localhost on port 25150 by default. For remote access, we proxy 
 This is how SSL support is provided.
 
 ## Logging
-As a sidenote, Cobbler XMLRPC uses a seperate logfile, /var/log/cobbler/cobblerd.log, than the standard CLI operations (cobbler.log). Remote exceptions are logged here for you to read, and can be helpful for debugging.
+As a sidenote, Cobbler XMLRPC uses a seperate logfile, */var/log/cobbler/cobblerd.log*, than the standard CLI operations (*cobbler.log*). Remote exceptions are logged here for you to read, and can be helpful for debugging.
