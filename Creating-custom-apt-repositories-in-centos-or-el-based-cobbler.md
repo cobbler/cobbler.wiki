@@ -26,6 +26,10 @@ Add the epel repo (download the epel rpm for setting this up), then add these de
 
     # yum install dpkg dpkg-devel gnupg2 perl-TimeDate
 
+For Centos 6.9 at least, the following package also needed to be installed in order to give me dpkg-scanpackages:
+
+  #yum install dpkg-dev
+
 # Add a apt repo to cobbler
 
 Go to the cobbler web page click on Repos then New repo:
