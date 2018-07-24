@@ -71,8 +71,8 @@ Do you want to see just the systems that have changed since your last XMLRPC que
 ```python
 print server.find_systems_since(seconds_since_epoch)
 ```
-## Blending
-The above queries return inforamation on the data in the cobbler "database", but if we need to see it as koan (or PXE) (or templating) would evaluate it, we can methods like:
+## Inheritance
+The above queries return information on the data in the cobbler "database", but if we need to see it as koan (or PXE) (or templating) would evaluate it after inheritance, we can methods like:
 ```python
 print server.get_system_as_rendered("system_name")
 ```
