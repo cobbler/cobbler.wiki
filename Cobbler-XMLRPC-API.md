@@ -42,7 +42,6 @@ Want to see what distros, profiles, systems, images, or repos, are defined on a 
 #!/usr/bin/python
 import xmlrpclib
 server = xmlrpclib.Server("http://127.0.0.1/cobbler_api")
-server = xmlrpclib.Server("http://127.0.0.1/cobbler_api")
 print server.get_distros()
 print server.get_profiles()
 print server.get_systems()
@@ -106,7 +105,7 @@ We use the same steps to create a new object as we do to modify an existing one,
 
 ```python
 import xmlrpclib
-remote =  xmlrpclib.Server(http://127.0.0.1/cobbler_api)
+remote =  xmlrpclib.Server("http://127.0.0.1/cobbler_api")
 token = remote.login("username","password")
 distro_id = remote.new_distro(token)
 remote.modify_distro(distro_id, 'name',   'example-distro',token)
