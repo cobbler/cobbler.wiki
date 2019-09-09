@@ -175,7 +175,7 @@ This script lives in the apt repo dir (eg /var/www/cobbler/repo_mirror/my-ub1204
          rm $overrides_file
      done
 
-     # Release info goes into Release & Release.gpg which includes an md5 & sha1 hash of Packages.*
+     # Release info goes into Release & Release.gpg which includes an md5 & sha256 hash of Packages.*
      # Generate & sign release file
      cd dists/${REPONAME}
      cat > Release <<ENDRELEASE
@@ -185,7 +185,7 @@ This script lives in the apt repo dir (eg /var/www/cobbler/repo_mirror/my-ub1204
      Origin: somewhere
      Label: my-ub1204-x86_64
      Architecture: i386 amd64
-     Date: `date`
+     Date: `date -R -u`
      ENDRELEASE
 
      # Generate hashes
@@ -195,15 +195,15 @@ This script lives in the apt repo dir (eg /var/www/cobbler/repo_mirror/my-ub1204
          size=`stat -c %s ${hashme}`
          echo " ${md5} ${size} ${hashme}" >> Release
      done
-     echo "SHA1:" >> Release
+     echo "SHA256:" >> Release
      for hashme in `find main -type f`; do
-         sha1=`openssl dgst -sha1 ${hashme}|cut -d" " -f 2`
+         sha256=`openssl dgst -sha256 ${hashme}|cut -d" " -f 2`
          size=`stat -c %s ${hashme}`
-         echo " ${sha1} ${size} ${hashme}" >> Release
+         echo " ${sha256} ${size} ${hashme}" >> Release
      done
 
      # Sign!
-     gpg --yes -u $GPG_NAME --sign -bao Release.gpg Release
+     gpg --yes -u $GPG_NAME --digest-algo SHA256 --sign -bao Release.gpg Release
      cd -
 
 # Apt repo preseed snippet
