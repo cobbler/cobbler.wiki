@@ -9,6 +9,7 @@ As a project owner I propose the following long-term-roadmap for the cobbler-pro
 
 ## 3.2.0 
 
+- Write a tool which reads, modifies and then generates the `signatures.json` file.
 - Enable more tests to have a higher test coverage
 
 ## 3.3.0
@@ -21,7 +22,6 @@ As a project owner I propose the following long-term-roadmap for the cobbler-pro
 
 ## 3.5.0
 
-- Write a tool which reads, modifies and then generates the `signatures.json` file.
 - Give Koan some time and improve it
 
 ## 3.6.0
