@@ -6,10 +6,12 @@ As a project owner I propose the following long-term-roadmap for the cobbler-pro
 
 - Bugfixes
 - Cross-Distro-Specfile
+- Fix the documentation (Wiki for developers, cobbler.github.io for admins with guides, manual for using cobbler at readthedocs with explanation of the main concepts)
 
 ## 3.2.0 
 
 - Write a tool which reads, modifies and then generates the `signatures.json` file.
+- Add the pulp integration
 - Enable more tests to have a higher test coverage
 
 ## 3.3.0
