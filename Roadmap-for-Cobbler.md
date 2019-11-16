@@ -1,5 +1,3 @@
-As a project owner I propose the following long-term-roadmap for the cobbler-project:
-
 # 3.x.x
 
 ## 3.1.0
