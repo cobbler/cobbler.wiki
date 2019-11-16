@@ -1,0 +1,1 @@
+Website: [https://cobbler.github.io](https://cobbler.github.io/) - Dokumentation: [https://cobbler.readthedocs.io](https://cobbler.readthedocs.io/en/latest/)
