@@ -8,4 +8,4 @@ The official Cobbler manuals can be found [here for cobbler](https://cobbler.rea
 
 ### Tips & Tricks
 
-Tips & Tricks can be found on [https://cobbler.github.io/blog], along with more complex guides from cobbler-users and developers!
+Tips & Tricks can be found on https://cobbler.github.io/blog, along with more complex guides from cobbler-users and developers!
