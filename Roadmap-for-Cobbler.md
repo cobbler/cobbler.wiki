@@ -1,6 +1,6 @@
 # 3.x.x
 
-## 3.1.0
+## 3.1.0 (2020-01-02)
 
 - Bugfixes
 - Cross-Distro-Specfile
