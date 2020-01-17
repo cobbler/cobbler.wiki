@@ -16,35 +16,6 @@ Do not mix work on different features in different pull requests/branches if at 
 Once we merge in your pull request, you can remove the branch from your repo if you like. The AUTHORS file is created automatically when we release.
 
 
-Setup
------
-
-The preferred development platform is CentOS 7, you will also need the EPEL repository.
-Get the latest epel-release RPM from ``http://download.fedoraproject.org/pub/epel/7/x86_64/repoview/epel-release.html``
-
-Install development dependencies:
-
-    # yum install git make python-devel pyflakes python-pep8 python-sphinx rpm-build
-
-Install runtime dependencies:
-
-    # yum install python-netaddr python-simplejson PyYAML python-cheetah httpd mod_wsgi
-
-Initially, to run Cobbler without using packages:
-
-    # git clone https://github.com/cobbler/cobbler.git
-    # cd cobbler
-    # make install
-
-For each successive run, do not run make install again. To avoid blowing away your configuration, run:
-
-    # make webtest
-
-This will install Cobbler and restart apache/cobblerd, but move your configuration files and settings aside and restore them, rather than blindly overwriting them.
-
-You can now run Cobbler commands and access the web interface.
-
-
 Branches
 --------
 
