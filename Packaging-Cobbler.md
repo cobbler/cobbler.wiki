@@ -1,3 +1,5 @@
+## General
+
 The preferred way of developing the packaging of cobbler is the Open Build Service. We would like to use `debbuild` for generating `.deb` files.
 
 Distros we want to successfully create packages for:
@@ -9,7 +11,7 @@ Distros we want to successfully create packages for:
 * CentOS
 * Fedora
 
-In the following you will see the `_service_-file which we recommend:
+In the following you will see the `_service`-file which we recommend:
 
 ````xml
 <services>
@@ -127,3 +129,16 @@ In the following there is an example config for your project you build cobbler i
   </repository>
 </project>
 ````
+
+## Detailed instructions for the OBS (working onwards)
+
+1. Setup your build environment for the OBS. (https://openbuildservice.org/help/manuals/obs-beginners-guide/#sec.obsbg.req & https://openbuildservice.org/help/manuals/obs-beginners-guide/#sec.obsbg.uc.newprj)
+2. `osc bco systemsmanagement cobbler`
+3.  
+
+## Detailed instructions for the OBS (creating from scratch)
+
+1. Setup your build environment for the OBS. (https://openbuildservice.org/help/manuals/obs-beginners-guide/#sec.obsbg.req & https://openbuildservice.org/help/manuals/obs-beginners-guide/#sec.obsbg.uc.newprj)
+2. 
+
+## Create a patch & submit it
