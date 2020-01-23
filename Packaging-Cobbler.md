@@ -134,11 +134,27 @@ In the following there is an example config for your project you build cobbler i
 
 1. Setup your build environment for the OBS. (https://openbuildservice.org/help/manuals/obs-beginners-guide/#sec.obsbg.req & https://openbuildservice.org/help/manuals/obs-beginners-guide/#sec.obsbg.uc.newprj)
 2. `osc bco systemsmanagement cobbler`
-3.  
+3. `osc service runall`
+4. Remove the old sources (look at the date where the files were last modified).
+5. Now work on whatever you want.
+6. `osc ar`: To apply changes.
+7. `osc vc`
+8. `osc ci`
+9. Wait until the build succeeds for all distros and platforms.
+10. Submit the package against `systemsmanagement:cobbler`
 
 ## Detailed instructions for the OBS (creating from scratch)
 
 1. Setup your build environment for the OBS. (https://openbuildservice.org/help/manuals/obs-beginners-guide/#sec.obsbg.req & https://openbuildservice.org/help/manuals/obs-beginners-guide/#sec.obsbg.uc.newprj)
-2. 
+2. Create your home project (if you haven't done this already).
+3. Use my project config from above and possibly adjust it to your special needs.
+4. Create a package (you can name it however you want) in your home project.
+5. Create and Check the created package out on your local system.
+6. Create in the empty directory a file called `_service` and put the content from above in there. (Maybe you want to use your own Github link, so adjust it to your needs.
+7. `osc service runall`: This downloads the sources and unpacks the needed files.
+8. `osc ar`: This adds and removes all files which are changed and adds them to the obs source control.
+9. `osc vc`: Create a stub version entry for the OBS.
+10. `osc ci`: Save the entry and exit the editor. If needed press `c)` for "Continue" if the buildservice complains that you didn't change the message.
+11. Now the package should build on the server.
 
 ## Create a patch & submit it
