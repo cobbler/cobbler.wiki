@@ -158,3 +158,18 @@ In the following there is an example config for your project you build cobbler i
 11. Now the package should build on the server.
 
 ## Create a patch & submit it
+
+1. Fork the Cobbler Repository
+2. Create a branch for your fix
+3. In the spec file add the line `PatchN: 000N-patchname.patch`, where `N` is the next number which is available.
+4. Add in the setup section the patch with the snippet from below.
+5. Add the patch itself in the `patches/` folder and put it into one of the following folders `debian` for deb based installations or `suse` for rpm based installations.
+6. Submit a PR for the according release branch(es) and submit a separate PR to master for the changes if this is needed.
+
+Snippet for patching debbuild:
+````
+# Apply debian patches
+%if %{_vendor} == "debbuild"
+%patch -P 0  -p1
+%endif
+````
