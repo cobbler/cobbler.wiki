@@ -159,6 +159,8 @@ In the following there is an example config for your project you build cobbler i
 
 ## Create a patch & submit it
 
+> If you submit a patch your changes are considered urgent. If you changes are not urgent please submit a normal PR which just adjusts the python code. We have automated the build so pre-releases are quickly available. Stable releases are available depending on the distribution. 
+
 1. Fork the Cobbler Repository
 2. Create a branch for your fix
 3. In the spec file add the line `PatchN: 000N-patchname.patch`, where `N` is the next number which is available.
