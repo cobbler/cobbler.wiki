@@ -9,11 +9,11 @@
 ## 3.2.0 
 
 - Write a tool which reads, modifies and then generates the `signatures.json` file.
-- Add the pulp integration
 - Enable more tests to have a higher test coverage
 
 ## 3.3.0
 
+- Add the pulp integration
 - Get rid of the future and past compatibility layer
 
 ## 3.4.0
