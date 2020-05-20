@@ -175,3 +175,13 @@ Snippet for patching debbuild:
 %patch -P 0  -p1
 %endif
 ````
+
+## Creating a new PyPi release
+
+This is as easy as executing the following three commands:
+
+1. `docker build -f release.dockerfile -t cobbler-release:latest .`
+2. `docker run -v <PATH_TO_PROJECT>/cobbler:/build --name cobbler-release cobbler-release:latest`
+3. python3 -m twine upload --repository Cobbler dist/*
+
+That the last command works you need to have twine already installed.
