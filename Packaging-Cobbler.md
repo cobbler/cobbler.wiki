@@ -182,6 +182,6 @@ This is as easy as executing the following three commands:
 
 1. `docker build -f release.dockerfile -t cobbler-release:latest .`
 2. `docker run -v <PATH_TO_PROJECT>/cobbler:/build --name cobbler-release cobbler-release:latest`
-3. python3 -m twine upload --repository Cobbler dist/*
+3. `python3 -m twine upload dist/*` (This command currently can only be run by @brejoc and @SchoolGuy due to permissions.)
 
 That the last command works you need to have twine already installed.
