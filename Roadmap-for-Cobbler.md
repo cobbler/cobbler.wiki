@@ -8,17 +8,17 @@
 
 ## 3.2.0 
 
-- Write a tool which reads, modifies and then generates the `signatures.json` file.
+- Get rid of the future and past compatibility layer
 - Enable more tests to have a higher test coverage
 
 ## 3.3.0
 
-- Add the pulp integration
-- Get rid of the future and past compatibility layer
+- Write a tool which reads, modifies and then generates the `signatures.json` file.
+- Remove cobbler-web
 
 ## 3.4.0
 
-- Rip cobbler-web out of the main package
+- Add the pulp integration
 
 ## 3.5.0
 
@@ -26,11 +26,11 @@
 
 ## 3.6.0
 
-- Rip out the cli-client and make it independent of the main cobbler-server.
+- Rip out the CLI-client and make it independent of the main cobbler-server.
 
 # 4.0.0
 
 - Remove all 2.x.x compatibility code
-- Offer the same functionality over a restful-json-api as with xmlrpc
-- Develop possible new apis only via the new one or for both
-- Rework the web-interface completely to make it look modern
+- Offer the same functionality over a restful-JSON-API as with XMLRPC
+- Remove the XMLRPC API
+- Create a seperate webinterface with Angular with the new API
