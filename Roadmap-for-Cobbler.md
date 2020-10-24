@@ -16,17 +16,9 @@
 - Write a tool which reads, modifies and then generates the `signatures.json` file.
 - Remove cobbler-web
 
-## 3.4.0
+Related to this release:
 
-- Add the pulp integration
-
-## 3.5.0
-
-- Give Koan some time and improve it
-
-## 3.6.0
-
-- Rip out the CLI-client and make it independent of the main cobbler-server.
+- Give Koan some time and improve it related to tech-debt
 
 # 4.0.0
 
@@ -34,3 +26,8 @@
 - Offer the same functionality over a restful-JSON-API as with XMLRPC
 - Remove the XMLRPC API
 - Create a seperate webinterface with Angular with the new API
+- Rip out the CLI-client and make it independent of the main cobbler-server.
+
+# Future TODOs
+
+- Add the pulp integration
