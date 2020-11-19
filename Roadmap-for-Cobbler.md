@@ -6,7 +6,7 @@
 - Cross-Distro-Specfile
 - Fix the documentation (Wiki for developers, cobbler.github.io for admins with guides, manual for using cobbler at readthedocs with explanation of the main concepts)
 
-## 3.2.0 
+## 3.2.0 (2020-10-24)
 
 - Get rid of the future and past compatibility layer
 - Enable more tests to have a higher test coverage
