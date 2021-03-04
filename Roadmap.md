@@ -1,26 +1,21 @@
 # 3.x.x
 
-## 3.1.0 (2020-01-02)
-
-- Bugfixes
-- Cross-Distro-Specfile
-- Fix the documentation (Wiki for developers, cobbler.github.io for admins with guides, manual for using cobbler at readthedocs with explanation of the main concepts)
-
-## 3.2.0 (2020-10-24)
-
-- Get rid of the future and past compatibility layer
-- Enable more tests to have a higher test coverage
-
 ## 3.3.0
 
-- Write a tool which reads, modifies and then generates the `signatures.json` file.
-- Remove cobbler-web
+- New Cobbler checks
+- Write a tool which reads, modifies and then generates the `signatures.json` file (libcobblersignatures)
+- Remove cobbler-web (Django)
+- Remove TFTP daemon
+- Add UEFI support
+- Enable more tests to have a higher test coverage
+- Fix the documentation (Wiki for developers, cobbler.github.io for admins with guides, manual for using cobbler at readthedocs with explanation of the main concepts)
 
 Related to this release:
 
 - Give Koan some time and improve it related to tech-debt
 
-# 4.0.0
+# 4.x.x
+## 4.0.0
 
 - Remove all 2.x.x compatibility code
 - Offer the same functionality over a restful-JSON-API as with XMLRPC
