@@ -2,6 +2,7 @@
 
 ## 3.3.0
 
+- More automation (CI, AUTHORS file, changelog, etc.)
 - New Cobbler checks
 - Write a tool which reads, modifies and then generates the `signatures.json` file (libcobblersignatures)
 - Remove cobbler-web (Django)
