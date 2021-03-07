@@ -3,7 +3,7 @@
 There is currently no styleguide for writing code but it would be great if we could reduce the number of issues as far
 as reasonable and then start to add more features.
 
-We're not overly picky, but please follow the python PEP8 standards we want to adhere to (see Makefile).
+We're not overly picky, but please follow the Python PEP 8 standards we want to adhere to (see Makefile).
 
 * Always use under_scores, not camelCase.
 * Always four (4) spaces, not tabs.
