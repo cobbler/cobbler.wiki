@@ -1,15 +1,15 @@
 ## General
 
-The preferred way of developing the packaging of cobbler is the Open Build Service. We would like to use `debbuild` for generating `.deb` files.
+The preferred way of developing the packaging of cobbler is the [Open Build Service](https://build.opensuse.org). We would like to use `debbuild` for generating `.deb` files.
 
 Distros we want to successfully create packages for:
 
-* Debian
-* Ubuntu
-* SLES
-* openSUSE
 * CentOS
+* Debian
 * Fedora
+* openSUSE
+* SLES
+* Ubuntu
 
 In the following you will see the `_service`-file which we recommend:
 
@@ -132,7 +132,7 @@ In the following there is an example config for your project you build cobbler i
 
 ## Detailed instructions for the OBS (working onwards)
 
-1. Setup your build environment for the OBS. (https://openbuildservice.org/help/manuals/obs-beginners-guide/#sec.obsbg.req & https://openbuildservice.org/help/manuals/obs-beginners-guide/#sec.obsbg.uc.newprj)
+1. Setup your build environment for the OBS (https://openbuildservice.org/help/manuals/obs-user-guide/art.obs.bg.html).
 2. `osc bco systemsmanagement cobbler`
 3. `osc service runall`
 4. Remove the old sources (look at the date where the files were last modified).
@@ -145,7 +145,7 @@ In the following there is an example config for your project you build cobbler i
 
 ## Detailed instructions for the OBS (creating from scratch)
 
-1. Setup your build environment for the OBS. (https://openbuildservice.org/help/manuals/obs-beginners-guide/#sec.obsbg.req & https://openbuildservice.org/help/manuals/obs-beginners-guide/#sec.obsbg.uc.newprj)
+1. Setup your build environment for the OBS (https://openbuildservice.org/help/manuals/obs-user-guide/art.obs.bg.html).
 2. Create your home project (if you haven't done this already).
 3. Use my project config from above and possibly adjust it to your special needs.
 4. Create a package (you can name it however you want) in your home project.
@@ -178,6 +178,7 @@ Snippet for patching debbuild:
 
 ## Creating a new PyPi release
 
+
 This is as easy as executing the following three commands:
 
 1. `docker build -f release.dockerfile -t cobbler-release:latest .`
@@ -185,3 +186,7 @@ This is as easy as executing the following three commands:
 3. `python3 -m twine upload dist/*` (This command currently can only be run by @brejoc and @SchoolGuy due to permissions.)
 
 That the last command works you need to have twine already installed.
+
+Currently we have 2 GitHub actions for automatic releases to Pypi.
+- [Stable release](https://github.com/cobbler/cobbler/blob/master/.github/workflows/release.yml)
+- [Master release](https://github.com/cobbler/cobbler/blob/master/.github/workflows/release_master.yml)
