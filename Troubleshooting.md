@@ -39,18 +39,13 @@ example URLs and syntaxes for both.
 These are not actually kickstart files, they are kickstart file
 templates.
 
-## How can I validate that my kickstarts are right before installing?
-
-Try `cobbler validateks`
-
 ## Can I feed normal kickstart files to `--kickstart` ?
 
 You can, but you need to escape any dollar signs ($) with (\\$) so
 the Cobbler templating engine doesn't eat them. This is not too
 hard, use `cobbler profile getks` and `cobbler system getks` to
 make sure everything renders correctly. Also \#raw ... \#endraw in
-Cheetah can be useful. More is documented on the
-[Kickstart Templating](Kickstart Templating) page.
+Cheetah can be useful.
 
 ## My kickstart file has problems
 
