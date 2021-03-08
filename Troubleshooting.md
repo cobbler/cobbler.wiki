@@ -6,7 +6,7 @@ Cobbler that are not really problems, but are things folks just ask
 questions about frequently...
 
 See also
-[Virtualization Troubleshooting](Virtualization Troubleshooting)
+[Virtualization Troubleshooting](Virtualization-Troubleshooting)
 for virtualization specific questions.
 
 # General
