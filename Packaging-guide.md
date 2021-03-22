@@ -176,6 +176,19 @@ Snippet for patching debbuild:
 %endif
 ````
 
+## Build RPMs/DEBs using Docker
+
+1. Make sure docker and docker-compose are installed
+2. Use docker-compose to build rpms for the various distros
+
+.. code-block::
+
+   make clean
+   docker-compose build --parallel
+   docker-compose up
+
+3. RPMs are in rpm-build/
+
 ## Creating a new PyPi release
 
 
