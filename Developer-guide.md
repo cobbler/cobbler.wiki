@@ -74,7 +74,7 @@ You'd like to contribute features or fixes to Cobbler? Great! We'd love to have 
 
 It is highly recommended that you have a GitHub account if you would like to contribute code. Create an account, log in, and then go to https://github.com/cobbler/cobbler to "fork" the project.
 
-Create a new branch named after the feature you are working on. Do the work on your local machine, please make sure your work passes Cobbler's coding standards (see [code](https://github.com/cobbler/cobbler/wiki/Developer-guide#code) above). Only then push to your personal GitHub branch (e.g. github.com/yourname/cobbler).
+Create a new branch named after the feature you are working on. Do the work on your local machine, please make sure your work passes Cobbler's coding standards (see [code](https://github.com/cobbler/cobbler/wiki/Code-Quality-Control)). Only then push to your personal GitHub branch (e.g. github.com/yourname/cobbler).
 
 Then use the "submit pull request" feature of GitHub to request that the official repo pull in your changes. Be sure to include a full description of what your change does in the comments, including what you have tested (and other things that you may have not been able to test well and need help with).
 
