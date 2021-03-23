@@ -58,29 +58,6 @@ nc localhost 4444
 
 to connect to the debugger.
 
-## Code
-
-There is currently no styleguide for writing code but it would be great if we could reduce the number of issues as far
-as reasonable and then start to add more features.
-
-We're not overly picky, but please follow the Python PEP 8 standards we want to adhere to (see Makefile).
-
-* Always use under_scores, not camelCase.
-* Always four (4) spaces, not tabs.
-* Avoid one line if statements.
-* Validate your code by using `make qa`.
-* You can use docker to run the test cases:
-
-  `docker build -t cobbler -f docker/openSUSE_Leap.dockerfile .`
-
-  `docker run -d --name cobbler cobbler`
-
-  `docker exec -it cobbler bash`
-
-   Then you are inside the container and can simply run `pytest` to start testing. Afterwards exit the container with `exit` and stop it with `docker stop cobbler`.
-* Keep things simple, keep in mind that this is a tool for sysadmins and not python developers.
-* Use modules that are easily available (eg. EPEL) but preferrably in the base OS, otherwise they have to be packaged with the app, which usually runs afoul of distribution packaging guidelines.
-
 ## Docs
 
 We are using Sphinx and are publishing the docs to [Readthedocs](https://cobbler.readthedocs.io). The source can be
