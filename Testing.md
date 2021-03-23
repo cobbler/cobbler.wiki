@@ -5,8 +5,8 @@ Before running tests, ensure you have installed `requirements-tests.txt`.
 To run tests:
 
   - Ensure you have pytest installed.
-  - Ensure you have a running cobbler instance which is setup correctly.
-  - From the directory tests/ execute `pytest` if you want to run all tests.
+  - Ensure you have a running Cobbler instance which is setup correctly.
+  - From within the `tests` directory execute `pytest` if you want to run all tests.
 
 Note that these tests require modifications to a running Cobbler server. They
 will attempt to clean up any test objects created, but it may be best to not
