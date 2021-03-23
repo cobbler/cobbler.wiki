@@ -8,5 +8,5 @@ We're not overly picky, but please follow the python PEP8 standards we want to a
 - Use modules that are easily available (e.g. EPEL) but preferably in the base OS, otherwise they have to be packaged.
   with the app, which usually runs afoul of distribution packaging guidelines.
 - Since version 3.x.x, Cobbler is Python 3 only.
-- Koan currently has no new release but starting with the next release we will also support Python 3, too.
+- Koan currently has no new release but starting with the next release we will only support Python 3, too.
 - Older releases will stay with Python 2.
