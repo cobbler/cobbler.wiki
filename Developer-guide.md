@@ -5,6 +5,9 @@
 3. Install the runtime dependencies (see the individual distros)
 4. Optional: Configure your preferred IDE
 
+### Docker
+You can develop and test Cobbler in our development container. See [Developing and testing inside a Docker container](https://github.com/cobbler/cobbler/wiki/Testing#developing-and-testing-inside-a-docker-container) for more information on that.
+
 ### SUSE based distros
 
 Development dependencies: `git`, `make`, `python3-devel`, `python3-pyflakes`, `python3-Sphinx`, `python3-sphinx_rtd_theme`, `rpm-build`
