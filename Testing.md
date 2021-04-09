@@ -12,9 +12,11 @@ _Note that these tests require modifications to a running Cobbler server. They
 will attempt to clean up any test objects created, but it may be best to not
 execute these on a production Cobbler server._
 
+> Some of the tests will fail outside the testing docker container due to their specific customization to this container.
+
 ## Running in a Docker container
 
-1. Build the Docker container in the repository root with `docker build -f docker/testing/testing.dockerfile -t cobbler-testing .`
+1. Build the **testing** Docker container in the repository root with `docker build -f docker/testing/testing.dockerfile -t cobbler-testing .`
 2. Run the just built container with `docker run -d --name cobbler-testing cobbler-testing`
 3. Enter the container with `docker exec -it cobbler-testing /bin/bash`
 4. Just enter `pytest` and hit enter.
@@ -27,7 +29,7 @@ This is a one-shot container. After completing the testsuite you should exit and
 
 We have created an interactive Docker container. To use it, you need to have a shell with the Docker container open. If you close the shell you need to reopen the container.
 
-1. Build the Docker container in the repository root with `docker build -f docker/develop/develop.dockerfile -t cobbler-dev .`
+1. Build the **development** Docker container in the repository root with `docker build -f docker/develop/develop.dockerfile -t cobbler-dev .`
 2. Run the container with `docker run -it --name cobbler-dev -v $PWD:/code cobbler-dev`
 3. In the container setup supervisor with `./docker/develop/scripts/setup-supervisor.sh`
 4. Setup Cobbler with `make install`
@@ -43,6 +45,8 @@ In case you want to clean the environment without removing and restarting the co
 1. `./docker/develop/scripts/clean-cobbler.sh`  
    If you get the error message `rm: cannot remove '/var/lib/cobbler/collections/**/*.json': No such file or directory`, you may ignore it since you have no persisted changes.
 2. `supervisorctl restart cobblerd`
+
+> Some of the tests will fail outside the testing docker container due to their specific customization to this container.
 
 ## Helping
 
