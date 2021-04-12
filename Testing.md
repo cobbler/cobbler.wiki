@@ -17,7 +17,7 @@ execute these on a production Cobbler server._
 ## Running in a Docker container
 
 1. Build the **testing** Docker container in the repository root with `docker build -f docker/testing/testing.dockerfile -t cobbler-testing .`
-2. Run the just built container with `docker run -d --name cobbler-testing cobbler-testing`
+2. Run the just built container with `docker run -d --rm --name cobbler-testing cobbler-testing`
 3. Enter the container with `docker exec -it cobbler-testing /bin/bash`
 4. Just enter `pytest` and hit enter.
 
@@ -30,7 +30,7 @@ This is a one-shot container. After completing the testsuite you should exit and
 We have created an interactive Docker container. To use it, you need to have a shell with the Docker container open. If you close the shell you need to reopen the container.
 
 1. Build the **development** Docker container in the repository root with `docker build -f docker/develop/develop.dockerfile -t cobbler-dev .`
-2. Run the container with `docker run -it --name cobbler-dev -v $PWD:/code cobbler-dev`
+2. Run the container with `docker run -it --rm --name cobbler-dev -v $PWD:/code cobbler-dev`
 3. In the container setup supervisor with `./docker/develop/scripts/setup-supervisor.sh`
 4. Setup Cobbler with `make install`
 4. Start supervisor with `supervisord -c /etc/supervisord.conf`
