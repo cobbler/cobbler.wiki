@@ -48,7 +48,7 @@ In case you want to clean the environment without removing and restarting the co
 
 > Some of the tests will fail outside the testing docker container due to their specific customization to this container.
 
-## Helping
+## Help
 
 The tests are currently in a very poor state and we only fixed the most critical integration tests to ensure that
 Cobbler is running and the API is not broken.
