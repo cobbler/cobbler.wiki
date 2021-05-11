@@ -12,7 +12,7 @@ _Note that these tests require modifications to a running Cobbler server. They
 will attempt to clean up any test objects created, but it may be best to not
 execute these on a production Cobbler server._
 
-> Some of the tests will fail outside the testing docker container due to their specific customization to this container.
+> Some of the tests will fail outside the testing docker container due to their specific customization to this container. One specific test will fail, if your host distribution uses Btrfs as filesystem.
 
 ## Running in a Docker container
 
@@ -31,9 +31,7 @@ We have created an interactive Docker container. To use it, you need to have a s
 
 1. Build the **development** Docker container in the repository root with `docker build -f docker/develop/develop.dockerfile -t cobbler-dev .`
 2. Run the container with `docker run -it --rm --name cobbler-dev -v $PWD:/code cobbler-dev`
-3. In the container setup supervisor with `./docker/develop/scripts/setup-supervisor.sh`
-4. Setup Cobbler with `make install`
-4. Start supervisor with `supervisord -c /etc/supervisord.conf`
+3. In the container setup everything with `./docker/develop/scripts/setup-supervisor.sh`
 
 Now you can start developing. To apply any changes do the following:
 
@@ -46,7 +44,7 @@ In case you want to clean the environment without removing and restarting the co
    If you get the error message `rm: cannot remove '/var/lib/cobbler/collections/**/*.json': No such file or directory`, you may ignore it since you have no persisted changes.
 2. `supervisorctl restart cobblerd`
 
-> Some of the tests will fail outside the testing docker container due to their specific customization to this container.
+> Some of the tests will fail outside the testing docker container due to their specific customization to this container. One specific test will fail, if your host distribution uses Btrfs as filesystem.
 
 ## Help
 
