@@ -33,4 +33,7 @@
 
 # Future TODOs
 
+- Define which distributions we officially support
+- Create a prebuilt container for testing/development
+- Write a migration script for upgrades (modules.conf, settings.yaml and getter/setter changes in the different versions)
 - Add the pulp integration
