@@ -10,6 +10,7 @@
 - Add (initial) DHCPv6 support (done with [#2539](https://github.com/cobbler/cobbler/pull/2539). Needs further testing)
 - Include the new [web interface](https://github.com/cobbler/cobbler-web)
 - Write a tool which reads, modifies and then generates the `signatures.json` file (WIP: [libcobblersignatures](https://github.com/cobbler/libcobblersignatures))
+- Add UEFI support (WIP: [#2416](https://github.com/cobbler/cobbler/pull/2416))
 - Pre-work for our code cleanup with 3.4.0 (WIP: [2433](https://github.com/cobbler/cobbler/pull/2433))
 
 ## 3.4.0
@@ -19,7 +20,6 @@
 - Enable more tests to have a higher test coverage
 
 ## 3.5.0
-- Add UEFI support (WIP: [#2416](https://github.com/cobbler/cobbler/pull/2416))
 - Give Koan some time and improve it related to tech-debt
 
 # 4.x.x
