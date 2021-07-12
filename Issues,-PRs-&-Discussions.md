@@ -20,6 +20,14 @@
 
 ## Projects
 
+- Backlog: Is thought for unscheduled issues and feature requests
+- Version Boards are the backlog for the future version.
+
 ## Milestones
 
+- Should have a project with an identical set of issues
+
 ## Tags & GitHub Releases
+
+- Should be create once the Milestone/Project Board is fully done.
+- Once work on a new release is started, we will only pull in bugs and features which can be done in a half a day of worktime.
