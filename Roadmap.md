@@ -10,11 +10,13 @@
 - Add (initial) DHCPv6 support (done with [#2539](https://github.com/cobbler/cobbler/pull/2539))
 - Pre-work for our code cleanup with 3.4.0 (done with [2433](https://github.com/cobbler/cobbler/pull/2433))
 
-## 3.4.0
+## 3.3.1
 - Add UEFI support (WIP: [#2416](https://github.com/cobbler/cobbler/pull/2416))
+- Code cleanup ([#2624](https://github.com/cobbler/cobbler/issues/2624), [#2593](https://github.com/cobbler/cobbler/issues/2593) , [#2574](https://github.com/cobbler/cobbler/issues/2574))
+
+## 3.4.0
 - Include the new [web interface](https://github.com/cobbler/cobbler-web)
 - Write a tool which reads, modifies and then generates the `signatures.json` file (WIP: [libcobblersignatures](https://github.com/cobbler/libcobblersignatures))
-- Code cleanup ([#2624](https://github.com/cobbler/cobbler/issues/2624), [#2593](https://github.com/cobbler/cobbler/issues/2593) , [#2574](https://github.com/cobbler/cobbler/issues/2574))
 - New/improved Cobbler checks (`cobbler check`)
 - Fix the documentation (Wiki for developers, cobbler.github.io for admins with guides, manual for using cobbler at readthedocs with explanation of the main concepts)
 - Enable more tests to have a higher test coverage
