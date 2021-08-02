@@ -6,7 +6,7 @@
 4. Optional: Configure your preferred IDE
 
 ### Docker
-You can develop and test Cobbler in our development container. See [Developing and testing inside a Docker container](https://github.com/cobbler/cobbler/wiki/Testing#developing-and-testing-inside-a-docker-container) for more information on that.
+You can develop and test Cobbler in our Docker container. See [Developing and testing inside a container](https://github.com/cobbler/cobbler/wiki/Testing#developing-and-testing-inside-a-container) for more information on that.
 
 ### SUSE based distros
 
@@ -46,9 +46,9 @@ This will install Cobbler and restart apache/cobblerd, but move your configurati
 
 ### IDEs to develop with
 
-#### Pycharm
+#### PyCharm
 
-Just open the project and wait for Pycharm to initialize everything. The defaults should in most cases do the trick. 
+Just open the project and wait for PyCharm to initialize everything. The defaults should in most cases do the trick. 
 
 
 ## Debugging
