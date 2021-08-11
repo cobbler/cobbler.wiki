@@ -10,9 +10,13 @@ You can develop and test Cobbler in our Docker container. See [Developing and te
 
 ### SUSE based distros
 
-Development dependencies: `git`, `make`, `python3-devel`, `python3-pyflakes`, `python3-Sphinx`, `python3-sphinx_rtd_theme`, `rpm-build`
+#### Development dependencies
 
-Runtime dependencies: Create a virtualenv and run `pip install .` on the project.
+ `$ zypper in git make python3-devel python3-pyflakes python3-Sphinx python3-sphinx_rtd_theme rpm-build`
+
+#### Runtime dependencies
+
+Create a [virtualenv](https://virtualenv.pypa.io/en/latest/), activate it and run `pip install .` in the project root folder.
 
 ### Red Hat based distros
 
@@ -50,6 +54,9 @@ This will install Cobbler and restart apache/cobblerd, but move your configurati
 
 Just open the project and wait for PyCharm to initialize everything. The defaults should in most cases do the trick. 
 
+#### Visual Studio (Code)
+
+There are several good Python plugins available (e.g. Python, Pylance, Python Indent, Python Test Explorer).
 
 ## Debugging
 
