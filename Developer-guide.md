@@ -68,16 +68,6 @@ nc localhost 4444
 
 to connect to the debugger.
 
-## Docs
-
-We are using Sphinx and are publishing the docs to [Readthedocs](https://cobbler.readthedocs.io). The source can be
-found in the `docs` folder.
-
-We want to try to use the following rules:
-
-- For first level headings should use `*` over and under the text.
-- For second level headings should use `#` under the text.
-
 ## Branches
 
 Cobbler has a development branch called "master" (where the action is), and branches for all releases that are in maintenance mode. All work on new features should be done against the master branch. If you want to address bugs then please target the latest release branch, also please submit the fix against master. If your fix is specific for a specific release version the submission against master is not needed.
