@@ -13,6 +13,7 @@
 
 ## [3.3.1](https://github.com/cobbler/cobbler/projects/15)
 - Add UEFI support (WIP: [#2416](https://github.com/cobbler/cobbler/pull/2416))
+- Replace mkgrub.sh script (WIP: [#2739](https://github.com/cobbler/cobbler/pull/2739))
 - Code cleanup ([#2624](https://github.com/cobbler/cobbler/issues/2624), [#2593](https://github.com/cobbler/cobbler/issues/2593) , [#2574](https://github.com/cobbler/cobbler/issues/2574))
 
 ## [3.4.0](https://github.com/cobbler/cobbler/projects/3)
@@ -30,7 +31,7 @@
 
 - Remove all 2.x.x compatibility code
 - Offer the same functionality over a restful-JSON-API as with XMLRPC
-- Remove the XMLRPC API
+- Remove the XMLRPC API --> has to be discussed with SUMA
 - Create a seperate webinterface with Angular with the new API
 - Rip out the CLI-client and make it independent of the main cobbler-server.
 
