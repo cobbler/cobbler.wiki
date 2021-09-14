@@ -2,7 +2,7 @@
 
 ## [3.3.0](https://github.com/cobbler/cobbler/projects/4)
 
-- Replace mkgrub.sh script (WIP: [#2739](https://github.com/cobbler/cobbler/pull/2739))
+- ~Replace mkgrub.sh script (done with [#2739](https://github.com/cobbler/cobbler/pull/2739))~
 - ~Migration scripts to update Cobbler more easily (done [#2747](https://github.com/cobbler/cobbler/pull/2747))~
 - ~More automation (CI, changelog, etc.) (done with [#2599](https://github.com/cobbler/cobbler/pull/2599))~
 - ~Remove the Django web interface (done with [#2434](https://github.com/cobbler/cobbler/pull/2434))~
