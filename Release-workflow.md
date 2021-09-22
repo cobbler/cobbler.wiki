@@ -7,4 +7,5 @@
 5. Update [cobbler.github.io](https://github.com/cobbler/cobbler.github.io)
 6. Spread the news on Twitter
 7. Bump the version number in the following files: `setup.py`, `cobbler.spec`, `SECURITY.md`, `docs/conf.py`, `tests/xmlrpcapi/miscellaneous_test.py`
+8. Add a new migration for the new version
 
