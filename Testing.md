@@ -1,6 +1,6 @@
 ## Developing and testing inside a container
 
-We have created an interactive Docker container. This is the prefered way of testing since our CI uses the same container, too.
+We have created an interactive Docker container. This is the preferred way of testing since our CI uses the same container, too.
 
 ### Setting up the container
 
@@ -49,7 +49,16 @@ execute these on a production Cobbler server._
 
 > Some of the tests will fail outside the docker container due to their specific customization to this container. One specific test will fail, if your host distribution uses Btrfs as filesystem.
 
+## System Tests
+
+Thanks to [@heroin-moose](https://github.com/heroin-moose) we have now a second testsuite which focuses purely on integration-testing Cobbler. This can be executed in the following way:
+
+```
+./docker/rpms/build-and-install-rpms.sh --with-system-tests el8 docker/rpms/CentOS_8/CentOS8.dockerfile
+```
+
+All files for this testsuite currently live in `<REPO>/system-tests/`. The testsuite is written in pure Bash.
+
 ## Help
 
-The tests are currently in a very poor state and we only fixed the most critical integration tests to ensure that
-Cobbler is running and the API is not broken.
+Currently the tests are getting better but we are not yet satisfied with the state of them. There are bugs which could have been prevented by a better testsuite. Thus we welcome any idea and contribution for testsuite improvements!
