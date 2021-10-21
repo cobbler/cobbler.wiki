@@ -59,6 +59,12 @@ Thanks to [@heroin-moose](https://github.com/heroin-moose) we have now a second 
 
 All files for this testsuite currently live in `<REPO>/system-tests/`. The testsuite is written in pure Bash.
 
+New patterns may be added but consider the following:
+
+- `basic-*`: the usual operations like create, remove, configuration etc. 
+- `autoinstall-*`: is special because it require A LOT of time to complete so it shall not be in the default suite.
+- `import-*`: is special because when we'll have a few dozens of listing it will be kinda slow too.
+
 ## Help
 
 Currently the tests are getting better but we are not yet satisfied with the state of them. There are bugs which could have been prevented by a better testsuite. Thus we welcome any idea and contribution for testsuite improvements!
