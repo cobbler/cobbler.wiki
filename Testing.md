@@ -98,9 +98,9 @@ If you just want to check that things work on a particular version, run the foll
         docker/rpms/CentOS_8/CentOS8.dockerfile
 ```
 
-### Writing new tests
+### Writing tests
 
-Writing new tests is easy. All tests are Bash scripts with the following common part:
+Writing tests is easy. All tests are Bash scripts with the following common part:
 
 ```
 #!/usr/bin/env bash
@@ -111,9 +111,9 @@ source ${SYSTESTS_PRELUDE} && prepare
 set -x -e -o pipefail
 ```
 
-The `SYSTESTS_PRELUDE` variable expands to system-tests/prelude that contains helper functions and variables. The prepare function is necessary and shall not be ommitted.
+The `SYSTESTS_PRELUDE` variable expands to system-tests/prelude that contains helper functions and variables. The prepare function is necessary and shall not be omitted.
 
-As you can see all tests run up until the first command failure, hence there is no need for complex failure conditions. Write your test as one big assert. The trace of the test execution (stdout and stderr) will be stored in system-tests/workspace/${test_name}/_output.
+As you can see all tests run up until the first command failure, hence there is no need for complex failure conditions. Write your test as one big assert. The trace of the test execution will be stored in system-tests/workspace/<test_name>/_output.
 
 Currently tests fall into three groups:
 
@@ -128,7 +128,7 @@ The tests in this group check that Cobbler can provision a system. We use QEMU, 
 
 #### basic
 
-Basic tests. Create objects, remove object, check that files are created properly, etc. When in doubt, put your tests here.
+Basic tests. Create objects, remove objects, check that files are created properly in the TFTP root, etc. When in doubt, put your tests here.
 
 #### import
 
