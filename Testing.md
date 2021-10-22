@@ -106,7 +106,9 @@ source ${SYSTESTS_PRELUDE} && prepare
 set -x -e -o pipefail
 ```
 
-The `SYSTESTS_PRELUDE` variable expands to system-tests/prelude that contains helper functions and variables. The prepare function is necessary and shall not be omitted.
+The `SYSTESTS_PRELUDE` variable expands to system-tests/prelude that contains helper functions and variables. The `prepare` function is necessary and shall not be omitted.
+
+The coding style simple: tabs, 80-90 characters, `${var}` instead of `$var`. Also if you have some complex scenario, leave a comment.
 
 As you can see all tests run up until the first command failure, hence there is no need for complex failure conditions. Write your test as one big assert. The trace of the test execution will be stored in system-tests/workspace/<test_name>/_output.
 
