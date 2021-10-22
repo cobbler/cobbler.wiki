@@ -134,11 +134,11 @@ The tests in this group check that Cobbler can import an installation ISO. Inste
 The listings are grouped by breeds:
 
 ```
-\<breed-1\>-\<version-1\>/a.iso
-\<breed-1\>-\<version-1\>/b.iso
-\<breed-1\>-\<version-1\>/c.iso
-\<breed-1\>-\<version-2\>/d.iso
-\<breed-1\>-\<version-2\>/e.iso
+<breed-1>-<version-1>/a.iso
+<breed-1>-<version-1>/b.iso
+<breed-1>-<version-1>/c.iso
+<breed-1>-<version-2>/d.iso
+<breed-1>-<version-2>/e.iso
 ```
 
 To add a new listing for already existing breed/version pair:
