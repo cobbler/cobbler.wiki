@@ -141,7 +141,7 @@ $ make -C system-tests ISO=${HOME}/FooLinux-x86_64-minimal.iso listing-foo-f8
 $ git add system-tests/listings/foo-f8/FooLinux-x86_64-minimal.iso
 ```
 
-Where FooLinux-x86_64-minimal.iso is the installation ISO and foo-f8 is \<breed\>-\<version\>. If you need to add a listing for a new <breed>-<version>, you should additionally run the following commands:
+Where FooLinux-x86_64-minimal.iso is the installation ISO and foo-f8 is \<breed\>-\<version\>. If you need to add a listing for a new \<breed\>-\<version\>, you should additionally run the following commands:
 
 ```
 $ ln -s import-@ system-tests/tests/import-<breed>-<version>
