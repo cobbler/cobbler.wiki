@@ -49,21 +49,104 @@ execute these on a production Cobbler server._
 
 > Some of the tests will fail outside the docker container due to their specific customization to this container. One specific test will fail, if your host distribution uses Btrfs as filesystem.
 
-## System Tests
+## System Testing
 
-Thanks to [@heroin-moose](https://github.com/heroin-moose) we have now a second testsuite which focuses purely on integration-testing Cobbler. This can be executed in the following way:
+This suite is intended for black-box Cobbler testing. Naturally, to run the suite you'll need a fully working Cobbler instance.
+
+The suite itself can be found in system-tests directory:
 
 ```
-./docker/rpms/build-and-install-rpms.sh --with-system-tests el8 docker/rpms/CentOS_8/CentOS8.dockerfile
+images/
+listings/
+Makefile
+prelude
+scripts/
+tests/
+workspace/
 ```
 
-All files for this testsuite currently live in `<REPO>/system-tests/`. The testsuite is written in pure Bash.
+You can find the test cases inside the tests directory. Though they are implemented as Bash scripts, you should only run them through make:
 
-New patterns may be added but consider the following:
+```
+# make
+```
 
-- `basic-*`: the usual operations like create, remove, configuration etc. 
-- `autoinstall-*`: is special because it require A LOT of time to complete so it shall not be in the default suite.
-- `import-*`: is special because when we'll have a few dozens of listing it will be kinda slow too.
+The results will be in the workspace directory. To run only specific tests, pass the SYSTESTS variable to make: 
+
+```
+# make SYSTESTS='basic-profile-rename basic-system-*' 
+```
+
+Globbing is supported.
+
+
+### Running the suite
+ 
+If you're developing a Cobbler inside a VM or container, run the following commands:
+
+```
+# make system-test-env
+# make system-test
+```
+
+Target `system-test-env` is used to bootstrap your VM or container and shall be only used once. Target `system-test` will run the suite and print the results.
+
+If you just want to check that things work on a particular version, run the following command:
+
+```
+# ./docker/rpms/build-and-install-rpms.sh --with-system-tests el8 \
+        docker/rpms/CentOS_8/CentOS8.dockerfile
+```
+
+### Writing new tests
+
+Writing new tests is easy. All tests are Bash scripts with the following common part:
+
+```
+#!/usr/bin/env bash
+# Check that Cobbler <test-description>
+
+source ${SYSTESTS_PRELUDE} && prepare
+
+set -x -e -o pipefail
+```
+
+The `SYSTESTS_PRELUDE` variable expands to system-tests/prelude that contains helper functions and variables. The prepare function is necessary and shall not be ommitted.
+
+As you can see all tests run up until the first command failure, hence there is no need for complex failure conditions. Write your test as one big assert. The trace of the test execution (stdout and stderr) will be stored in system-tests/workspace/${test_name}/_output.
+
+Currently tests fall into three groups:
+
+- `autoinstall`
+- `basic`
+- `import`
+
+
+#### autoinstall
+
+The tests in this group check that Cobbler can provision a system. We use QEMU, Linux kernel and a special initramfs that can be found in system-tests/images/dummy. Consult system-tests/Makefile for build instructions.
+
+#### basic
+
+Basic tests. Create objects, remove object, check that files are created properly, etc. When in doubt, put your tests here.
+
+#### import
+
+The tests in this group check that Cobbler can import an insallation ISO. In order to do that we need a directory structure of that ISO. The listing are stored in system-tests/listings/<breed>-<version>/<iso_filename>.
+
+To add a new listing for already existing <breed>-<version>:
+
+```
+$ make -C system-tests ISO=${HOME}/FooLinux-x86_64-minimal.iso listing-foo-f8
+$ git add system-tests/listings/foo-f8/FooLinux-x86_64-minimal.iso
+```
+
+Where FooLinux-x86_64-minimal.iso is the installation ISO and foo-f8 is <breed>-<version>. If you need to add a listing for a new <breed>-<version>, you should additionally run the following commands:
+
+```
+$ ln -s import-@ system-tests/tests/import-<breed>-<version>
+$ git add system-tests/tests/import-<breed>-<version>
+```
 
 ## Help
 
