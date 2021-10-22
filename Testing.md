@@ -53,7 +53,7 @@ execute these on a production Cobbler server._
 
 This suite is intended for black-box Cobbler testing. Naturally, to run the suite you'll need a fully working Cobbler instance.
 
-The suite itself can be found in system-tests directory:
+The suite itself can be found in the system-tests directory:
 
 ```
 images/
