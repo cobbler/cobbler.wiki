@@ -129,16 +129,26 @@ Basic tests. Create objects, remove objects, check that files are created proper
 
 #### import
 
-The tests in this group check that Cobbler can import an insallation ISO. In order to do that we need a directory structure of that ISO. The listings are stored in system-tests/listings/\<breed\>-\<version\>/\<iso_filename\>.
+The tests in this group check that Cobbler can import an installation ISO. Instead of using the real ISO image we copy it's directory directory structure to system-tests/listings.
 
-To add a new listing for already existing \<breed\>-\<version\>:
+The listings are grouped by breeds:
+
+```
+\<breed-1\>-\<version-1\>/a.iso
+\<breed-1\>-\<version-1\>/b.iso
+\<breed-1\>-\<version-1\>/c.iso
+\<breed-1\>-\<version-2\>/d.iso
+\<breed-1\>-\<version-2\>/e.iso
+```
+
+To add a new listing for already existing breed/version pair:
 
 ```
 $ make -C system-tests ISO=${HOME}/FooLinux-x86_64-minimal.iso listing-foo-f8
 $ git add system-tests/listings/foo-f8/FooLinux-x86_64-minimal.iso
 ```
 
-Where FooLinux-x86_64-minimal.iso is the installation ISO and foo-f8 is \<breed\>-\<version\>. If you need to add a listing for a new \<breed\>-\<version\>, you should additionally run the following commands:
+Where FooLinux-x86_64-minimal.iso is the installation ISO and foo-f8 is the breed/version pair. If you need to add a listing for a new pair, you should additionally run the following commands:
 
 ```
 $ ln -s import-@ system-tests/tests/import-<breed>-<version>
