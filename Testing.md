@@ -112,9 +112,9 @@ As you can see all tests run up until the first command failure, hence there is 
 
 Currently tests fall into three groups:
 
-- `autoinstall`
-- `basic`
-- `import`
+- autoinstall
+- basic
+- import
 
 
 #### autoinstall
