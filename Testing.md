@@ -119,7 +119,7 @@ Currently tests fall into three groups:
 
 #### autoinstall
 
-The tests in this group check that Cobbler can provision a system. We use QEMU, Linux kernel and a special initramfs that can be found in system-tests/images/dummy. Consult system-tests/Makefile for build instructions.
+The tests in this group check that Cobbler can provision a system. We use QEMU, Linux kernel and a special initramfs that can be found in system-tests/images/dummy. Consult system-tests/Makefile for build instructions. These tests are very time consuming and they are not included in the default set.
 
 #### basic
 
