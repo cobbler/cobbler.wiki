@@ -65,24 +65,11 @@ tests/
 workspace/
 ```
 
-You can find the test cases inside the tests directory. Though they are implemented as Bash scripts, you should only run them through make:
-
-```
-# make
-```
-
-The results will be in the workspace directory. To run only specific tests, pass the SYSTESTS variable to make: 
-
-```
-# make SYSTESTS='basic-profile-rename basic-system-*' 
-```
-
-Globbing is supported.
-
+You can find the test cases inside the tests directory.
 
 ### Running the suite
  
-If you're developing a Cobbler inside a VM or container, run the following commands:
+If you're developing a Cobbler inside a VM or container, run the following commands using the main Cobbler Makefile:
 
 ```
 # make system-test-env
@@ -90,6 +77,14 @@ If you're developing a Cobbler inside a VM or container, run the following comma
 ```
 
 Target `system-test-env` is used to bootstrap your VM or container and shall be only used once. Target `system-test` will run the suite and print the results.
+
+The results will be in the workspace directory.
+
+To run only the specific tests, pass the `SYSTESTS` variable to `make`. Globbing is supported:
+
+```
+# make SYSTESTS='basic-profile-rename basic-system-* system-test'
+```
 
 If you just want to check that things work on a particular version, run the following command:
 
