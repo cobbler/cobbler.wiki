@@ -22,10 +22,11 @@
 - Offer the same functionality over a restful-JSON-API as with XMLRPC
 - Remove the XMLRPC API --> has to be discussed with SUMA
 - Create a seperate webinterface with Angular with the new API
-- Rip out the CLI-client and make it independent of the main cobbler-server.
+- Rip out the CLI-client and make it independent of the main cobbler-server (WIP: [cobblerclient](https://github.com/cobbler/cobblerclient), [CLI](https://github.com/cobbler/cli))
 
 # Future TODOs
 
+- Wonder about a rewrite in Go/Rust into account
 - Define which distributions we officially support
 - Create a prebuilt container for testing/development
 - Write a migration script for upgrades (modules.conf, settings.yaml and getter/setter changes in the different versions)
