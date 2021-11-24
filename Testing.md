@@ -14,7 +14,7 @@ We have created an interactive Docker container. This is the preferred way of te
 
 3. Inside the container, setup everything with
 
-   `./docker/develop/scripts/setup-supervisor.sh`
+   `./docker/develop/scripts/setup-supervisor.sh` (on newer versions `setup-supervisor.sh` is enough)
 
 ### During development
 
