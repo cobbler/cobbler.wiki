@@ -144,7 +144,7 @@ The listings are grouped by breeds:
 To add a new listing for already existing breed/version pair:
 
 ```
-$ make -C system-tests ISO=${HOME}/FooLinux-x86_64-minimal.iso listing-foo-f8
+$ make -C system-tests DISTRO=foo-f8 ISO=${HOME}/FooLinux-x86_64-minimal.iso listing
 $ git add system-tests/listings/foo-f8/FooLinux-x86_64-minimal.iso
 ```
 
