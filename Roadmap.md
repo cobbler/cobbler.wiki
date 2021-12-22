@@ -2,7 +2,7 @@
 
 ## [3.3.1](https://github.com/cobbler/cobbler/projects/15)
 
-- Add UEFI support (WIP: [#2416](https://github.com/cobbler/cobbler/pull/2416))
+- ~Add UEFI support (done: [#2416](https://github.com/cobbler/cobbler/pull/2416))~
 - Code cleanup ([#2624](https://github.com/cobbler/cobbler/issues/2624), [#2593](https://github.com/cobbler/cobbler/issues/2593) , [#2574](https://github.com/cobbler/cobbler/issues/2574))
 
 ## [3.4.0](https://github.com/cobbler/cobbler/projects/3)
