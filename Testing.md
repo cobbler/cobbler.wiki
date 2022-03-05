@@ -10,7 +10,7 @@ We have created an interactive Docker container. This is the preferred way of te
 
 2. Run the container with
 
-   `docker run -it --rm --name cobbler-dev -v $PWD:/code cobbler-dev`
+   `docker run --cap-add=NET_ADMIN -it --rm --name cobbler-dev -v $PWD:/code cobbler-dev`
 
 3. Inside the container, setup everything with
 
