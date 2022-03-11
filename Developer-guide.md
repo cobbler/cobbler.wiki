@@ -3,7 +3,8 @@
 1. Clone the repository: `git clone git@github.com:cobbler/cobbler.git`
 2. Install the development dependencies (see the individual distros)
 3. Install the runtime dependencies (see the individual distros)
-4. Optional: Configure your preferred IDE
+4. Install the `pre-commit` commit hocks via `pre-commit install` (Install via `pip install pre-commit`)
+5. Optional: Configure your preferred IDE
 
 ### Docker
 You can develop and test Cobbler in our Docker container. See [Developing and testing inside a container](https://github.com/cobbler/cobbler/wiki/Testing#developing-and-testing-inside-a-container) for more information on that.
