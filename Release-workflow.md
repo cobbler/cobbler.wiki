@@ -8,4 +8,5 @@
 6. Spread the news on Twitter
 7. Bump the version number in the following files: `setup.py`, `cobbler.spec`, `SECURITY.md`, `docs/conf.py`, `tests/xmlrpcapi/miscellaneous_test.py`
 8. Add a new migration for the new version
+9. Add a new entry to the migration matrix in `docs/cobbler-conf.rst`.
 
