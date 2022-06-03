@@ -1,10 +1,5 @@
 # 3.x.x
 
-## [3.3.1](https://github.com/cobbler/cobbler/projects/15)
-
-- ~Add UEFI support (done: [#2416](https://github.com/cobbler/cobbler/pull/2416))~
-- Code cleanup ([#2624](https://github.com/cobbler/cobbler/issues/2624), [#2593](https://github.com/cobbler/cobbler/issues/2593) , [#2574](https://github.com/cobbler/cobbler/issues/2574))
-
 ## [3.4.0](https://github.com/cobbler/cobbler/projects/3)
 - Include the new [web interface](https://github.com/cobbler/cobbler-web)
 - Write a tool which reads, modifies and then generates the `signatures.json` file (WIP: [libcobblersignatures](https://github.com/cobbler/libcobblersignatures))
@@ -13,6 +8,7 @@
 - Enable more tests to have a higher test coverage
 
 ## [3.5.0](https://github.com/cobbler/cobbler/projects/17)
+- Code cleanup ([#2624](https://github.com/cobbler/cobbler/issues/2624), [#2593](https://github.com/cobbler/cobbler/issues/2593) , [#2574](https://github.com/cobbler/cobbler/issues/2574))
 - Give Koan some time and improve it related to tech-debt
 
 # 4.x.x
