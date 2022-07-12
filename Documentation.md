@@ -7,6 +7,8 @@ We want to try to use the following rules:
 
 - For first level headings should use `*` over and under the text.
 - For second level headings should use `#` under the text.
+- For third level headings should use `=` under the text.
+- For forth level headings should use `-` under the text.
 
 ## Requirements
 
