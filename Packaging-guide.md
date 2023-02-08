@@ -169,6 +169,7 @@ In the following there is an example config for your project you build cobbler i
 6. Submit a PR for the according release branch(es) and submit a separate PR to master for the changes if this is needed.
 
 Snippet for patching debbuild:
+
 ````
 # Apply debian patches
 %if %{_vendor} == "debbuild"
@@ -180,13 +181,11 @@ Snippet for patching debbuild:
 
 1. Make sure docker and docker-compose are installed
 2. Use docker-compose to build rpms for the various distros
-
-.. code-block::
-
+   ```
    make clean
    docker-compose build --parallel
    docker-compose up
-
+   ```
 3. RPMs are in rpm-build/
 
 ## Creating a new PyPi release
