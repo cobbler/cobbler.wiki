@@ -1,5 +1,5 @@
 # About XML-RPC
-XML-RPC is a lightweight way for computer programs written in various languages to interact over the network. See  http://www.xmlrpc.com.
+XML-RPC is a possibility for computer programs written in various languages to interact over the network. See <http://xmlrpc.com>.
 
 You should use the XML-RPC API for Cobbler if:
 
