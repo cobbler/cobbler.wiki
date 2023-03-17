@@ -15,8 +15,8 @@
 ## [4.0.0](https://github.com/cobbler/cobbler/projects/5)
 
 - Remove all 2.x.x compatibility code
-- Offer the same functionality over a restful-JSON-API as with XMLRPC
-- Remove the XMLRPC API --> has to be discussed with SUMA
+- Offer the same functionality over a restful-JSON-API as with XML-RPC
+- Remove the XML-RPC API --> has to be discussed with SUMA
 - Create a seperate webinterface with Angular with the new API
 - Rip out the CLI-client and make it independent of the main cobbler-server (WIP: [cobblerclient](https://github.com/cobbler/cobblerclient), [CLI](https://github.com/cobbler/cli))
 
