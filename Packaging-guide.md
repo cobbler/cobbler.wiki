@@ -1,6 +1,6 @@
 ## General
 
-The preferred way of developing the packaging of cobbler is the [Open Build Service](https://build.opensuse.org).
+The preferred way of developing the packaging of cobbler is the [Open Build Service](https://build.opensuse.org) - OBS in short.
 
 For versions smaller or equal to 3.3.3 we have used `debbuild` for generating `.deb` packages.
 
@@ -13,16 +13,140 @@ Distros we want to successfully create packages for:
 * SLES
 * Ubuntu
 
-## Example `_service` for the OBS
+## Example Project setup for the OBS
+
+The offical reference setup can be found here: <https://build.opensuse.org/project/show/home:cobbler-project>
+
+The setup evolved during the lifetime of Cobbler 3.x.x.
+
+You need to have installed on your machine to build this locally:
+- `osc`
+- `obs-service-tar`
+
+### Cobbler 3.0.x
+
+The specfile is not working out of the box. You need to apply a diff that will fix the build.
+
+```diff
+diff --git a/cobbler.spec b/cobbler/cobbler.spec
+index 8b920b5..89e15a4 100644
+--- a/cobbler.spec
++++ b/cobbler/cobbler.spec
+@@ -39,8 +39,8 @@
+ Summary: Boot server configurator
+ Name: cobbler
+ License: GPLv2+
+-Version: v3.0.1
+-Release: 0%{?dist}
++Version: 2.9.0
++Release: 1%{?dist}
+ Source0: https://github.com/cobbler/cobbler/releases/cobbler-%{version}.tar.gz
+ BuildArch: noarch
+ Url: https://cobbler.github.io
+@@ -50,14 +50,8 @@ BuildRequires: openssl
+ 
+ %if 0%{?rhel}
+ BuildRequires: python36-devel
+-BuildRequires: python36-future
+-BuildRequires: python36-distro
+-BuildRequires: python36-coverage
+ %else
+ BuildRequires: python3-devel
+-BuildRequires: python3-future
+-BuildRequires: python3-distro
+-BuildRequires: python3-coverage
+ %endif
+ 
+ %if 0%{?rhel}
+@@ -307,7 +301,7 @@ fi
+ %{_var}/log/cobbler
+ 
+ # documentation
+-%doc COPYING README.md 
++%doc AUTHORS COPYING README docs/README.suse
+ %{_mandir}/man1/cobbler.1.gz
+ 
+ 
+@@ -348,7 +342,7 @@ sed -i -e "s/SECRET_KEY = ''/SECRET_KEY = \'$RAND_SECRET\'/" /usr/share/cobbler/
+ 
+ 
+ %files -n cobbler-web
+-%doc COPYING README.md
++%doc AUTHORS COPYING README
+ 
+ %{python3_sitelib}/cobbler/web/
+ %exclude %{python3_sitelib}/cobbler/web/settings.py
+@@ -399,7 +393,7 @@ Cobbler module providing secure dynamic dns updates
+ %config(noreplace) %{_sysconfdir}/cobbler/settings.d/nsupdate.settings
+ %{python3_sitelib}/cobbler/modules/nsupdate*
+ 
+-%doc COPYING README.md
++%doc AUTHORS COPYING README
+ 
+ 
+ %changelog
+```
+
+### Example `_service`
+
+```xml
+<services>
+  <service mode="disabled" name="obs_scm">
+    <param name="url">https://github.com/cobbler/cobbler.git</param>
+    <param name="scm">git</param>
+    <param name="revision">v3.0.1</param>
+    <param name="versionformat">@PARENT_TAG@</param>
+    <param name="versionrewrite-pattern">v(.*)</param>
+    <param name="extract">cobbler.spec</param>
+  </service>
+  <service mode="disabled" name="set_version"/>
+  <service name="tar" mode="disabled"/>
+  <service name="recompress" mode="disabled">
+    <param name="compression">gz</param>
+    <param name="file">*.tar</param>
+  </service>
+</services>
+```
+
+### Example project meta
+
+```xml
+<project name="home:cobbler-project:release30">
+  <title>Cobbler 3.0.x release project</title>
+  <description/>
+  <person userid="cobbler-project" role="maintainer"/>
+  <repository name="standard">
+    <path project="Fedora:29" repository="standard"/>
+    <arch>i586</arch>
+    <arch>x86_64</arch>
+    <arch>ppc</arch>
+    <arch>ppc64</arch>
+    <arch>s390x</arch>
+    <arch>local</arch>
+    <arch>armv6l</arch>
+    <arch>armv7l</arch>
+    <arch>aarch64</arch>
+    <arch>ppc64le</arch>
+    <arch>aarch64_ilp32</arch>
+    <arch>riscv64</arch>
+  </repository>
+</project>
+```
+
+### Cobbler 3.1.x
+
+Rewrite with debbuild
+
+### Example `_service`
 
 In the following you will see the `_service`-file which we recommend:
 
-````xml
+```xml
 <services>
   <service mode="disabled" name="obs_scm">
-    <param name="url">git://github.com/openSUSE/cobbler.git</param>
+    <param name="url">https://github.com/cobbler/cobbler.git</param>
     <param name="scm">git</param>
-    <param name="revision">fix-rpmlint-errors</param>
+    <param name="revision">master</param>
     <param name="extract">cobbler.spec</param>
     <param name="extract">cobbler.rpmlintrc</param>
     <param name="extract">patches/debian/0001-cobbler-completition-adjust-bash-shebang.patch</param>
@@ -34,15 +158,13 @@ In the following you will see the `_service`-file which we recommend:
     <param name="file">*.tar</param>
   </service>
 </services>
-````
+```
 
-If you are packaging version 3.3.3 or later you may commit the `<param name="extract">` that mentions the patch and `rpmlintrc`.
-
-## Example for the Project config for OBS
+### Example project meta
 
 In the following there is an example config for your project you build cobbler in:
 
-````xml
+```xml
 <project name="home:SchoolGuy">
   <title/>
   <description/>
@@ -136,9 +258,17 @@ In the following there is an example config for your project you build cobbler i
     <arch>x86_64</arch>
   </repository>
 </project>
-````
+```
 
-## Detailed instructions for the OBS (working onwards)
+### Cobbler 3.2.x
+
+### Cobbler 3.3.x
+
+### Example `_service`
+
+If you are packaging version 3.3.3 or later you may commit the `<param name="extract">` that mentions the patch and `rpmlintrc`. Otherwise no changes from 3.1.x.
+
+### Detailed instructions for the OBS (working onwards)
 
 1. Setup your build environment for the OBS (https://openbuildservice.org/help/manuals/obs-user-guide/art.obs.bg.html).
 2. `osc bco systemsmanagement cobbler`
@@ -151,7 +281,7 @@ In the following there is an example config for your project you build cobbler i
 9. Wait until the build succeeds for all distros and platforms.
 10. Submit the package against `systemsmanagement:cobbler`
 
-## Detailed instructions for the OBS (creating from scratch)
+### Detailed instructions for the OBS (creating from scratch)
 
 1. Setup your build environment for the OBS (https://openbuildservice.org/help/manuals/obs-user-guide/art.obs.bg.html).
 2. Create your home project (if you haven't done this already).
