@@ -1,6 +1,8 @@
 ## General
 
-The preferred way of developing the packaging of cobbler is the [Open Build Service](https://build.opensuse.org). We would like to use `debbuild` for generating `.deb` files.
+The preferred way of developing the packaging of cobbler is the [Open Build Service](https://build.opensuse.org).
+
+For versions smaller or equal to 3.3.3 we have used `debbuild` for generating `.deb` packages.
 
 Distros we want to successfully create packages for:
 
@@ -10,6 +12,8 @@ Distros we want to successfully create packages for:
 * openSUSE
 * SLES
 * Ubuntu
+
+## Example `_service` for the OBS
 
 In the following you will see the `_service`-file which we recommend:
 
@@ -31,6 +35,10 @@ In the following you will see the `_service`-file which we recommend:
   </service>
 </services>
 ````
+
+If you are packaging version 3.3.3 or later you may commit the `<param name="extract">` that mentions the patch and `rpmlintrc`.
+
+## Example for the Project config for OBS
 
 In the following there is an example config for your project you build cobbler in:
 
