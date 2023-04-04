@@ -305,6 +305,8 @@ Example project meta
 
 ### Cobbler 3.2.x
 
+No changes except versions in the configuration files in comparison to 3.1.x.
+
 ### Cobbler 3.3.x
 
 Example `_service`: If you are packaging version 3.3.3 or later you may commit the `<param name="extract">` that
