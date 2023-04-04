@@ -200,9 +200,7 @@ In the following you will see the `_service`-file which we recommend:
 
 </details>
 
-### Example project meta
-
-In the following there is an example config for your project you build cobbler in:
+Example project meta
 
 <details>
   <summary>Click to expand project meta</summary>
