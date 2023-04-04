@@ -172,7 +172,7 @@ Example project meta
 
 Rewrite with debbuild
 
-### Example `_service`
+Example `_service`
 
 In the following you will see the `_service`-file which we recommend:
 
