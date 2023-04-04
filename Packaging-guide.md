@@ -1,16 +1,16 @@
 ## General
 
-The preferred way of developing the packaging of cobbler is the [Open Build Service](https://build.opensuse.org) - OBS in short.
+The preferred way of developing the packaging of cobbler is the [Open Build Service](https://build.opensuse.org) - 
+OBS in short.
 
 For versions smaller or equal to 3.3.3 we have used `debbuild` for generating `.deb` packages.
 
 Distros we want to successfully create packages for:
 
-* CentOS
-* Debian
+* CentOS (or a derivative of it)
 * Fedora
-* openSUSE
-* SLES
+* openSUSE/SUSE Linux Enterprise Server
+* Debian
 * Ubuntu
 
 ## Example Project setup for the OBS
@@ -23,9 +23,32 @@ You need to have installed on your machine to build this locally:
 - `osc`
 - `obs-service-tar`
 
+### Projects
+
+- `home:cobbler-project` - Empty project
+  - `ci`: CI builds that are automatically submitted
+  - `containers`: contains container images to run the applications
+  - `github-ci`: contains container images that are aggregated from the subprojects
+    - `main`: contains the container images that are needed to speed up the GitHub CI testing
+    - `releaseXX`: where XX are each standing for a digit that are describing major and minor version of Cobbler
+  - `releaseXX`: where XX are each standing for a digit that are describing major and minor version of Cobbler
+
+### CI setup
+
+Project config:
+
+```
+%if 0%{?fedora_version}
+Prefer: glibc-all-langpacks
+%endif
+```
+
 ### Cobbler 3.0.x
 
 The specfile is not working out of the box. You need to apply a diff that will fix the build.
+
+<details>
+  <summary>Click to expand diff</summary>
 
 ```diff
 diff --git a/cobbler.spec b/cobbler/cobbler.spec
@@ -87,7 +110,12 @@ index 8b920b5..89e15a4 100644
  %changelog
 ```
 
+</details>
+
 ### Example `_service`
+
+<details>
+  <summary>Click to expand <code>_service</code> file</summary>
 
 ```xml
 <services>
@@ -108,7 +136,12 @@ index 8b920b5..89e15a4 100644
 </services>
 ```
 
+</details>
+
 ### Example project meta
+
+<details>
+  <summary>Click to expand project meta</summary>
 
 ```xml
 <project name="home:cobbler-project:release30">
@@ -133,6 +166,8 @@ index 8b920b5..89e15a4 100644
 </project>
 ```
 
+</details>
+
 ### Cobbler 3.1.x
 
 Rewrite with debbuild
@@ -140,6 +175,9 @@ Rewrite with debbuild
 ### Example `_service`
 
 In the following you will see the `_service`-file which we recommend:
+
+<details>
+  <summary>Click to expand <code>_service</code> file</summary>
 
 ```xml
 <services>
@@ -160,9 +198,14 @@ In the following you will see the `_service`-file which we recommend:
 </services>
 ```
 
+</details>
+
 ### Example project meta
 
 In the following there is an example config for your project you build cobbler in:
+
+<details>
+  <summary>Click to expand project meta</summary>
 
 ```xml
 <project name="home:SchoolGuy">
@@ -260,13 +303,53 @@ In the following there is an example config for your project you build cobbler i
 </project>
 ```
 
+</details>
+
 ### Cobbler 3.2.x
 
 ### Cobbler 3.3.x
 
-### Example `_service`
+Example `_service`: If you are packaging version 3.3.3 or later you may commit the `<param name="extract">` that
+mentions the patch and `rpmlintrc`. Otherwise no changes from 3.1.x.
 
-If you are packaging version 3.3.3 or later you may commit the `<param name="extract">` that mentions the patch and `rpmlintrc`. Otherwise no changes from 3.1.x.
+Example project config: Please take the one from the CI configuration.
+
+<details>
+  <summary>Click to expand project meta</summary>
+
+```xml
+<project name="home:cobbler-project:release33">
+  <title>Cobbler 3.3.x release project</title>
+  <description/>
+  <person userid="cobbler-project" role="maintainer"/>
+  <repository name="openSUSE_Tumbleweed">
+    <path project="openSUSE:Factory" repository="snapshot"/>
+    <arch>i586</arch>
+    <arch>x86_64</arch>
+  </repository>
+  <repository name="Fedora_34">
+    <path project="Fedora:34" repository="standard"/>
+    <arch>aarch64</arch>
+    <arch>armv7l</arch>
+    <arch>ppc64le</arch>
+    <arch>x86_64</arch>
+  </repository>
+  <repository name="CentOS_8">
+    <path project="CentOS:CentOS-8" repository="standard"/>
+    <arch>x86_64</arch>
+  </repository>
+  <repository name="15.4">
+    <path project="openSUSE:Leap:15.4" repository="standard"/>
+    <arch>x86_64</arch>
+  </repository>
+  <repository name="15.3">
+    <path project="openSUSE:Leap:15.3" repository="standard"/>
+    <arch>x86_64</arch>
+  </repository>
+</project>
+```
+
+</details>
 
 ### Detailed instructions for the OBS (working onwards)
 
@@ -288,32 +371,38 @@ If you are packaging version 3.3.3 or later you may commit the `<param name="ext
 3. Use my project config from above and possibly adjust it to your special needs.
 4. Create a package (you can name it however you want) in your home project.
 5. Create and Check the created package out on your local system.
-6. Create in the empty directory a file called `_service` and put the content from above in there. (Maybe you want to use your own Github link, so adjust it to your needs.
+6. Create in the empty directory a file called `_service` and put the content from above in there. (Maybe you want to 
+   use your own Github Fork, so adjust it to your needs).
 7. `osc service runall`: This downloads the sources and unpacks the needed files.
 8. `osc ar`: This adds and removes all files which are changed and adds them to the obs source control.
 9. `osc vc`: Create a stub version entry for the OBS.
-10. `osc ci`: Save the entry and exit the editor. If needed press `c)` for "Continue" if the buildservice complains that you didn't change the message.
+10. `osc ci`: Save the entry and exit the editor. If needed press `c)` for "Continue" if the buildservice complains 
+    that you didn't change the message.
 11. Now the package should build on the server.
 
 ## Create a patch & submit it
 
-> If you submit a patch your changes are considered urgent. If you changes are not urgent please submit a normal PR which just adjusts the python code. We have automated the build so pre-releases are quickly available. Stable releases are available depending on the distribution. 
+> If you submit a patch your changes are considered urgent. If you changes are not urgent please submit a normal PR 
+> which just adjusts the python code. We have automated the build so pre-releases are quickly available. Stable 
+> releases are available depending on the distribution.
 
 1. Fork the Cobbler Repository
 2. Create a branch for your fix
 3. In the spec file add the line `PatchN: 000N-patchname.patch`, where `N` is the next number which is available.
 4. Add in the setup section the patch with the snippet from below.
-5. Add the patch itself in the `patches/` folder and put it into one of the following folders `debian` for deb based installations or `suse` for rpm based installations.
-6. Submit a PR for the according release branch(es) and submit a separate PR to master for the changes if this is needed.
+5. Add the patch itself in the `patches/` folder and put it into one of the following folders `debian` for deb based 
+   installations or `suse` for rpm based installations.
+6. Submit a PR for the according release branch(es) and submit a separate PR to master for the changes if this is 
+   needed.
 
 Snippet for patching debbuild:
 
-````
+```
 # Apply debian patches
 %if %{_vendor} == "debbuild"
 %patch -P 0  -p1
 %endif
-````
+```
 
 ## Build RPMs/DEBs using Docker
 
@@ -328,14 +417,15 @@ Snippet for patching debbuild:
 
 ## Creating a new PyPi release
 
+> This can only be performed by @brejoc and @SchoolGuy due to permissions on PyPi side.
 
 This is as easy as executing the following three commands:
 
 1. `docker build -f release.dockerfile -t cobbler-release:latest .`
 2. `docker run -v <PATH_TO_PROJECT>/cobbler:/build --name cobbler-release cobbler-release:latest`
-3. `python3 -m twine upload dist/*` (This command currently can only be run by @brejoc and @SchoolGuy due to permissions.)
+3. `python3 -m twine upload dist/*`
 
-That the last command works you need to have twine already installed.
+Newer versions of Cobbler don't have the mentioned `Dockerfile` anymore. However one can use the development `Dockerfile`.
 
 Currently we have 2 GitHub actions for automatic releases to Pypi.
 - [Stable release](https://github.com/cobbler/cobbler/blob/master/.github/workflows/release.yml)
