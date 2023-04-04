@@ -112,7 +112,7 @@ index 8b920b5..89e15a4 100644
 
 </details>
 
-### Example `_service`
+Example `_service`
 
 <details>
   <summary>Click to expand <code>_service</code> file</summary>
@@ -138,7 +138,7 @@ index 8b920b5..89e15a4 100644
 
 </details>
 
-### Example project meta
+Example project meta
 
 <details>
   <summary>Click to expand project meta</summary>
