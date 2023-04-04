@@ -353,6 +353,9 @@ Example project config: Please take the one from the CI configuration.
 
 ### Detailed instructions for the OBS (working onwards)
 
+The following commands are only valid for submitting a new revision to the development project of openSUSE. This guide
+doesn't apply if you work on the official `home:cobbler-project` setup.
+
 1. Setup your build environment for the OBS (https://openbuildservice.org/help/manuals/obs-user-guide/art.obs.bg.html).
 2. `osc bco systemsmanagement cobbler`
 3. `osc service runall`
