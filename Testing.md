@@ -83,7 +83,7 @@ The results will be in the workspace directory.
 To run only the specific tests, pass the `SYSTESTS` variable to `make`. Globbing is supported:
 
 ```
-# make SYSTESTS='basic-profile-rename basic-system-* system-test'
+# make SYSTESTS='basic-profile-rename basic-system-*' system-test
 ```
 
 If you just want to check that things work on a particular version, run the following command:
