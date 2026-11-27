@@ -1,29 +1,55 @@
-# 3.x.x
-
-## [3.4.0](https://github.com/cobbler/cobbler/projects/3)
-- Include the new [web interface](https://github.com/cobbler/cobbler-web)
-- Write a tool which reads, modifies and then generates the `signatures.json` file (WIP: [libcobblersignatures](https://github.com/cobbler/libcobblersignatures))
-- New/improved Cobbler checks (`cobbler check`)
-- Fix the documentation (Wiki for developers, cobbler.github.io for admins with guides, manual for using cobbler at readthedocs with explanation of the main concepts)
-- Enable more tests to have a higher test coverage
-
-## [3.5.0](https://github.com/cobbler/cobbler/projects/17)
-- Code cleanup ([#2624](https://github.com/cobbler/cobbler/issues/2624), [#2593](https://github.com/cobbler/cobbler/issues/2593) , [#2574](https://github.com/cobbler/cobbler/issues/2574))
-- Give Koan some time and improve it related to tech-debt
-
-# 4.x.x
-## [4.0.0](https://github.com/cobbler/cobbler/projects/5)
-
-- Remove all 2.x.x compatibility code
-- Offer the same functionality over a restful-JSON-API as with XML-RPC
-- Remove the XML-RPC API --> has to be discussed with SUMA
-- Create a seperate webinterface with Angular with the new API
-- Rip out the CLI-client and make it independent of the main cobbler-server (WIP: [cobblerclient](https://github.com/cobbler/cobblerclient), [CLI](https://github.com/cobbler/cli))
-
 # Future TODOs
 
-- Wonder about a rewrite in Go/Rust into account
-- Define which distributions we officially support
-- Create a prebuilt container for testing/development
-- Write a migration script for upgrades (modules.conf, settings.yaml and getter/setter changes in the different versions)
+- Define which distributions we officially support (packages are currently built and tested for openSUSE Tumbleweed, openSUSE Leap 16, Fedora 43, Rocky Linux 10 and Debian 13)
+- Decide about the future of the XML-RPC API --> has to be discussed with SUMA
 - Add the pulp integration
+
+# 5.x.x
+
+## 5.0.0
+
+- Rewrite the server in Go (decided in favour of Go instead of Rust)
+- Offer a restful-JSON-API (moved from 4.0.0)
+- Store the data in a relational database instead of JSON files
+- Proper Kubernetes support
+
+# 4.x.x
+
+## Next 4.x.x releases
+
+- Bugfixes
+- Automatically mount ISO images ([#2789](https://github.com/cobbler/cobbler/issues/2789))
+
+## [4.0.0](https://github.com/cobbler/cobbler/releases/tag/v4.0.0)
+
+Released on 2026-11-27. The planned 3.4.0 release was renamed to 4.0.0 due to its many breaking changes, and the work planned for 3.5.0 was included as well.
+
+- Include the new [web interface](https://github.com/cobbler/cobbler-web): A separate Angular application that is released independently and uses the XML-RPC API
+- Manage the `signatures.json` file with [libcobblersignatures](https://github.com/cobbler/libcobblersignatures), Cobbler no longer bundles its own copy of the file
+- Rip out the CLI-client and make it independent of the main cobbler-server: [cobbler-cli](https://github.com/cobbler/cli) based on [cobblerclient](https://github.com/cobbler/cobblerclient)
+- Code cleanup: UIDs as primary keys, dedicated network interface and template items, refactored item base class, split autoinstall generators and refactored kernel command line
+- Give [Koan](https://github.com/cobbler/koan) some time: First releases in five years, a lot more tests, requires Cobbler 4.0.0
+- Prebuilt containers on the GitHub Container Registry and [Helm charts](https://github.com/cobbler/charts)
+- Automatic settings migration for upgrades (`modules.conf` is now part of `settings.yaml`), also available via `cobbler-settings migrate`
+- Fix the documentation: Overhauled manual at readthedocs and deployment guides on cobbler.github.io
+- Higher test coverage and a benchmark CI
+- A few new and improved Cobbler checks (`cobbler check`)
+- Support for Agama and for Ubuntu via cloud-init
+- Remove the built-in configuration management
+- Require Python 3.11 or newer
+
+Not done in 4.0.0:
+
+- The 2.x.x compatibility code is still present, so 2.x.x installations can still be migrated
+- The restful-JSON-API moved to 5.0.0
+- The XML-RPC API was not removed
+
+# 3.x.x
+
+## 3.3.11
+
+- Bugfixes that are already present on the `release33` branch
+
+## 3.2.4
+
+- Last release of the 3.2.x series
